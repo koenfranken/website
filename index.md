@@ -12,29 +12,7 @@ Geen dikke rapporten of vage beloftes: we zoeken samen naar wat werkt, en laten 
 [Bekijk het aanbod](#aanbod){.knop}
 
 [sectie patroon=images/topografie.svg schaal=1.2 beweging=drijven tempo=90 uitlijning=midden]
-[html]
-<style>
-  .heldbeeld { display: block; width: 100%; max-width: 440px; margin-inline: auto; height: auto; overflow: visible; }
-  .heldbeeld .zweef { animation: zweef 9s ease-in-out infinite; transform-origin: center; }
-  .heldbeeld .straal { stroke-dasharray: 6 10; animation: straal 3s linear infinite; }
-  @keyframes zweef { 50% { transform: translateY(-14px); } }
-  @keyframes straal { to { stroke-dashoffset: -32; } }
-  @media (prefers-reduced-motion: reduce) { .heldbeeld * { animation: none !important; } }
-</style>
-<!-- Een inline SVG met de paletkleuren als CSS-variabelen: kiest de klant een ander palet, dan kleurt de tekening mee. -->
-<svg class="heldbeeld" viewBox="0 0 400 440" role="img" aria-label="Abstracte compositie van een boog, een zon en lichtstralen">
-  <rect x="30" y="70" width="230" height="330" rx="115" fill="var(--kleur-primair)"/>
-  <path d="M170 400a115 115 0 0 1 230 0z" fill="var(--kleur-secundair)"/>
-  <g class="zweef"><circle cx="292" cy="128" r="66" fill="var(--kleur-accent)"/></g>
-  <g stroke="var(--kleur-licht)" stroke-width="3" stroke-linecap="round" opacity=".85">
-    <path class="straal" d="M60 250 230 160"/>
-    <path class="straal" d="M60 290 230 230"/>
-    <path class="straal" d="M60 330 230 300"/>
-  </g>
-  <circle cx="64" cy="58" r="12" fill="var(--kleur-accent)"/>
-  <circle cx="360" cy="270" r="7" fill="var(--kleur-primair)"/>
-</svg>
-[/html]
+![Logo van Studio Lumen](images/logo.svg)
 
 [rij]
 [sectie thema=zacht]
@@ -223,25 +201,8 @@ Voorbeeldstraat 12\
 
 [sectie thema=donker patroon=images/topografie.svg sterkte=1.5]
 [html]
-<!-- Een eenvoudig contactformulier. Het opent het mailprogramma van de bezoeker;
-     koppel het aan een dienst als Formspree of Netlify Forms om het echt te versturen. -->
-<style>
-  .formulier { display: grid; gap: 1rem; }
-  .formulier label { display: grid; gap: .35rem; font-size: .9rem; font-weight: 600; }
-  .formulier :is(input, textarea, select) {
-    font: inherit; font-weight: 400; font-size: 16px; color: var(--tekst);
-    padding: .7rem .85rem; border-radius: calc(var(--rond) / 2);
-    border: 1.5px solid color-mix(in srgb, var(--tekst) 25%, transparent);
-    background: color-mix(in srgb, var(--achtergrond), var(--tekst) 6%);
-  }
-  .formulier :is(input, textarea, select):focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .formulier textarea { min-height: 8rem; resize: vertical; }
-  .formulier > * { margin: 0; }
-  /* Zelfde vorm als een .knop uit de markdown (die is alleen voor links) */
-  .formulier button { justify-self: start; border: 0; cursor: pointer; font: 600 .95rem var(--font-tekst), system-ui, sans-serif;
-                      padding: .6rem 1.1rem; border-radius: calc(var(--rond) / 2); background: var(--accent); color: var(--knoptekst); }
-  @media (hover: hover) { .formulier button:hover { filter: brightness(.92); } }
-</style>
+<!-- Een eenvoudig contactformulier; de opmaak (class="formulier") staat in styles.css. Het opent het
+     mailprogramma van de bezoeker; koppel het aan een dienst als Formspree om het echt te versturen. -->
 <form class="formulier kaart" action="mailto:hallo@studiolumen.example" method="post" enctype="text/plain">
   <h3>Stuur een bericht</h3>
   <label>Naam <input name="naam" autocomplete="name" required></label>

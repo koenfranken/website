@@ -395,7 +395,7 @@ De omschrijving lezen schermlezers voor, en Google gebruikt hem ook.
 ## Alles wat markdown niet kan
 Tussen *[html]* en *[/html]* staat gewone HTML, inclusief scripts. Daarmee sluit je een agenda, formulier, kaart of video van een andere website in, of bouw je zelf iets kleins, zoals deze rekenhulp en deze uitklapvragen.
 
-De tekeningen op de homepagina zijn ook HTML: ze gebruiken de kleuren van het palet, dus ze kleuren mee als je een ander palet kiest.
+In een *[html]*-blok kun je de kleuren van het palet gebruiken, zoals *var(--kleur-primair)*. Dan kleurt het mee als je een ander palet kiest.
 
 [sectie thema=donker]
 [html]

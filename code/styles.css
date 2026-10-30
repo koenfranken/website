@@ -12,7 +12,8 @@
     --tussenruimte: clamp(1.5rem, 3vw, 2.5rem); /* ruimte tussen twee secties naast elkaar (per kant) */
     --ruimte: clamp(2rem, 4.5vw, 3.25rem);      /* ruimte boven en onder een sectie */
     --menu-h: 72px;
-    --rond: 12px;
+    --rond: 12px;                               /* hoeken van kaarten en afbeeldingen */
+    --rond-knop: 6px;                           /* hoeken van knoppen */
 
     /* Animatie bij het laden en scrollen */
     --fade: .5s;                           /* invagen van de hele pagina */
@@ -136,14 +137,16 @@ blockquote { padding-left: 1.25rem; border-left: 2px solid var(--accent); font: 
 }
 .label::before { content: ''; width: 1.5rem; height: 2px; background: currentColor; }
 
-/* Vorm van alle knoppen, en van de menu-items (die de vorm alleen bij hover laten zien) */
-a.knop, .menubalk nav a { padding: .45rem .9rem; border-radius: 6px; font-size: .95rem; text-decoration: none; }
+/* Vorm van alle knoppen, en van de menu-items (die de vorm alleen bij hover laten zien).
+   .knop werkt op een link uit de markdown én op een <button class="knop"> in een [html]-blok. */
+.knop, .menubalk nav a { padding: .45rem .9rem; border-radius: var(--rond-knop); font-size: .95rem; text-decoration: none; }
 
 /* Knoppen ([tekst](adres){.knop}). Knoppen op opeenvolgende regels staan samen in .knoppen:
    de eerste in accentkleur, de volgende rustiger. */
 .knoppen { display: flex; flex-wrap: wrap; gap: .75rem; }
-a.knop { display: inline-block; background: var(--accent); color: var(--knoptekst); font-weight: 600; transition: filter .2s, background .2s; }
+.knop { display: inline-block; border: 0; cursor: pointer; background: var(--accent); color: var(--knoptekst); font-weight: 600; transition: filter .2s, background .2s; }
 /* Hover alleen met een muis: op een touchscreen blijft hover na een tik hangen */
+button.knop { font-family: inherit; line-height: inherit; }   /* een <button> erft die niet vanzelf */
 @media (hover: hover) { .knop:hover { filter: brightness(.92); } }
 /* De rand van een rustige knop is een schaduw aan de binnenkant, zodat de maat gelijk blijft */
 .knoppen .knop + .knop { background: transparent; color: var(--tekst); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--tekst) 30%, transparent); }
@@ -185,6 +188,20 @@ a.knop { display: inline-block; background: var(--accent); color: var(--knopteks
 }
 .tijdlijn > li > * + * { margin-top: .4rem; }
 .periode { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+
+/* Formulier in een [html]-blok: <form class="formulier"> (zie index.md) */
+.formulier { display: grid; gap: 1rem; }
+.formulier > * { margin: 0; }
+.formulier label { display: grid; gap: .35rem; font-size: .9rem; font-weight: 600; }
+.formulier :is(input, textarea, select) {
+    font: inherit; font-weight: 400; font-size: 16px; color: var(--tekst);
+    padding: .7rem .85rem; border-radius: calc(var(--rond) / 2);
+    border: 1.5px solid color-mix(in srgb, var(--tekst) 25%, transparent);
+    background: color-mix(in srgb, var(--achtergrond), var(--tekst) 6%);
+}
+.formulier :is(input, textarea, select):focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.formulier textarea { min-height: 8rem; resize: vertical; }
+.formulier button { justify-self: start; }
 
 /* ─── Menubalk ──────────────────────────────────────────── */
 .menubalk {

@@ -96,7 +96,7 @@ const PATRONEN = [
 
 const VORM = {
     basis: { naam: 'Achtergrond van de pagina', opties: { licht: 'Licht', zacht: 'Zacht getint', donker: 'Donker' } },
-    rond: { naam: 'Hoeken', opties: { 0: 'Recht', 6: 'Licht rond', 12: 'Rond', 28: 'Heel rond' } },
+    rond: { naam: 'Hoeken', opties: { 0: 'Recht', 12: 'Licht rond', 20: 'Rond', 32: 'Heel rond' } },
     ruimte: { naam: 'Ruimte tussen secties', opties: { compact: 'Compact', normaal: 'Normaal', ruim: 'Ruim' } },
     beweging: { naam: 'Invagen bij scrollen', opties: { aan: 'Aan', uit: 'Uit' } },
 };
@@ -105,6 +105,8 @@ const BASIS = {
     zacht: { achtergrond: 'zacht', tekst: 'donker', koppen: 'donker', accent: 'primair', knoptekst: 'licht' },
     donker: { achtergrond: 'donker', tekst: 'licht', koppen: 'licht', accent: 'accent', knoptekst: 'donker' },
 };
+// Hoeken van knoppen bij elke keuze: kleiner dan bij kaarten, en bij Heel rond helemaal rond
+const KNOPROND = { 0: '0px', 12: '6px', 20: '12px', 32: '999px' };
 const RUIMTE = { compact: 'clamp(1.25rem, 3vw, 2rem)', ruim: 'clamp(3rem, 7vw, 5.5rem)' };
 
 const WENSEN = [
@@ -147,6 +149,7 @@ function mengIn(doel, bron) {
     if (!PALETTEN.some(p => p.id === doel.palet)) doel.palet = STANDAARD.palet;
     if (!FONTS.some(f => f.id === doel.font)) doel.font = STANDAARD.font;
     if (!LOGOS.some(l => l.id === doel.logo)) doel.logo = STANDAARD.logo;
+    for (const v in VORM) if (!(doel[v] in VORM[v].opties)) doel[v] = STANDAARD[v];   // bijv. een hoek die niet meer bestaat
     return doel;
 }
 const bewaar = () => { try { localStorage.setItem(SLEUTEL, JSON.stringify(st)); } catch { /* privémodus */ } };
@@ -202,28 +205,33 @@ const huidigeNaam = () => st.naam.trim() || origineleNaam || 'Studio Lumen';
 function pasToe() {
     const p = palet(), f = font();
     const regels = Object.entries(p.k).map(([naam, waarde]) => `--kleur-${naam}: ${waarde} !important;`);
-    regels.push(`--font-koppen: '${f.kop}' !important;`, `--font-tekst: '${f.tekst}' !important;`, `--rond: ${Number(st.rond)}px !important;`);
+    regels.push(`--font-koppen: '${f.kop}' !important;`, `--font-tekst: '${f.tekst}' !important;`, `--rond: ${Number(st.rond)}px !important;`, `--rond-knop: ${KNOPROND[st.rond]} !important;`);
     if (RUIMTE[st.ruimte]) regels.push(`--ruimte: ${RUIMTE[st.ruimte]} !important;`);
     if (BASIS[st.basis]) for (const [rol, kleur] of Object.entries(BASIS[st.basis])) regels.push(`--${rol}: var(--kleur-${kleur}) !important;`);
     if (st.beweging === 'uit') regels.push('--reveal-duration: 0s !important;', '--reveal-distance: 0px !important;');
-    stijlElement.textContent = `:root { ${regels.join(' ')} color-scheme: ${st.palet === 'nacht' ? 'dark' : 'light'}; }`;
+    stijlElement.textContent = `:root { ${regels.join(' ')} color-scheme: ${(st.basis === 'donker') !== (st.palet === 'nacht') ? 'dark' : 'light'} !important; }`;
     laadFonts([f]);
     if (origineleNaam !== null) { tekenLogo(); zetNaam(); }
     bewaar();
 }
 
-// Het logo in de menubalk en het icoontje in het tabblad, in de gekozen kleuren
+// Het logo in de gekozen kleuren: in de menubalk, in het tabblad, en overal waar de pagina
+// hetzelfde logobestand als afbeelding gebruikt (zoals het grote logo op de homepagina)
+function markeerLogos() {
+    const bestand = document.querySelector('.merk img')?.src;
+    if (bestand) document.querySelectorAll('img').forEach(img => img.src === bestand && img.classList.add('sk-logoplek'));
+}
 function tekenLogo() {
     const l = logo(), k = palet().k;
-    const img = document.querySelector('.merk img');
+    const imgs = document.querySelectorAll('.sk-logoplek');
     const icoon = document.querySelector('link[rel="icon"]');
     if (!l.svg) {
-        if (img) img.style.display = 'none';   // niet img.hidden: de CSS zet img op display: block
+        imgs.forEach(img => img.style.display = 'none');   // niet img.hidden: de CSS zet img op display: block
         return;
     }
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${tekenMerk(l, { P: k.primair, S: k.secundair, A: k.accent, L: k.licht })}</svg>`;
     const adres = `data:image/svg+xml,${encodeURIComponent(svg)}`;
-    if (img) { img.style.display = ''; img.src = adres; }
+    imgs.forEach(img => { img.style.display = ''; img.src = adres; });
     if (icoon) icoon.href = adres;
 }
 
@@ -527,6 +535,7 @@ pasToe();   // kleuren en fonts meteen, nog voordat de pagina zichtbaar wordt
 function start() {
     origineleNaam = document.querySelector('.merk span')?.textContent.trim() || 'Studio Lumen';
     markeerNaam();
+    markeerLogos();
     const plek = document.getElementById('stijlkiezer');
     if (plek) maakOverzicht(plek);
     if (scriptTag?.hasAttribute('data-hartjes')) maakSectieHartjes();

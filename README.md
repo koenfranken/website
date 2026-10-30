@@ -6,7 +6,7 @@ Deze repository is een **voorbeeldsite** voor de fictieve *Studio Lumen*. Hij la
 
 | Pagina | Laat zien |
 |---|---|
-| `index.html` | Een complete site: held met bewegend patroon, kaarten, tijdlijn, citaten, tarieven, foto, veelgestelde vragen, contact met formulier en een "nu open"-script |
+| `index.html` | Een complete site: held met groot logo en bewegend patroon, kaarten, tijdlijn, citaten, tarieven, foto, veelgestelde vragen, contact met formulier en een "nu open"-script |
 | `bouwstenen.html` | Elk onderdeel van het sjabloon, met de markdown erbij. Elke sectie heeft een hartje |
 | `stijl.html` | De stijlkiezer: 12 paletten, 14 lettercombinaties, 12 logo's, 14 patronen, vorm, wensen en een samenvatting |
 | `voorwaarden.html` | Inhoudsopgave met ankers, en een eigen menu voor alleen deze pagina |
@@ -151,7 +151,7 @@ Een eigen patroon: een SVG met `width` en `height` (de tegelmaat), in één kleu
 
 Een kaart of tijdlijn-item loopt door tot de volgende `[markering]`.
 
-In een `[html]`-blok kun je de kleuren van het palet gebruiken als CSS-variabele: `var(--kleur-primair)`, en de rollen van de sectie: `var(--accent)`, `var(--tekst)`. De tekening op de homepagina doet dat, en kleurt daardoor mee met de stijlkiezer. Let op: een regel die met `[sectie`, `[kaart` enz. begint, leest het script ook binnen `[html]` als markering; schrijf daar `&#91;` in plaats van `[`.
+In een `[html]`-blok kun je de kleuren van het palet gebruiken als CSS-variabele: `var(--kleur-primair)`, en de rollen van de sectie: `var(--accent)`, `var(--tekst)`. Zo kleurt het blok mee met de stijlkiezer. Let op: een regel die met `[sectie`, `[kaart` enz. begint, leest het script ook binnen `[html]` als markering; schrijf daar `&#91;` in plaats van `[`.
 
 Regels en alinea's werken zoals gewone markdown:
 

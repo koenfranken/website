@@ -274,6 +274,16 @@ function zetKleurrollen(element, opties, stijl) {
     for (const rol of [...ROLLEN, 'patroonkleur']) {
         if (opties[rol]) element.style.setProperty(`--${rol}`, kleur(opties[rol], stijl.kleuren));
     }
+    // Zeg de browser of de achtergrond licht of donker is. Wat de browser zelf tekent
+    // (een uitgeklapte keuzelijst, een vinkje, een schuifbalk) krijgt dan passende kleuren.
+    const achtergrond = opties.achtergrond ?? stijl.themas[opties.thema]?.achtergrond;
+    if (achtergrond) element.style.colorScheme = isDonker(stijl.kleuren[achtergrond]) ? 'dark' : 'light';
+}
+
+// "#14232B" → true: de kleur is donker (minder dan de helft van de maximale helderheid)
+function isDonker(hex) {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+    return 0.299 * r + 0.587 * g + 0.114 * b < 128;
 }
 
 // Laadt een font van Google Fonts. Geeft een belofte terug die klaar is als het stylesheet binnen is.
