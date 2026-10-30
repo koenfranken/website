@@ -34,7 +34,7 @@ const PALETTEN = [
     { id: 'retro', naam: 'Retro', idee: 'Roest, olijf en oker. Jaren zeventig, maar fris.', k: { licht: '#FBF3E4', zacht: '#F3DFC1', donker: '#2D1B0E', primair: '#8C3B12', secundair: '#4F5D2F', accent: '#F2A33A' } },
     { id: 'klassiek', naam: 'Klassiek', idee: 'Marine, wijnrood en goud. Deftig en tijdloos.', k: { licht: '#F7F5F0', zacht: '#ECE7DC', donker: '#161B26', primair: '#1C2E4A', secundair: '#7A2E2E', accent: '#C9A45C' } },
     { id: 'lavendel', naam: 'Lavendel', idee: 'Lila met saliegroen. Kalm en zorgzaam.', k: { licht: '#F8F7FB', zacht: '#EAE6F3', donker: '#22202B', primair: '#4B3F72', secundair: '#4E6A58', accent: '#E1C2EE' } },
-    { id: 'nacht', naam: 'Nacht', idee: 'Donker met ijsblauw en lila: de hele site in donkere modus.', k: { licht: '#121419', zacht: '#1C2029', donker: '#ECEEF2', primair: '#9BB8FF', secundair: '#E0B3FF', accent: '#5B3CC4' } },
+    { id: 'delfts', naam: 'Delfts blauw', idee: 'Kobalt en wit met zonnig geel. Fris, Hollands en helder.', k: { licht: '#F7F9FC', zacht: '#E3EBF6', donker: '#111C2E', primair: '#1F4FA0', secundair: '#2E3F63', accent: '#F5BE4F' } },
 ];
 
 // Kopfont + tekstfont, allemaal gratis van Google Fonts. Een tekstfont moet gewicht 600 hebben
@@ -209,7 +209,7 @@ function pasToe() {
     if (RUIMTE[st.ruimte]) regels.push(`--ruimte: ${RUIMTE[st.ruimte]} !important;`);
     if (BASIS[st.basis]) for (const [rol, kleur] of Object.entries(BASIS[st.basis])) regels.push(`--${rol}: var(--kleur-${kleur}) !important;`);
     if (st.beweging === 'uit') regels.push('--reveal-duration: 0s !important;', '--reveal-distance: 0px !important;');
-    stijlElement.textContent = `:root { ${regels.join(' ')} color-scheme: ${(st.basis === 'donker') !== (st.palet === 'nacht') ? 'dark' : 'light'} !important; }`;
+    stijlElement.textContent = `:root { ${regels.join(' ')} color-scheme: ${st.basis === 'donker' ? 'dark' : 'light'} !important; }`;
     laadFonts([f]);
     if (origineleNaam !== null) { tekenLogo(); zetNaam(); }
     bewaar();
