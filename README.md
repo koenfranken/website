@@ -59,7 +59,7 @@ knoptekst: donker       ← tekst op een knop (die de accentkleur heeft)
 
 Verplicht zijn `titel`, `thema`, `font-koppen` en `font-tekst`. Zonder `hoeken`, `ruimte` of `invagen` geldt de eerste keuze uit het rijtje (licht rond, normaal, aan).
 
-**Alles wat per klant verschilt, staat in `site.md`** (en in de `.md`-bestanden en `images/`). `code/` is voor elke site hetzelfde. Ontbreekt er één, of klopt er iets niet (onbekende kleurnaam, fout in de opbouw), dan staat er een rode foutmelding bovenaan de pagina. Het menu is een lijst met links; de footer is vrije tekst:
+**Alles wat per klant verschilt, staat in `site.md`** (en in de `.md`-bestanden en `images/`). `code/` is voor elke site hetzelfde. Ontbreekt er één, of klopt er iets niet (onbekende kleurnaam, fout in de opbouw), dan staat er een rode foutmelding bovenaan de pagina. Zonder `naam`, `logo` en `[menu]` is er geen menubalk. Het menu is een lijst met links; de footer is vrije tekst:
 
 ```
 [menu]

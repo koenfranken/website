@@ -606,13 +606,16 @@ async function laadTekst(adres) {
 
         const main = document.createElement('main');
         main.append(...pagina.rijen.map(rij => maakRij(rij, stijl)));
-        document.body.append(maakMenubalk(instellingen, menu, siteAdres), main);
+        // Zonder naam, logo en menu is er niets voor de menubalk: dan geen menubalk
+        const metMenubalk = instellingen.naam || instellingen.logo || menu;
+        if (metMenubalk) document.body.append(maakMenubalk(instellingen, menu, siteAdres));
+        document.body.append(main);
         if (footer) document.body.append(maakFooter(footer, stijl));
 
         maakAnkers();
         voerScriptsUit();
         openExterneLinksApart();
-        activeerMenu();
+        if (metMenubalk) activeerMenu();
     } catch (fout) {
         toonFout(`De pagina kon niet geladen worden: ${fout.message}`);
     } finally {
