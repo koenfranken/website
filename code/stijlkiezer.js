@@ -320,18 +320,104 @@ function patroonKaart([bestand, naam]) {
         <div class="sk-voet"><div class="sk-meta"><div class="sk-naam">${naam}</div><div class="sk-code">${bestand}.svg</div></div>${hartKnop('patroon', bestand, naam)}</div></article>`;
 }
 
-function vormKeuze(sleutel) {
+function vormKeuze(sleutel, metAfspelen = false) {
     const { naam, opties } = VORM[sleutel];
     return `<fieldset class="sk-segment"><legend>${naam}</legend>${Object.entries(opties).map(([w, t]) =>
         `<button type="button" data-vorm="${sleutel}" data-id="${w}" aria-pressed="false">${t}</button>`).join('')}${
-        sleutel === 'invagen' ? '<button type="button" data-afspelen>▶ Bekijk</button>' : ''}</fieldset>`;
+        metAfspelen ? '<button type="button" data-afspelen>▶ Bekijk</button>' : ''}</fieldset>`;
 }
 
-// Het invagen nog eens laten zien: blokken in beeld weer onzichtbaar, dan opnieuw starten (script.js)
+// Het invagen nog eens laten zien. Op stijl.html in de kijker, elders op de pagina zelf:
+// alle blokken meteen onzichtbaar (zonder uitvagen), dan opnieuw starten met activeerInvagen uit script.js.
 function speelInvagenAf() {
-    document.querySelectorAll('.reveal.visible').forEach(blok => blok.classList.remove('visible'));
-    void document.body.offsetHeight;   // eerst de onzichtbare toestand tekenen, anders is er niets te zien
+    const kijker = document.querySelector('.sk-kijker');
+    if (kijker) return speelKijker(kijker);
+    const blokken = document.querySelectorAll('main .reveal.visible');
+    blokken.forEach(blok => { blok.style.transition = 'none'; blok.classList.remove('visible'); });
+    void document.body.offsetHeight;   // de onzichtbare toestand eerst echt laten gelden
+    blokken.forEach(blok => blok.style.transition = '');
     activeerInvagen();
+}
+
+// De kijker op stijl.html: de homepagina in een venster, vertraagd, met de volgorde van de blokken
+function maakKijker() {
+    return `<div class="sk-kijker kaart">
+        <h3>Invagen bekijken</h3>
+        <p>De homepagina, vertraagd. De roze nummers tonen in welke volgorde de blokken verschijnen. Scroll in het venster: lagere blokken starten pas als ze in beeld komen.</p>
+        <div class="sk-kijker-knoppen">
+            <label>Snelheid <select data-k="factor"><option value="1">Echt</option><option value="3">3× trager</option><option value="5" selected>5× trager</option><option value="10">10× trager</option></select></label>
+            <label>Scherm <select data-k="breedte"><option value="100%">Computer</option><option value="390px">Telefoon</option></select></label>
+            <label><input type="checkbox" data-k="vagen" checked> Blokken vagen in</label>
+            <label><input type="checkbox" data-k="omhoog" checked> Blokken schuiven omhoog</label>
+            <label><input type="checkbox" data-k="nummers" checked> Volgorde tonen</label>
+            <button type="button" class="knop" data-afspelen>▶ Afspelen</button>
+        </div>
+        <iframe title="Voorbeeld van het invagen op de homepagina"></iframe>
+        <details><summary>Tijdlijn</summary><ol data-k="log"></ol></details>
+    </div>`;
+}
+
+function speelKijker(kijker) {
+    const veld = k => kijker.querySelector(`[data-k="${k}"]`);
+    const frame = kijker.querySelector('iframe'), log = veld('log');
+    const start = performance.now();
+    const beurt = kijker.beurt = (kijker.beurt || 0) + 1;   // alleen de laatste keer afspelen telt
+    const actueel = () => kijker.beurt === beurt;
+    const meld = tekst => actueel() && log.append(Object.assign(document.createElement('li'),
+        { textContent: `${String(Math.round(performance.now() - start)).padStart(5)} ms  ${tekst}` }));
+    log.innerHTML = '';
+    frame.style.width = veld('breedte').value;
+    const stempel = 'kijker=' + Date.now();
+    frame.src = `${new URL('index.html', location.href).pathname}?${stempel}`;
+    meld('Pagina wordt opgevraagd');
+    // Wachten tot styles.css binnen is en de pagina nog onzichtbaar: dan de instellingen aanpassen
+    const wacht = () => {
+        const doc = frame.contentDocument;
+        const klaar = doc?.URL.includes(stempel) && doc.head
+            && getComputedStyle(doc.documentElement).getPropertyValue('--reveal-stagger').trim();
+        if (klaar) volgKijker(doc, frame.contentWindow, veld, meld); else if (actueel()) requestAnimationFrame(wacht);
+    };
+    wacht();
+}
+
+function volgKijker(doc, venster, veld, meld) {
+    const f = Number(veld('factor').value);
+    const uit = st.invagen === 'uit';
+    const aan = VORMEN.invagen.aan;
+    const duur = parseFloat(aan['--reveal-duration']);
+    const stap = parseFloat(getComputedStyle(doc.documentElement).getPropertyValue('--reveal-stagger'));
+    meld(uit ? 'Invagen staat uit: alles staat er meteen' : `Per blok ${duur}s, ${stap}s tussen twee blokken (hier ${f}× trager)`);
+    const regels = ['.sk-open, .sk-paneel { display: none !important; }'];
+    if (!uit) {
+        regels.push(`:root { --reveal-duration: ${duur * f}s !important; --reveal-stagger: ${stap * f}s !important;
+            --reveal-distance: ${veld('omhoog').checked ? aan['--reveal-distance'] : '0px'} !important; }`);
+        if (!veld('vagen').checked) regels.push('.js .reveal { opacity: 1 !important; }');
+    }
+    if (veld('nummers').checked) regels.push(`.reveal { outline: 2px dashed #e0218a; outline-offset: 3px; }
+        .sk-nr { position: absolute; z-index: 50; top: -12px; left: -12px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px;
+                 background: #e0218a; color: #fff; font: 700 13px/24px system-ui, sans-serif; text-align: center; pointer-events: none; }`);
+    doc.head.append(Object.assign(doc.createElement('style'), { textContent: regels.join('\n') }));
+
+    let nr = 0, zichtbaar = false;
+    const beschrijf = el => {
+        const soort = el.classList.contains('kaart') ? 'kaart' : el.tagName === 'LI' ? 'tijdlijn-item' : 'sectie';
+        const tekst = el.textContent.trim().replace(/\s+/g, ' ');
+        const binnen = el.parentElement.closest('.reveal') ? ', binnen een ander blok' : '';
+        return `${soort} ${tekst ? `"${tekst.slice(0, 28)}…"` : '(afbeelding)'}${binnen}`;
+    };
+    new venster.MutationObserver(wijzigingen => {
+        // script.js maakt de pagina zichtbaar en start de blokken in hetzelfde moment: eerst dat melden
+        if (!zichtbaar && doc.documentElement.classList.contains('ready')) { zichtbaar = true; meld('Pagina zichtbaar (tekst en fonts zijn binnen)'); }
+        for (const { target: el } of wijzigingen) {
+            if (!el.classList?.contains('visible') || el.dataset.skNr) continue;
+            el.dataset.skNr = ++nr;
+            meld(`#${nr} ${beschrijf(el)}, start na ${((Number(el.style.getPropertyValue('--volgorde')) || 0) * stap * f).toFixed(1)}s`);
+            if (veld('nummers').checked) {
+                if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+                el.append(Object.assign(doc.createElement('span'), { className: 'sk-nr', textContent: nr }));
+            }
+        }
+    }).observe(doc.documentElement, { attributes: true, attributeFilter: ['class'], subtree: true });
 }
 
 
@@ -363,7 +449,7 @@ function maakPaneel() {
                 <label class="sk-naamveld">Naam van je bedrijf<input type="text" data-naamveld placeholder="${ontsnap(origineleNaam || '')}" maxlength="40"></label>
                 <div class="sk-logos">${LOGOS.map(l => `<button type="button" class="sk-logo" data-kies="logo" data-id="${l.id}" title="${l.naam}">
                     ${l.svg ? merkSvg(l) : '<span class="sk-aa" data-initiaal></span>'}<small>${l.naam}</small></button>`).join('')}</div></div>
-            <div data-paneel="3" hidden>${vormKeuze('hoeken')}${vormKeuze('ruimte')}${vormKeuze('invagen')}</div>
+            <div data-paneel="3" hidden>${vormKeuze('hoeken')}${vormKeuze('ruimte')}${vormKeuze('invagen', true)}</div>
         </div>
         <footer><button type="button" class="sk-herstel">Herstel</button>
             ${opStijlpagina ? '<a href="#samenvatting">Naar de samenvatting ↓</a>' : '<a href="stijl.html">Alles bekijken en versturen →</a>'}</footer>`;
@@ -408,7 +494,7 @@ function maakOverzicht(plek) {
         blok('patronen', '4 · Patronen', 'Veertien patronen', 'Patronen geven een sectie wat textuur. Ze nemen automatisch de kleur van de achtergrond aan, iets lichter of donkerder. Bewaar met het hartje wat je mooi vindt.',
             `<div class="sk-raster sk-r-patroon">${PATRONEN.map(patroonKaart).join('')}</div>`),
         blok('vorm', '5 · Vorm', 'Hoeken, ruimte en beweging', 'Kleine knoppen met groot effect. Scroll daarna gerust terug naar boven om het verschil te zien.',
-            `<div class="sk-vormen">${Object.keys(VORM).map(vormKeuze).join('')}</div>`),
+            `<div class="sk-vormen">${Object.keys(VORM).map(s => vormKeuze(s)).join('')}</div>${maakKijker()}`),
         blok('wensen', '6 · Wensen', 'Wat moet er op je site?', 'Vink aan wat je graag wilt. Twijfel je? Laat het dan open, we bespreken het samen.',
             `<div class="sk-wensen">${WENSEN.map(w => `<label><input type="checkbox" data-wens="${ontsnap(w)}"> ${ontsnap(w)}</label>`).join('')}</div>`),
         blok('samenvatting', '7 · Samen', 'Jouw keuze', 'Dit is wat je hebt gekozen en bewaard. Kopieer het, of stuur het direct per mail. Met de link ziet de ontvanger de site precies zoals jij hem nu ziet.',
@@ -418,6 +504,11 @@ function maakOverzicht(plek) {
              <p class="sk-melding" data-melding aria-live="polite"></p></div>`),
     ].join('');
 
+    const kijker = plek.querySelector('.sk-kijker');
+    new IntersectionObserver(([item], waarnemer) => {
+        if (item.isIntersecting) { waarnemer.disconnect(); speelKijker(kijker); }
+    }).observe(kijker);
+    kijker.addEventListener('change', e => e.target.matches('select, input') && speelKijker(kijker));
     plek.querySelector('[data-notitie]').addEventListener('input', e => { st.notitie = e.target.value; bewaar(); werkSamenvattingBij(); });
     plek.addEventListener('change', e => {
         const wens = e.target.dataset.wens;

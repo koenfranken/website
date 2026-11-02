@@ -178,7 +178,7 @@ Paden (`images/…`, `voorwaarden.html`) schrijf je vanaf de plek van het `.md`-
 - **Op `stijl.html`** staat alles groot, met hartjes om favorieten te bewaren, een lijst met wensen, een opmerkingenveld en een samenvatting. Die kopieer je, mail je, of deel je als link: wie de link opent, ziet de site precies zo.
 - **Hartjes per sectie:** met `data-hartjes` op de `<script>`-tag (zie `bouwstenen.html`) krijgt elke sectie met een label een knop *Mooi*.
 - De samenvatting (kopiëren of mailen) eindigt met de regels voor `site.md`: die neem je één op één over. Het logo staat er met naam in.
-- Bij *Invagen* speelt **▶ Bekijk** het invagen nog eens af.
+- **Invagen bekijken** (op `stijl.html`, bij Vorm): de homepagina in een venster, vertraagd, met de volgorde van de blokken in roze nummers en een tijdlijn. In het paneel *Stijl* speelt **▶ Bekijk** het invagen op de pagina zelf nog eens af.
 - Het e-mailadres voor *Mail mijn keuze* zet je in `stijl.md`: `<div id="stijlkiezer" data-mail="jij@voorbeeld.nl">`.
 - De keuze blijft bewaard in de browser van de bezoeker (localStorage).
 - Paletten, fonts en logo's staan bovenaan `stijlkiezer.js` en zijn makkelijk aan te vullen. Elk palet gebruikt dezelfde zes kleurnamen als `site.md`.
