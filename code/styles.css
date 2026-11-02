@@ -10,6 +10,8 @@
     --breedte: 1200px;                          /* maximale breedte van de inhoud */
     --marge: 1.25rem;                           /* minimale ruimte tot de schermrand */
     --tussenruimte: clamp(1.5rem, 3vw, 2.5rem); /* ruimte tussen twee secties naast elkaar (per kant) */
+    /* --ruimte, --rond, --rond-knop, --reveal-duration en --reveal-distance kun je per site
+       kiezen in site.md (ruimte:, hoeken:, invagen:); dit zijn de standaardwaarden */
     --ruimte: clamp(2rem, 4.5vw, 3.25rem);      /* ruimte boven en onder een sectie */
     --menu-h: 72px;
     --rond: 12px;                               /* hoeken van kaarten en afbeeldingen */

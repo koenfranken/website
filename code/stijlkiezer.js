@@ -94,20 +94,21 @@ const PATRONEN = [
     ['blad', 'Blaadjes'], ['kiezels', 'Kiezels'], ['terrazzo', 'Terrazzo'], ['topografie', 'Hoogtelijnen'],
 ];
 
+// Hoeken, ruimte en invagen: dezelfde keuzes als in site.md (VORMEN in script.js)
+const hoofdletter = w => w.charAt(0).toUpperCase() + w.slice(1);
+const vormOpties = naam => Object.fromEntries(['recht', 'licht rond', 'rond', 'heel rond', 'compact', 'normaal', 'ruim', 'aan', 'uit']
+    .filter(w => w in VORMEN[naam]).map(w => [w, hoofdletter(w)]));
 const VORM = {
     basis: { naam: 'Achtergrond van de pagina', opties: { licht: 'Licht', zacht: 'Zacht getint', donker: 'Donker' } },
-    rond: { naam: 'Hoeken', opties: { 0: 'Recht', 12: 'Licht rond', 20: 'Rond', 32: 'Heel rond' } },
-    ruimte: { naam: 'Ruimte tussen secties', opties: { compact: 'Compact', normaal: 'Normaal', ruim: 'Ruim' } },
-    beweging: { naam: 'Invagen bij scrollen', opties: { aan: 'Aan', uit: 'Uit' } },
+    hoeken: { naam: 'Hoeken', opties: vormOpties('hoeken') },
+    ruimte: { naam: 'Ruimte tussen secties', opties: vormOpties('ruimte') },
+    invagen: { naam: 'Invagen bij scrollen', opties: vormOpties('invagen') },
 };
 // De rollen van de pagina per achtergrond; gelijk aan [thema licht|zacht|donker] in site.md
 const BASIS = {
     zacht: { achtergrond: 'zacht', tekst: 'donker', koppen: 'donker', accent: 'primair', knoptekst: 'licht' },
     donker: { achtergrond: 'donker', tekst: 'licht', koppen: 'licht', accent: 'accent', knoptekst: 'donker' },
 };
-// Hoeken van knoppen bij elke keuze: kleiner dan bij kaarten, en bij Heel rond helemaal rond
-const KNOPROND = { 0: '0px', 12: '6px', 20: '12px', 32: '999px' };
-const RUIMTE = { compact: 'clamp(1.25rem, 3vw, 2rem)', ruim: 'clamp(3rem, 7vw, 5.5rem)' };
 
 const WENSEN = [
     'Contactformulier', 'Online afspraken maken', 'Tarieven', 'Veelgestelde vragen', 'Ervaringen van klanten',
@@ -120,7 +121,7 @@ const WENSEN = [
 const SLEUTEL = 'stijlkiezer';
 const STANDAARD = {
     palet: 'zeezout', font: 'fraunces', logo: 'vonk', naam: '',
-    basis: 'licht', rond: '12', ruimte: 'normaal', beweging: 'aan',
+    basis: 'licht', hoeken: 'licht rond', ruimte: 'normaal', invagen: 'aan',
     hart: { palet: [], font: [], logo: [], patroon: [], sectie: [] },
     wensen: [], notitie: '',
 };
@@ -205,10 +206,11 @@ const huidigeNaam = () => st.naam.trim() || origineleNaam || 'Studio Lumen';
 function pasToe() {
     const p = palet(), f = font();
     const regels = Object.entries(p.k).map(([naam, waarde]) => `--kleur-${naam}: ${waarde} !important;`);
-    regels.push(`--font-koppen: '${f.kop}' !important;`, `--font-tekst: '${f.tekst}' !important;`, `--rond: ${Number(st.rond)}px !important;`, `--rond-knop: ${KNOPROND[st.rond]} !important;`);
-    if (RUIMTE[st.ruimte]) regels.push(`--ruimte: ${RUIMTE[st.ruimte]} !important;`);
+    regels.push(`--font-koppen: '${f.kop}' !important;`, `--font-tekst: '${f.tekst}' !important;`);
+    for (const naam of ['hoeken', 'ruimte', 'invagen']) {
+        for (const [variabele, waarde] of Object.entries(VORMEN[naam][st[naam]])) regels.push(`${variabele}: ${waarde} !important;`);
+    }
     if (BASIS[st.basis]) for (const [rol, kleur] of Object.entries(BASIS[st.basis])) regels.push(`--${rol}: var(--kleur-${kleur}) !important;`);
-    if (st.beweging === 'uit') regels.push('--reveal-duration: 0s !important;', '--reveal-distance: 0px !important;');
     stijlElement.textContent = `:root { ${regels.join(' ')} color-scheme: ${st.basis === 'donker' ? 'dark' : 'light'} !important; }`;
     laadFonts([f]);
     if (origineleNaam !== null) { tekenLogo(); zetNaam(); }
@@ -321,7 +323,15 @@ function patroonKaart([bestand, naam]) {
 function vormKeuze(sleutel) {
     const { naam, opties } = VORM[sleutel];
     return `<fieldset class="sk-segment"><legend>${naam}</legend>${Object.entries(opties).map(([w, t]) =>
-        `<button type="button" data-vorm="${sleutel}" data-id="${w}" aria-pressed="false">${t}</button>`).join('')}</fieldset>`;
+        `<button type="button" data-vorm="${sleutel}" data-id="${w}" aria-pressed="false">${t}</button>`).join('')}${
+        sleutel === 'invagen' ? '<button type="button" data-afspelen>▶ Bekijk</button>' : ''}</fieldset>`;
+}
+
+// Het invagen nog eens laten zien: blokken in beeld weer onzichtbaar, dan opnieuw starten (script.js)
+function speelInvagenAf() {
+    document.querySelectorAll('.reveal.visible').forEach(blok => blok.classList.remove('visible'));
+    void document.body.offsetHeight;   // eerst de onzichtbare toestand tekenen, anders is er niets te zien
+    activeerInvagen();
 }
 
 
@@ -353,7 +363,7 @@ function maakPaneel() {
                 <label class="sk-naamveld">Naam van je bedrijf<input type="text" data-naamveld placeholder="${ontsnap(origineleNaam || '')}" maxlength="40"></label>
                 <div class="sk-logos">${LOGOS.map(l => `<button type="button" class="sk-logo" data-kies="logo" data-id="${l.id}" title="${l.naam}">
                     ${l.svg ? merkSvg(l) : '<span class="sk-aa" data-initiaal></span>'}<small>${l.naam}</small></button>`).join('')}</div></div>
-            <div data-paneel="3" hidden>${vormKeuze('rond')}${vormKeuze('ruimte')}${vormKeuze('beweging')}</div>
+            <div data-paneel="3" hidden>${vormKeuze('hoeken')}${vormKeuze('ruimte')}${vormKeuze('invagen')}</div>
         </div>
         <footer><button type="button" class="sk-herstel">Herstel</button>
             ${opStijlpagina ? '<a href="#samenvatting">Naar de samenvatting ↓</a>' : '<a href="stijl.html">Alles bekijken en versturen →</a>'}</footer>`;
@@ -436,7 +446,7 @@ function samenvatting(compleet) {
         `Palet: ${p.naam}`,
         `Letters: ${f.naam} (${f.kop} + ${f.tekst})`,
         `Logo: ${l.naam}`,
-        `Vorm: ${VORM.basis.opties[st.basis]} · hoeken ${VORM.rond.opties[st.rond]?.toLowerCase()} · ruimte ${st.ruimte} · invagen ${st.beweging}`,
+        `Vorm: achtergrond ${st.basis} · hoeken ${st.hoeken} · ruimte ${st.ruimte} · invagen ${st.invagen}`,
     ];
     const bewaard = [
         ['Paletten', namen('palet', PALETTEN, x => x?.naam)],
@@ -448,8 +458,16 @@ function samenvatting(compleet) {
     if (bewaard.length) regels.push('', '♥ Bewaard', ...bewaard.map(([s, lijst]) => `${s}: ${lijst.join(', ')}`));
     if (st.wensen.length) regels.push('', `Wensen: ${st.wensen.join(', ')}`);
     if (compleet && st.notitie.trim()) regels.push('', `Opmerkingen: ${st.notitie.trim()}`);
-    if (compleet) regels.push('', `Bekijk het zelf: ${deelLink()}`);
+    if (compleet) regels.push('', `Bekijk het zelf: ${deelLink()}`, '', 'Voor site.md:', ...siteMd());
     return regels.join('\n');
+}
+
+// De keuze als regels voor site.md: zo neemt de bouwer hem één op één over
+function siteMd() {
+    const p = palet(), f = font();
+    return ['[site]', `naam: ${huidigeNaam()}`, `font-koppen: ${f.kop}`, `font-tekst: ${f.tekst}`, `thema: ${st.basis}`,
+        `hoeken: ${st.hoeken}`, `ruimte: ${st.ruimte}`, `invagen: ${st.invagen}`, '',
+        '[kleuren]', ...Object.entries(p.k).map(([naam, waarde]) => `${naam}: ${waarde}`)];
 }
 
 function werkSamenvattingBij() {
@@ -513,12 +531,14 @@ document.addEventListener('click', e => {
     const vorm = e.target.closest('[data-vorm]');
     const hart = e.target.closest('[data-hart]');
     if (kies) st[kies.dataset.kies] = kies.dataset.id;
+    else if (e.target.closest('[data-afspelen]')) return speelInvagenAf();
     else if (vorm) st[vorm.dataset.vorm] = vorm.dataset.id;
     else if (hart) {
         const lijst = st.hart[hart.dataset.hart], id = hart.dataset.id;
         st.hart[hart.dataset.hart] = lijst.includes(id) ? lijst.filter(x => x !== id) : [...lijst, id];
     } else return;
     pasToe(); werkBij();
+    if (vorm?.dataset.vorm === 'invagen') speelInvagenAf();
 });
 document.addEventListener('input', e => {
     if (!e.target.matches('[data-naamveld]')) return;

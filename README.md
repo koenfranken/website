@@ -35,6 +35,9 @@ beschrijving: Korte omschrijving voor Google.
 font-koppen: Fraunces                           ← naam zoals op fonts.google.com
 font-tekst: Manrope
 thema: licht                                    ← thema van de pagina, menubalk en secties zonder thema
+hoeken: licht rond                              ← recht · licht rond · rond · heel rond
+ruimte: normaal                                 ← compact · normaal · ruim (boven en onder elke sectie)
+invagen: aan                                    ← aan · uit (blokken vagen in en schuiven omhoog bij scrollen)
 
 [kleuren]
 licht: #F6F4EF          ← het palet: eigen namen, als #rrggbb
@@ -54,7 +57,9 @@ knoptekst: donker       ← tekst op een knop (die de accentkleur heeft)
 
 **Tip:** geef kleuren een naam naar hun *rol* (licht, donker, primair …), niet naar hun tint (groen, rood …). Dan vervang je het hele palet zonder dat er een thema hoeft te veranderen. De stijlkiezer werkt zo.
 
-Verplicht zijn `titel`, `thema`, `font-koppen` en `font-tekst`. Ontbreekt er één, of klopt er iets niet (onbekende kleurnaam, fout in de opbouw), dan staat er een rode foutmelding bovenaan de pagina. Het menu is een lijst met links; de footer is vrije tekst:
+Verplicht zijn `titel`, `thema`, `font-koppen` en `font-tekst`. Zonder `hoeken`, `ruimte` of `invagen` geldt de eerste keuze uit het rijtje (licht rond, normaal, aan).
+
+**Alles wat per klant verschilt, staat in `site.md`** (en in de `.md`-bestanden en `images/`). `code/` is voor elke site hetzelfde. Ontbreekt er één, of klopt er iets niet (onbekende kleurnaam, fout in de opbouw), dan staat er een rode foutmelding bovenaan de pagina. Het menu is een lijst met links; de footer is vrije tekst:
 
 ```
 [menu]
@@ -172,6 +177,8 @@ Paden (`images/…`, `voorwaarden.html`) schrijf je vanaf de plek van het `.md`-
 - **Op elke pagina** staat rechtsonder een knop *Stijl*. Daarmee wissel je palet, letters, logo, achtergrond, hoeken, ruimte en beweging, en typ je de naam van je eigen bedrijf. De hele site past zich meteen aan.
 - **Op `stijl.html`** staat alles groot, met hartjes om favorieten te bewaren, een lijst met wensen, een opmerkingenveld en een samenvatting. Die kopieer je, mail je, of deel je als link: wie de link opent, ziet de site precies zo.
 - **Hartjes per sectie:** met `data-hartjes` op de `<script>`-tag (zie `bouwstenen.html`) krijgt elke sectie met een label een knop *Mooi*.
+- De samenvatting (kopiëren of mailen) eindigt met de regels voor `site.md`: die neem je één op één over. Het logo staat er met naam in.
+- Bij *Invagen* speelt **▶ Bekijk** het invagen nog eens af.
 - Het e-mailadres voor *Mail mijn keuze* zet je in `stijl.md`: `<div id="stijlkiezer" data-mail="jij@voorbeeld.nl">`.
 - De keuze blijft bewaard in de browser van de bezoeker (localStorage).
 - Paletten, fonts en logo's staan bovenaan `stijlkiezer.js` en zijn makkelijk aan te vullen. Elk palet gebruikt dezelfde zes kleurnamen als `site.md`.
@@ -199,6 +206,6 @@ Open http://localhost:8000. Dubbelklikken op een `.html`-bestand werkt niet: de 
 
 ## Animaties
 
-Het invagen is in te stellen bovenaan `code/styles.css`: `--reveal-duration`, `--reveal-distance`, `--reveal-stagger`, `--reveal-ease` en `--font-wait`.
+Aan of uit zet je in `site.md` (`invagen:`). De details staan bovenaan `code/styles.css` en gelden voor alle sites: `--reveal-duration`, `--reveal-distance`, `--reveal-stagger`, `--reveal-ease` en `--font-wait`.
 
 > De algemene voorwaarden zijn voorbeeldtekst. Laat ze controleren voordat je ze gebruikt.

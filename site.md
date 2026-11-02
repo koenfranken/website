@@ -14,6 +14,9 @@ beschrijving: Studio Lumen helpt mensen en teams helder te denken en met plezier
 font-koppen: Fraunces
 font-tekst: Manrope
 thema: licht
+hoeken: licht rond
+ruimte: normaal
+invagen: aan
 
 [kleuren]
 licht: #F6F4EF

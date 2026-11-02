@@ -256,6 +256,37 @@ function kleur(naam, kleuren) {
     return `var(--kleur-${naam})`;
 }
 
+// Vorm-instellingen in [site]: per keuze de CSS-variabelen die erbij horen.
+// Zonder deze regel in site.md gelden de standaardwaarden uit styles.css (die horen bij de eerste
+// keuze van elk rijtje). De stijlkiezer gebruikt dezelfde lijst.
+const VORMEN = {
+    hoeken: {
+        'licht rond': { '--rond': '12px', '--rond-knop': '6px' },
+        'recht': { '--rond': '0px', '--rond-knop': '0px' },
+        'rond': { '--rond': '20px', '--rond-knop': '12px' },
+        'heel rond': { '--rond': '32px', '--rond-knop': '999px' },
+    },
+    ruimte: {
+        'normaal': { '--ruimte': 'clamp(2rem, 4.5vw, 3.25rem)' },
+        'compact': { '--ruimte': 'clamp(1.25rem, 3vw, 2rem)' },
+        'ruim': { '--ruimte': 'clamp(3rem, 7vw, 5.5rem)' },
+    },
+    invagen: {
+        'aan': { '--reveal-duration': '.5s', '--reveal-distance': '32px' },
+        'uit': { '--reveal-duration': '0s', '--reveal-distance': '0px' },
+    },
+};
+
+// "hoeken: rond" in [site] → --rond en --rond-knop op de pagina
+function zetVormen(site) {
+    for (const [naam, keuzes] of Object.entries(VORMEN)) {
+        if (!site[naam]) continue;
+        const waarden = keuzes[site[naam].toLowerCase()];
+        if (!waarden) throw new Error(`"${naam}: ${site[naam]}" bestaat niet; kies ${Object.keys(keuzes).join(', ')}`);
+        for (const [variabele, waarde] of Object.entries(waarden)) document.documentElement.style.setProperty(variabele, waarde);
+    }
+}
+
 // De rollen die een [thema] invult. Elke rol wordt een CSS-variabele: achtergrond → --achtergrond.
 const ROLLEN = ['achtergrond', 'tekst', 'koppen', 'accent', 'knoptekst'];
 
@@ -515,6 +546,7 @@ function openExterneLinksApart() {
 // Ze krijgen een volgnummer (0, 1, 2 …) in de volgorde van de pagina; de CSS laat elk
 // volgend blok --reveal-stagger later beginnen. Komen meerdere rijen tegelijk in beeld
 // (bij het laden), dan loopt de telling door over die rijen.
+// Opnieuw aanroepen speelt het nog eens af voor blokken zonder .visible (zo doet de stijlkiezer dat).
 function activeerInvagen() {
     // Een rij telt als in beeld zodra de bovenkant boven de onderste 10% van het scherm komt,
     // ongeacht hoe hoog de rij is (rootMargin haalt die 10% van het scherm af).
@@ -527,7 +559,7 @@ function activeerInvagen() {
         });
         rijen.forEach(rij => waarnemer.unobserve(rij));
     }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
-    document.querySelectorAll('.rij').forEach(rij => waarnemer.observe(rij));
+    document.querySelectorAll('.rij').forEach(rij => rij.querySelector('.reveal:not(.visible)') && waarnemer.observe(rij));
 }
 
 
@@ -565,6 +597,7 @@ async function laadTekst(adres) {
 
         zetTitelEnBeschrijving(instellingen);
         zetKleuren(stijl.kleuren);
+        zetVormen(instellingen);
         zetKleurrollen(document.documentElement, { thema: instellingen.thema }, stijl);
         fontsGeladen = Promise.all([
             laadFont(instellingen['font-koppen'], '--font-koppen', ''),

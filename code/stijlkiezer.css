@@ -84,7 +84,7 @@
 /* Segmentknoppen: hoeken, ruimte, beweging, achtergrond */
 .sk-segment { border: 0; padding: 0; margin: .5rem 0 0; min-width: 0; }
 .sk-segment legend { font-weight: 600; font-size: .85rem; margin-bottom: .35rem; padding: 0; }
-.sk-segment { display: flex; flex-wrap: wrap; gap: .3rem; }
+.sk-segment { display: flex; flex-wrap: wrap; align-content: start; gap: .3rem; }   /* knoppen niet uitrekken als een buur hoger is */
 .sk-segment legend { width: 100%; }
 .sk-segment button {
     flex: 1 1 auto; padding: .45rem .7rem; border-radius: 8px; cursor: pointer;
