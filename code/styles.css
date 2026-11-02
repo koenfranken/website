@@ -16,7 +16,6 @@
     --rond-knop: 6px;                           /* hoeken van knoppen */
 
     /* Animatie bij het laden en scrollen */
-    --fade: .5s;                           /* invagen van de hele pagina */
     --reveal-duration: .5s;                 /* duur van de fade-in per blok */
     --reveal-distance: 32px;                /* afstand die een blok omhoog schuift */
     --reveal-stagger: .1s;                 /* tijd tussen het begin van twee blokken in een rij */
@@ -32,7 +31,6 @@ body {
     color: var(--tekst);
     background: var(--achtergrond);
     -webkit-font-smoothing: antialiased;
-    transition: opacity var(--fade) var(--reveal-ease);
 }
 /* Onzichtbaar tot het script klaar is (klasse .ready); als vangnet toch zichtbaar na 2s */
 html:not(.ready) body { opacity: 0; animation: toon 0s 2s forwards; }

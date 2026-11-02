@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invagen bekijken</title>
+<!-- Testpagina: speelt het laden van een pagina vertraagd af, met nummers bij elk blok.
+     Verandert niets aan de site zelf; alles gebeurt in het venster links. -->
+<style>
+  body { margin: 0; height: 100vh; display: grid; grid-template-columns: 1fr 340px; font: 14px/1.45 system-ui, sans-serif; color: #1d1d1f; }
+  .venster { display: grid; place-items: start center; background: #e9e9ec; overflow: hidden; }
+  iframe { width: 100%; height: 100vh; border: 0; background: #fff; }
+  aside { display: flex; flex-direction: column; gap: .8rem; padding: 1rem; border-left: 1px solid #ddd; min-height: 0; }
+  label { display: block; }
+  select { font: inherit; }
+  fieldset { border: 1px solid #ddd; border-radius: 8px; padding: .5rem .75rem; }
+  button { font: inherit; font-weight: 600; padding: .6rem; border: 0; border-radius: 8px; background: #1d1d1f; color: #fff; cursor: pointer; }
+  small { color: #666; }
+  ol { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: .5rem; list-style: none; background: #f4f4f6; border-radius: 8px; font: 12px/1.6 ui-monospace, Consolas, monospace; }
+  ol .klaar { color: #c0136f; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="venster"><iframe id="site" title="De site"></iframe></div>
+<aside>
+  <strong>Invagen bekijken</strong>
+  <label>Pagina
+    <select id="pagina"><option>index.html</option><option>bouwstenen.html</option><option>stijl.html</option><option>voorwaarden.html</option></select></label>
+  <label>Scherm
+    <select id="breedte"><option value="100%">Computer</option><option value="390px">Telefoon</option></select></label>
+  <label>Snelheid
+    <select id="factor"><option value="1">Echt (1×)</option><option value="3">3× trager</option><option value="5" selected>5× trager</option><option value="10">10× trager</option></select></label>
+  <fieldset><legend>Effecten</legend>
+    <label><input type="checkbox" id="blokfade" checked> 1. Blokken vagen in</label>
+    <label><input type="checkbox" id="omhoog" checked> 2. Blokken schuiven omhoog</label>
+    <label><input type="checkbox" id="nummers" checked> Nummers en randen tonen</label>
+  </fieldset>
+  <button id="speel">▶ Opnieuw afspelen</button>
+  <small>Elk blok met een roze rand vaagt apart in. Het nummer is de volgorde. Scroll in de site: rijen die in beeld komen, starten dan pas.</small>
+  <ol id="log"></ol>
+</aside>
+
+<script>
+const $ = id => document.getElementById(id);
+const frame = $('site'), log = $('log');
+let start = 0;
+
+function meld(tekst, klasse) {
+    const li = Object.assign(document.createElement('li'), { textContent: `${String(Math.round(performance.now() - start)).padStart(5)} ms  ${tekst}`, className: klasse || '' });
+    log.append(li);
+    li.scrollIntoView({ block: 'nearest' });
+}
+
+function speel() {
+    log.innerHTML = '';
+    frame.style.width = $('breedte').value;
+    const stempel = 't' + Date.now();
+    start = performance.now();
+    frame.src = `../${$('pagina').value}?${stempel}`;
+    meld('Pagina wordt opgevraagd');
+    // Wachten tot styles.css binnen is, maar de pagina nog niet zichtbaar: dan de instellingen aanpassen
+    const wacht = () => {
+        const doc = frame.contentDocument;
+        const klaarVoorAanpassen = doc?.URL.includes(stempel) && doc.head
+            && getComputedStyle(doc.documentElement).getPropertyValue('--reveal-duration').trim();
+        if (klaarVoorAanpassen) volg(doc); else requestAnimationFrame(wacht);
+    };
+    wacht();
+}
+
+function volg(doc) {
+    const f = Number($('factor').value);
+    const echt = naam => parseFloat(getComputedStyle(doc.documentElement).getPropertyValue(naam));
+    const duur = echt('--reveal-duration'), stap = echt('--reveal-stagger'), afstand = echt('--reveal-distance');
+    meld(`Instellingen: blok ${duur}s, ${stap}s tussen blokken, ${afstand}px omhoog`);
+
+    const stijl = doc.createElement('style');
+    stijl.textContent = `
+        :root {
+            --reveal-duration: ${duur * f}s !important;
+            --reveal-stagger: ${stap * f}s !important;
+            ${$('omhoog').checked ? '' : '--reveal-distance: 0px !important;'}
+        }
+        ${$('blokfade').checked ? '' : '.js .reveal { opacity: 1 !important; }'}
+        ${$('nummers').checked ? `
+        .reveal { outline: 2px dashed #e0218a; outline-offset: 3px; }
+        .test-nr { position: absolute; z-index: 50; top: -12px; left: -12px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px;
+                   background: #e0218a; color: #fff; font: 700 13px/24px system-ui, sans-serif; text-align: center; pointer-events: none; }` : ''}`;
+    doc.head.append(stijl);
+
+    let nr = 0, mainGezien = false;
+    const beschrijf = el => {
+        const soort = el.classList.contains('kaart') ? 'kaart' : el.tagName === 'LI' ? 'tijdlijn-item' : 'sectie';
+        const binnen = el.parentElement.closest('.reveal') ? ' (binnen een ander blok!)' : '';
+        const tekst = el.textContent.trim().replace(/\s+/g, ' ');
+        return `${soort}${binnen} ${tekst ? `"${tekst.slice(0, 28)}…"` : '(afbeelding)'}`;
+    };
+    new frame.contentWindow.MutationObserver(wijzigingen => {
+        if (!mainGezien && doc.querySelector('main')) { mainGezien = true; meld('Tekst en opmaak gebouwd (nog onzichtbaar)'); }
+        // Eerst "klaar" melden, dan de blokken: script.js doet beide in hetzelfde moment
+        if (doc.documentElement.classList.contains('ready') && !doc.documentElement.dataset.testKlaar) {
+            doc.documentElement.dataset.testKlaar = '1';
+            meld('Pagina klaar: wordt zichtbaar', 'klaar');
+        }
+        for (const { target: el } of wijzigingen) {
+            if (!el.classList?.contains('visible') || el.dataset.testNr) continue;
+            el.dataset.testNr = ++nr;
+            const wachttijd = (Number(el.style.getPropertyValue('--volgorde')) || 0) * stap * f;
+            meld(`#${nr} ${beschrijf(el)} start na ${wachttijd.toFixed(1)}s`);
+            if ($('nummers').checked) {
+                if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+                el.append(Object.assign(doc.createElement('span'), { className: 'test-nr', textContent: nr }));
+            }
+        }
+    }).observe(doc.documentElement, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
+}
+
+$('speel').addEventListener('click', speel);
+speel();
+</script>
+</body>
+</html>

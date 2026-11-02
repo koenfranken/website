@@ -199,6 +199,6 @@ Open http://localhost:8000. Dubbelklikken op een `.html`-bestand werkt niet: de 
 
 ## Animaties
 
-Het invagen is in te stellen bovenaan `code/styles.css`: `--fade`, `--reveal-duration`, `--reveal-distance`, `--reveal-stagger`, `--reveal-ease` en `--font-wait`.
+Het invagen is in te stellen bovenaan `code/styles.css`: `--reveal-duration`, `--reveal-distance`, `--reveal-stagger`, `--reveal-ease` en `--font-wait`.
 
 > De algemene voorwaarden zijn voorbeeldtekst. Laat ze controleren voordat je ze gebruikt.
