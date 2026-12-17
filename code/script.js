@@ -1,6 +1,6 @@
 /*
  * Bouwt de pagina op uit twee tekstbestanden:
- *   - site.md: instellingen die voor de hele site gelden (naam, logo, kleuren, thema's, menu, footer)
+ *   - site.md: instellingen die voor de hele site gelden (naam, logo, vorm, kleuren, thema's, menu, footer)
  *   - de .md van deze pagina: de rijen en secties, en eventueel instellingen die afwijken
  *
  * Welke bestanden dat zijn, staat in de HTML-pagina:
@@ -238,6 +238,59 @@ function zetTitelEnBeschrijving(site) {
     }
     if (site.logo) {
         document.head.append(Object.assign(document.createElement('link'), { rel: 'icon', href: site.logo }));
+    }
+}
+
+// De optionele regels in [site] voor de vorm van de site. Elke regel zet een CSS-variabele;
+// zonder de regel geldt de standaard uit styles.css (bovenaan, bij :root).
+//   lengte: een getal (pixels) of een CSS-maat, zoals 2rem of clamp(1rem, 3vw, 2rem)
+//   tijd:   een getal (seconden) of een CSS-tijd, zoals 300ms
+// Bij `woorden` mag je ook een van die woorden schrijven.
+const VORM = {
+    breedte:              { variabele: '--breedte', soort: 'lengte' },
+    marge:                { variabele: '--marge', soort: 'lengte' },
+    menuhoogte:           { variabele: '--menu-h', soort: 'lengte' },
+    hoeken:               { variabele: '--rond', soort: 'lengte',
+                            woorden: { recht: '0px', 'licht rond': '6px', rond: '12px', 'heel rond': '28px' } },
+    ruimte:               { variabele: '--ruimte', soort: 'lengte',
+                            woorden: { compact: 'var(--ruimte-compact)', normaal: 'var(--ruimte-normaal)', ruim: 'var(--ruimte-ruim)' } },
+    'ruimte-naast':       { variabele: '--tussenruimte', soort: 'lengte',
+                            woorden: { compact: 'var(--tussenruimte-compact)', normaal: 'var(--tussenruimte-normaal)', ruim: 'var(--tussenruimte-ruim)' } },
+    'invagen-pagina':     { variabele: '--fade', soort: 'tijd' },
+    'invagen-duur':       { variabele: '--reveal-duration', soort: 'tijd' },
+    'invagen-afstand':    { variabele: '--reveal-distance', soort: 'lengte' },
+    'invagen-na-elkaar':  { variabele: '--reveal-stagger', soort: 'tijd' },
+};
+const SITE_REGELS = ['naam', 'logo', 'titel', 'beschrijving', 'font-koppen', 'font-tekst', 'thema',
+    ...Object.keys(VORM), 'invagen', 'font-wachttijd'];
+
+function zetVorm(site) {
+    const onbekend = Object.keys(site).find(naam => !SITE_REGELS.includes(naam));
+    if (onbekend) throw new Error(`"${onbekend}:" bestaat niet in [site]; kies uit ${SITE_REGELS.join(', ')}`);
+    const root = document.documentElement;
+
+    for (const [naam, { variabele, soort, woorden = {} }] of Object.entries(VORM)) {
+        const waarde = site[naam];
+        if (!waarde) continue;
+        let css = woorden[waarde];
+        if (!css && /^-?\d*\.?\d+$/.test(waarde)) css = soort === 'lengte' ? `${waarde}px` : `${waarde}s`;
+        if (!css && CSS.supports(soort === 'lengte' ? 'padding-top' : 'transition-duration', waarde)) css = waarde;
+        if (!css) {
+            const voorbeeld = soort === 'lengte' ? 'een getal (pixels) of een maat zoals 2rem' : 'een getal (seconden) of een tijd zoals 300ms';
+            const keuzes = Object.keys(woorden).length ? `${Object.keys(woorden).join(', ')} of ` : '';
+            throw new Error(`"${naam}: ${waarde}" klopt niet; schrijf ${keuzes}${voorbeeld}`);
+        }
+        root.style.setProperty(variabele, css);
+    }
+
+    if (site.invagen) {
+        if (!['aan', 'uit'].includes(site.invagen)) throw new Error(`"invagen: ${site.invagen}" klopt niet; schrijf aan of uit`);
+        root.dataset.invagen = site.invagen;
+    }
+    if (site['font-wachttijd']) {
+        const seconden = Number(site['font-wachttijd']);
+        if (!(seconden >= 0)) throw new Error(`"font-wachttijd: ${site['font-wachttijd']}" klopt niet; schrijf een aantal seconden, bijv. 1`);
+        root.style.setProperty('--font-wait', seconden * 1000);
     }
 }
 
@@ -554,6 +607,7 @@ async function laadTekst(adres) {
         const footer = pagina.footer ?? site.footer;
 
         zetTitelEnBeschrijving(instellingen);
+        zetVorm(instellingen);
         zetKleuren(stijl.kleuren);
         zetKleurrollen(document.documentElement, { thema: instellingen.thema }, stijl);
         fontsGeladen = Promise.all([

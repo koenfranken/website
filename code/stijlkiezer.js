@@ -5,6 +5,7 @@
  *
  *   - De gekozen paletkleuren en fonts worden CSS-variabelen met !important, zodat ze
  *     winnen van wat site.md instelt. Thema's verwijzen naar die kleuren, dus alles kleurt mee.
+ *   - Hoeken, ruimte en invagen volgen site.md ([site]) tot de bezoeker er zelf een kiest.
  *   - Het logo (images/logo.svg) wordt opnieuw getekend in de gekozen kleuren.
  *   - De keuze blijft bewaard in de browser, en is te delen als link (?stijl=…).
  *
@@ -105,7 +106,7 @@ const BASIS = {
     zacht: { achtergrond: 'zacht', tekst: 'donker', koppen: 'donker', accent: 'primair', knoptekst: 'licht' },
     donker: { achtergrond: 'donker', tekst: 'licht', koppen: 'licht', accent: 'accent', knoptekst: 'donker' },
 };
-const RUIMTE = { compact: 'clamp(1.25rem, 3vw, 2rem)', ruim: 'clamp(3rem, 7vw, 5.5rem)' };
+// De keuzes voor ruimte staan als --ruimte-compact|normaal|ruim in styles.css
 
 const WENSEN = [
     'Contactformulier', 'Online afspraken maken', 'Tarieven', 'Veelgestelde vragen', 'Ervaringen van klanten',
@@ -118,10 +119,13 @@ const WENSEN = [
 const SLEUTEL = 'stijlkiezer';
 const STANDAARD = {
     palet: 'zeezout', font: 'fraunces', logo: 'vonk', naam: '',
-    basis: 'licht', rond: '12', ruimte: 'normaal', beweging: 'aan',
+    basis: 'licht', rond: '', ruimte: '', beweging: '',   // '' = zoals in site.md
     hart: { palet: [], font: [], logo: [], patroon: [], sectie: [] },
     wensen: [], notitie: '',
+    versie: 2,
 };
+// Tot versie 2 stonden hoeken, ruimte en invagen altijd vast op deze waarden; site.md telde niet mee.
+const OUDE_VORM = { rond: '12', ruimte: 'normaal', beweging: 'aan' };
 const kopie = o => JSON.parse(JSON.stringify(o));
 let st = kopie(STANDAARD);
 try { st = mengIn(st, JSON.parse(localStorage.getItem(SLEUTEL) || '{}')); } catch { /* geen opslag: dan maar zonder */ }
@@ -147,6 +151,11 @@ function mengIn(doel, bron) {
     if (!PALETTEN.some(p => p.id === doel.palet)) doel.palet = STANDAARD.palet;
     if (!FONTS.some(f => f.id === doel.font)) doel.font = STANDAARD.font;
     if (!LOGOS.some(l => l.id === doel.logo)) doel.logo = STANDAARD.logo;
+    for (const k in OUDE_VORM) {
+        const oud = bron.versie !== STANDAARD.versie && doel[k] === OUDE_VORM[k];
+        if (oud || !(doel[k] in VORM[k].opties)) doel[k] = '';
+    }
+    doel.versie = STANDAARD.versie;
     return doel;
 }
 const bewaar = () => { try { localStorage.setItem(SLEUTEL, JSON.stringify(st)); } catch { /* privémodus */ } };
@@ -196,16 +205,30 @@ const merkSvg = (l, kleuren = varKleuren, f) =>
     `<svg viewBox="0 0 100 100" aria-hidden="true">${tekenMerk(l, kleuren, f)}</svg>`;
 
 let origineleNaam = null;      // naam uit site.md, gelezen uit de menubalk
+let siteInvagen = 'aan';       // invagen uit site.md, gelezen bij het opstarten
+
+// De vorm die nu geldt: de keuze van de bezoeker, of anders wat site.md instelt.
+// Is dat iets anders dan een van de knoppen (bijv. hoeken: 9), dan is er geen knop aan.
+function vormNu(sleutel) {
+    if (st[sleutel]) return st[sleutel];
+    const css = naam => getComputedStyle(document.documentElement).getPropertyValue(naam).trim();
+    if (sleutel === 'rond') return String(parseFloat(css('--rond')));
+    if (sleutel === 'ruimte') return Object.keys(VORM.ruimte.opties).find(k => css(`--ruimte-${k}`) === css('--ruimte')) ?? '';
+    if (sleutel === 'beweging') return siteInvagen;
+    return '';
+}
 let titelSjabloon = '';        // de oorspronkelijke paginatitel
 const huidigeNaam = () => st.naam.trim() || origineleNaam || 'Studio Lumen';
 
 function pasToe() {
     const p = palet(), f = font();
     const regels = Object.entries(p.k).map(([naam, waarde]) => `--kleur-${naam}: ${waarde} !important;`);
-    regels.push(`--font-koppen: '${f.kop}' !important;`, `--font-tekst: '${f.tekst}' !important;`, `--rond: ${Number(st.rond)}px !important;`);
-    if (RUIMTE[st.ruimte]) regels.push(`--ruimte: ${RUIMTE[st.ruimte]} !important;`);
+    regels.push(`--font-koppen: '${f.kop}' !important;`, `--font-tekst: '${f.tekst}' !important;`);
+    if (st.rond) regels.push(`--rond: ${Number(st.rond)}px !important;`);
+    if (st.ruimte) regels.push(`--ruimte: var(--ruimte-${st.ruimte}) !important;`);
     if (BASIS[st.basis]) for (const [rol, kleur] of Object.entries(BASIS[st.basis])) regels.push(`--${rol}: var(--kleur-${kleur}) !important;`);
-    if (st.beweging === 'uit') regels.push('--reveal-duration: 0s !important;', '--reveal-distance: 0px !important;');
+    // Pas na het opstarten: daarvoor heeft script.js invagen uit site.md nog niet gezet
+    if (origineleNaam !== null) document.documentElement.dataset.invagen = st.beweging || siteInvagen;
     stijlElement.textContent = `:root { ${regels.join(' ')} color-scheme: ${st.palet === 'nacht' ? 'dark' : 'light'}; }`;
     laadFonts([f]);
     if (origineleNaam !== null) { tekenLogo(); zetNaam(); }
@@ -428,7 +451,7 @@ function samenvatting(compleet) {
         `Palet: ${p.naam}`,
         `Letters: ${f.naam} (${f.kop} + ${f.tekst})`,
         `Logo: ${l.naam}`,
-        `Vorm: ${VORM.basis.opties[st.basis]} · hoeken ${VORM.rond.opties[st.rond]?.toLowerCase()} · ruimte ${st.ruimte} · invagen ${st.beweging}`,
+        `Vorm: ${VORM.basis.opties[st.basis]} · hoeken ${VORM.rond.opties[vormNu('rond')]?.toLowerCase() ?? 'eigen maat'} · ruimte ${vormNu('ruimte') || 'eigen maat'} · invagen ${vormNu('beweging')}`,
     ];
     const bewaard = [
         ['Paletten', namen('palet', PALETTEN, x => x?.naam)],
@@ -480,7 +503,7 @@ function werkBij() {
         if (k.classList.contains('sk-kies')) k.textContent = aan ? 'Gekozen' : 'Kies';
         k.closest('.sk-optie')?.classList.toggle('sk-gekozen', aan);
     });
-    document.querySelectorAll('[data-vorm]').forEach(k => k.setAttribute('aria-pressed', String(st[k.dataset.vorm]) === k.dataset.id));
+    document.querySelectorAll('[data-vorm]').forEach(k => k.setAttribute('aria-pressed', String(vormNu(k.dataset.vorm)) === k.dataset.id));
     document.querySelectorAll('[data-hart]').forEach(h => h.setAttribute('aria-pressed', st.hart[h.dataset.hart].includes(h.dataset.id)));
     document.querySelectorAll('[data-naam]').forEach(e => e.textContent = naam);
     document.querySelectorAll('[data-initiaal]').forEach(e => e.textContent = naam.charAt(0).toUpperCase());
@@ -525,6 +548,7 @@ document.addEventListener('input', e => {
 pasToe();   // kleuren en fonts meteen, nog voordat de pagina zichtbaar wordt
 
 function start() {
+    siteInvagen = document.documentElement.dataset.invagen || 'aan';
     origineleNaam = document.querySelector('.merk span')?.textContent.trim() || 'Studio Lumen';
     markeerNaam();
     const plek = document.getElementById('stijlkiezer');

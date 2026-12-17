@@ -5,22 +5,31 @@
                                                       de rollen uit het thema van de pagina,
                                                       per sectie of footer overschreven
      --font-koppen, --font-tekst
-   Ontbreekt er één, dan meldt de pagina dat. */
-:root {
-    --breedte: 1200px;                          /* maximale breedte van de inhoud */
-    --marge: 1.25rem;                           /* minimale ruimte tot de schermrand */
-    --tussenruimte: clamp(1.5rem, 3vw, 2.5rem); /* ruimte tussen twee secties naast elkaar (per kant) */
-    --ruimte: clamp(2rem, 4.5vw, 3.25rem);      /* ruimte boven en onder een sectie */
-    --menu-h: 72px;
-    --rond: 12px;
+   Ontbreekt er één, dan meldt de pagina dat.
 
-    /* Animatie bij het laden en scrollen */
-    --fade: .5s;                           /* invagen van de hele pagina */
-    --reveal-duration: .5s;                 /* duur van de fade-in per blok */
-    --reveal-distance: 32px;                /* afstand die een blok omhoog schuift */
-    --reveal-stagger: .1s;                 /* tijd tussen het begin van twee blokken in een rij */
+   De waarden hieronder zijn de standaard. Elke regel kan in [site] in site.md anders
+   (tussen haakjes de naam daar); script.js zet dan de variabele op <html>. */
+:root {
+    --breedte: 1200px;                          /* (breedte) maximale breedte van de inhoud */
+    --marge: 1.25rem;                           /* (marge) minimale ruimte tot de schermrand */
+    --tussenruimte: var(--tussenruimte-normaal);/* (ruimte-naast) ruimte tussen twee secties naast elkaar (per kant) */
+    --tussenruimte-compact: clamp(1rem, 2vw, 1.5rem);  /*   de drie keuzes voor ruimte-naast */
+    --tussenruimte-normaal: clamp(1.5rem, 3vw, 2.5rem);
+    --tussenruimte-ruim: clamp(2rem, 4.5vw, 3.75rem);
+    --ruimte: var(--ruimte-normaal);            /* (ruimte) ruimte boven en onder een sectie */
+    --ruimte-compact: clamp(1.25rem, 3vw, 2rem);/*   de drie keuzes voor ruimte: compact, normaal, ruim */
+    --ruimte-normaal: clamp(2rem, 4.5vw, 3.25rem);
+    --ruimte-ruim: clamp(3rem, 7vw, 5.5rem);
+    --menu-h: 72px;                             /* (menuhoogte) hoogte van de menubalk */
+    --rond: 12px;                               /* (hoeken) kaarten en afbeeldingen; knoppen en velden de helft */
+
+    /* Animatie bij het laden en scrollen. (invagen: uit) zet het invagen van de blokken uit. */
+    --fade: .5s;                           /* (invagen-pagina) invagen van de hele pagina */
+    --reveal-duration: .5s;                 /* (invagen-duur) duur van de fade-in per blok */
+    --reveal-distance: 32px;                /* (invagen-afstand) afstand die een blok omhoog schuift */
+    --reveal-stagger: .1s;                 /* (invagen-na-elkaar) tijd tussen het begin van twee blokken in een rij */
     --reveal-ease: cubic-bezier(.16, 1, .3, 1); /* snel op gang, rustig tot stilstand */
-    --font-wait: 1000;                      /* max. ms wachten op fonts (gelezen door script.js) */
+    --font-wait: 1000;                      /* (font-wachttijd, in seconden) max. ms wachten op fonts (gelezen door script.js) */
 }
 
 /* ─── Basis ─────────────────────────────────────────────── */
@@ -137,7 +146,7 @@ blockquote { padding-left: 1.25rem; border-left: 2px solid var(--accent); font: 
 .label::before { content: ''; width: 1.5rem; height: 2px; background: currentColor; }
 
 /* Vorm van alle knoppen, en van de menu-items (die de vorm alleen bij hover laten zien) */
-a.knop, .menubalk nav a { padding: .45rem .9rem; border-radius: 6px; font-size: .95rem; text-decoration: none; }
+a.knop, .menubalk nav a { padding: .45rem .9rem; border-radius: calc(var(--rond) / 2); font-size: .95rem; text-decoration: none; }
 
 /* Knoppen ([tekst](adres){.knop}). Knoppen op opeenvolgende regels staan samen in .knoppen:
    de eerste in accentkleur, de volgende rustiger. */
@@ -234,6 +243,8 @@ a.knop { display: inline-block; background: var(--accent); color: var(--knopteks
     transition-delay: calc(var(--volgorde, 0) * var(--reveal-stagger)); /* --volgorde: zie activeerInvagen in script.js */
 }
 .js .reveal.visible { opacity: 1; transform: none; }
+/* invagen: uit in [site]; de stijlkiezer gebruikt hetzelfde attribuut */
+.js[data-invagen="uit"] .reveal { opacity: 1; transform: none; transition: none; }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

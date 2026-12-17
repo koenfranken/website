@@ -111,10 +111,8 @@
 .sk-sectiehart svg { width: 16px; height: 16px; }
 .sk-sectiehart[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--knoptekst) !important; }
 
-/* Hoeken: alles op de site volgt --rond (de keuze "Hoeken").
-   Kaarten en afbeeldingen krijgen --rond zelf (styles.css), knoppen en velden de helft:
-   bij de standaard 12px is dat 6px, net als in styles.css. Het paneel (.sk) houdt zijn eigen vorm. */
-a.knop, .menubalk nav a,
+/* Hoeken: alles op de site volgt --rond (de keuze "Hoeken"), net als in styles.css:
+   kaarten en afbeeldingen --rond, knoppen en velden de helft. Het paneel (.sk) houdt zijn eigen vorm. */
 .sk-sectiehart, .sk-overzicht :is(.sk-kies, .sk-segment button, input:not([type="checkbox"]), textarea) { border-radius: calc(var(--rond) / 2); }
 
 /* Hartjes algemeen */
