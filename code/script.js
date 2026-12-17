@@ -398,7 +398,18 @@ const BEWEGINGEN = {
     },
 };
 
+// Firefox speelt een bewegend patroon niet af als de regel "mask: var(--patroon)" uit een
+// styles.css van een ander domein komt (bijvoorbeeld als een site styles.css van GitHub laadt).
+// Daarom zet het script die regel één keer zelf in de pagina; dan werkt het overal.
+function zetMaskerInPagina() {
+    if (document.getElementById('patroon-masker')) return;
+    const stijl = Object.assign(document.createElement('style'), { id: 'patroon-masker' });
+    stijl.textContent = '.patroon::before { mask-image: var(--patroon); }';
+    document.head.append(stijl);
+}
+
 async function maakBewegendPatroon(bestand, beweging, tempo) {
+    zetMaskerInPagina();
     const antwoord = await fetch(bestand);
     if (!antwoord.ok) throw new Error(`Patroon "${bestand}" kon niet geladen worden`);
     const origineel = new DOMParser().parseFromString(await antwoord.text(), 'image/svg+xml').documentElement;
