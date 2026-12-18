@@ -1,218 +1,184 @@
-Homepagina van het voorbeeld. Alles hieronder is verzonnen: vervang de teksten door die van jouw klant.
+Homepagina: laat zien hoe een site met Nubbit eruitziet. Elk blok vertelt over Nubbit en is
+tegelijk een voorbeeld van een onderdeel. Op bouwstenen.html staat hoe je elk onderdeel maakt.
 
 [rij verhouding=3:2]
 [sectie]
-[label Coaching en workshops]
-# Ruimte om ==helder== te denken.
-Studio Lumen helpt mensen en teams om weer overzicht te krijgen. Met coaching, workshops en teamdagen die zich niet in een vergaderzaal afspelen, maar in je hoofd en in je agenda.
+[label Websitesjabloon]
+# Een ==strakke== website, zonder gedoe.
+Nubbit is een sjabloon voor een professionele website. Je schrijft gewone tekst, kiest je kleuren en letters, en je site staat online. Geen bouwstap, geen database, geen beheersysteem.
 
-Geen dikke rapporten of vage beloftes: we zoeken samen naar wat werkt, en laten de rest weg.
+Wat je nu ziet, is zelf met Nubbit gemaakt. Scroll gerust door: elk blok op deze pagina is een onderdeel dat jij ook kunt gebruiken.
 
-[Plan een kennismaking](#contact){.knop}
-[Bekijk het aanbod](#aanbod){.knop}
+[Zo maak je hem](bouwstenen.html){.knop}
+[Kies je stijl](stijl.html){.knop}
 
 [sectie patroon=images/topografie.svg schaal=1.2 beweging=drijven tempo=90 uitlijning=midden]
-![Logo van Studio Lumen](images/logo.svg)
+![Logo van Nubbit](images/logo.svg)
 
 [rij]
 [sectie thema=zacht]
 [kaart]
-## 12 jaar
-ervaring met coaching van ondernemers, teams en leidinggevenden.
+## 0
+bouwstappen, databases of plug-ins om bij te houden.
 [kaart]
-## 400+
-trajecten afgerond, van één gesprek tot een heel jaar begeleiding.
+## 2
+bestanden met code. De rest van je site is gewone tekst.
 [kaart]
-## 9,1
-gemiddeld rapportcijfer dat deelnemers geven na een workshop.
+## € 0
+voor hosting, op GitHub Pages, Cloudflare Pages of Netlify.
 
 [rij]
-[sectie thema=primair patroon=images/schubben.svg schaal=1.5 id=aanbod]
-[label Aanbod]
-## Waar ik je mee help
-Elk traject begint met een gesprek. Daarna kies je wat bij je past: alleen, met je team of in een groep met mensen die je nog niet kent.
+[sectie thema=primair patroon=images/schubben.svg schaal=1.5 id=onderdelen]
+[label Wat je ziet]
+## Gebouwd uit een paar heldere onderdelen
+Een pagina bestaat uit rijen met één of twee secties. Elke sectie kiest een thema uit je eigen palet, en eventueel een patroon, zoals hier.
 
 [kaart]
-### Coaching
-Eén op één, in je eigen tempo.
-- Keuzes maken in je werk
-- Grenzen stellen zonder schuldgevoel
-- Overzicht in een volle agenda
+### Rijen en secties
+Naast elkaar op een computer, onder elkaar op een telefoon. Jij kiest de verhouding.
+- Zes thema's uit één palet
+- Veertien patronen
+- Tekst boven, midden of onder
 
-[Meer over coaching](#werkwijze){.knop}
+[Bekijk de opbouw](bouwstenen.html#rijen-en-secties){.knop}
 [kaart]
-### Workshops
-Een middag of een hele dag, voor groepen tot twaalf personen.
-- Helder communiceren
-- Feedback geven en krijgen
-- Energie en focus
+### Kaarten
+Zoals deze drie. Naast elkaar of onder elkaar, met koppen, lijsten en knoppen.
+- Diensten of producten
+- Prijzen
+- Kerncijfers
 
-[Bekijk de data](#contact){.knop}
+[Bekijk de kaarten](bouwstenen.html#kaarten){.knop}
 [kaart]
-### Teamdagen
-Op locatie, met een programma op maat.
-- Samenwerken en rolverdeling
-- Een gezamenlijke koers
-- Afsluiten van een zwaar jaar
+### Eigen HTML
+Wat tekst niet kan, doe je met een stukje HTML.
+- Een formulier
+- Een agenda of kaart
+- Een klein script
 
-[Vraag een voorstel aan](#contact){.knop}
+[Bekijk de HTML](bouwstenen.html#eigen-html){.knop}
 
 [rij verhouding=2:3]
-[sectie]
+[sectie id=werkwijze]
 [label Werkwijze]
-## Zo werk ik
-Geen vast stappenplan, wel een duidelijke route. Je weet altijd waar je staat, wat we hebben gedaan en wat er nog komt.
+## Zo staat je site online
+Vier stappen, en geen ervan vraagt om programmeren. Daarna is elke wijziging een kwestie van tekst aanpassen en opslaan.
 
-Na elke stap beslis je zelf of je verder wilt. Zo betaal je nooit voor meer dan je nodig hebt.
+Deze tekst blijft staan terwijl je langs de tijdlijn scrolt.
 
-[Plan een kennismaking](#contact){.knop}
+[Lees de handleiding](bouwstenen.html){.knop}
 
 [sectie]
-[tijdlijn Stap 1 · 30 minuten]
-### Kennismaking
-Een kort, gratis gesprek. We kijken of er een klik is en of ik je echt kan helpen.
-[tijdlijn Stap 2 · 90 minuten]
-### Intake
-We brengen in kaart waar je nu staat en waar je naartoe wilt. Je krijgt een korte samenvatting mee.
-[tijdlijn Stap 3 · 4 tot 8 sessies]
-### Traject
-Afwisselend gesprekken, opdrachten en oefeningen. Tussendoor kun je me altijd mailen.
-[tijdlijn Stap 4 · na drie maanden]
-### Terugblik
-Wat is er veranderd, wat houd je vast en wat laat je los? Daarna ga je zelfstandig verder.
+[tijdlijn Stap 1 · 2 minuten]
+### Kopieer het sjabloon
+Maak op GitHub een kopie van Nubbit. Dat is meteen de plek waar je site woont.
+[tijdlijn Stap 2 · 10 minuten]
+### Kies je stijl
+Probeer paletten, letters en vormen uit op [Kies je stijl](stijl.html), en neem de regels over in *site.md*.
+[tijdlijn Stap 3 · zo lang als je wilt]
+### Schrijf je pagina's
+Elke pagina is een tekstbestand. Koppen, lijsten, knoppen en kaarten typ je zoals je een mail schrijft.
+[tijdlijn Stap 4 · 1 minuut]
+### Zet hem online
+Zet GitHub Pages aan, of koppel Cloudflare Pages of Netlify. Elke keer dat je opslaat, staat de nieuwe versie online.
 
 [rij]
 [sectie thema=secundair patroon=images/stippen.svg]
-[label Ervaringen]
-## Wat anderen zeggen
-> Na drie gesprekken wist ik eindelijk wat ik wilde. Dat had ik in drie jaar zelf niet voor elkaar gekregen.
+[label Uitgangspunten]
+## Waarom zo?
+> Tekst hoort in tekstbestanden. Die lees je over twintig jaar nog steeds.
 
-**Sanne**, ondernemer
+**Uitgangspunt 1**, eenvoud
 
 [sectie thema=secundair patroon=images/stippen.svg uitlijning=onder]
-> Onze teamdag was de eerste waar niemand stiekem zijn mail las. We praten er nog steeds over.
+> Wat je niet bouwt, hoef je ook niet te onderhouden.
 
-**Joris**, teamleider bij een zorginstelling
+**Uitgangspunt 2**, geen bouwstap
 
-> Praktisch, eerlijk en met humor. Precies wat ik nodig had.
+> Een fout zie je meteen, in gewone taal, bovenaan de pagina.
 
-**Fatima**, projectmanager
+**Uitgangspunt 3**, geen verrassingen
 
 [rij]
-[sectie id=tarieven]
-[label Tarieven]
-## Wat kost het?
-Alle bedragen zijn inclusief btw. Voor organisaties maak ik graag een offerte op maat.
+[sectie id=hosting]
+[label Hosting]
+## Waar zet je hem neer?
+Nubbit is een gewone statische site: een paar bestanden, verder niets. Elke host die bestanden kan serveren, kan Nubbit aan.
 
 [kaart]
-### Kennismaking
+### GitHub Pages
 **Gratis**\
-30 minuten, online of op locatie.
+Je site staat al op GitHub; één instelling en hij is online.
 
-[Plan direct](#contact){.knop}
+[Zo werkt het](https://pages.github.com){.knop}
 [kaart]
-### Losse sessie
-**€ 95**\
-60 minuten, inclusief korte samenvatting.
+### Cloudflare Pages
+**Gratis**\
+Snel over de hele wereld, met je eigen domein.
 
-[Boek een sessie](#contact){.knop}
+[Zo werkt het](https://pages.cloudflare.com){.knop}
 [kaart]
-### Traject
-**vanaf € 545**\
-Intake, zes sessies en een terugblik.
+### Netlify
+**Gratis**\
+Koppel je repository en elke wijziging staat vanzelf online.
 
-[Vraag het traject aan](#contact){.knop}
+[Zo werkt het](https://www.netlify.com){.knop}
 
 [kaart]
-### Vergoeding
-Werk je in loondienst? Veel werkgevers vergoeden coaching uit het opleidingsbudget. Ik stuur je graag een factuur op naam van je werkgever.
+### Of iets anders
+Een eigen webserver, een NAS of je huidige hostingpakket: zet de bestanden erop en klaar. Alleen dubbelklikken op een bestand werkt niet; de pagina's hebben een webserver nodig.
 
 [rij verhouding=2:3]
 [sectie]
-![Portret van de coach](images/portret.svg)
+![Plaatsvervanger voor een foto](images/portret.svg)
 
-[sectie thema=zacht id=over-mij]
-[label Over mij]
-## Hallo, ik ben Noor
-Ik ben coach en trainer, en woon met mijn gezin en een eigenwijze kat aan de rand van de stad. Voordat ik Studio Lumen begon, werkte ik tien jaar als projectleider. Ik weet dus hoe het voelt als je agenda vol zit en je hoofd nog voller.
+[sectie thema=zacht id=foto]
+[label Beeld]
+## Een gezicht bij je verhaal
+Een foto naast een tekst, zoals hier. Op een telefoon komt hij boven de tekst te staan. De hoeken volgen de rest van de site: kies je in *site.md* voor rechte hoeken, dan is deze foto ook recht.
 
-Mijn werk is eenvoudig: ik stel vragen, luister goed en help je om te kiezen. *Wat je met die keuzes doet, bepaal je zelf.*
+De afbeelding hiernaast is een plaatsvervanger. Zet er je eigen foto voor in de plaats, met een korte omschrijving voor schermlezers en zoekmachines.
 
-### Opleiding
-- Post-hbo opleiding coaching
-- Trainer in geweldloze communicatie
-- Jaarlijkse intervisie en bijscholing
+### Ook ingebouwd
+- Een menu dat op een telefoon inklapt
+- Een anker bij elke kop, om naartoe te linken
+- Blokken die rustig invagen bij het scrollen
+- Netjes printen, met kleuren
 
 [rij verhouding=1:2]
 [sectie thema=accent]
 [label Veelgestelde vragen]
 ## Goed om te weten
-Staat je vraag er niet bij? Stuur me gerust een berichtje.
+Staat je vraag er niet bij? De [handleiding](bouwstenen.html) gaat over elk onderdeel.
 
-[Stel je vraag](#contact){.knop}
+[Naar de handleiding](bouwstenen.html){.knop}
 
 [sectie thema=accent]
-### Moet ik voorbereiden?
-Nee. Neem jezelf mee en eventueel een notitieboek. De rest komt vanzelf.
+### Moet ik kunnen programmeren?
+Nee. Je schrijft tekst met een paar eenvoudige tekens, zoals *#* voor een kop en *-* voor een lijst.
 
-### Kan het ook online?
-Ja. Alle gesprekken kunnen via een videoverbinding. Workshops en teamdagen zijn op locatie.
+### Werkt het op een telefoon?
+Ja. Secties en kaarten schuiven vanzelf onder elkaar, en het menu klapt in achter een knop.
 
-### Wat als het niet klikt?
-Dan zeg je dat. Na de kennismaking zit je nergens aan vast, en ik verwijs je graag door naar een collega.
+### Kan ik een formulier of agenda insluiten?
+Ja. Plak de code van je formulier- of agendadienst in een *[html]*-blok, en hij neemt de kleuren van je site over.
+
+### Wat als ik een typfout maak?
+Dan staat er bovenaan de pagina een rode balk die zegt wat er mis is en waar.
 
 [rij]
-[sectie thema=donker patroon=images/topografie.svg sterkte=1.5 id=contact]
-[label Contact]
-## Even kennismaken?
-Bel, mail of laat hiernaast een bericht achter. Ik reageer binnen twee werkdagen.
+[sectie thema=donker patroon=images/topografie.svg sterkte=1.5 id=aan-de-slag]
+[label Aan de slag]
+## Jouw site, vandaag nog online
+Begin met een kopie van Nubbit. Pas *site.md* aan met je naam, kleuren en letters, schrijf je eerste pagina, en zet hem online.
 
-**Telefoon**\
-[06 12 34 56 78](tel:+31612345678)
+[Lees de handleiding](bouwstenen.html){.knop}
+[Kies je stijl](stijl.html){.knop}
 
-**E-mail**\
-[hallo@studiolumen.example](mailto:hallo@studiolumen.example)
-
-**Adres**\
-Voorbeeldstraat 12\
-1234 AB Ergenshoven
-
-[html]
-<!-- Een klein script in een [html]-blok: laat zien of de studio nu open is. -->
-<p class="open-nu" id="open-nu" aria-live="polite"></p>
-<style>
-  .open-nu { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .8rem; border-radius: calc(var(--rond) / 2); font-size: .9rem; font-weight: 600;
-             background: color-mix(in srgb, var(--tekst) 10%, transparent); }
-  .open-nu::before { content: ''; width: .55rem; height: .55rem; border-radius: 50%; background: var(--stip, #999); }
-</style>
-<script>
-(() => {
-  // Openingstijden per dag (0 = zondag): [van, tot] in uren
-  const tijden = { 1: [9, 17], 2: [9, 17], 3: [9, 13], 4: [9, 17], 5: [9, 15] };
-  const el = document.getElementById('open-nu');
-  const nu = new Date(), dag = nu.getDay(), uur = nu.getHours() + nu.getMinutes() / 60;
-  const vandaag = tijden[dag];
-  const open = vandaag && uur >= vandaag[0] && uur < vandaag[1];
-  el.style.setProperty('--stip', open ? '#3BB273' : '#D9534F');
-  el.textContent = open ? `Nu open, tot ${vandaag[1]}.00 uur` : 'Nu gesloten · ma t/m vr vanaf 9.00 uur';
-})();
-</script>
-[/html]
-
-[sectie thema=donker patroon=images/topografie.svg sterkte=1.5]
-[html]
-<!-- Een eenvoudig contactformulier; de opmaak (class="formulier") staat in styles.css. Het opent het
-     mailprogramma van de bezoeker; koppel het aan een dienst als Formspree om het echt te versturen. -->
-<form class="formulier kaart" action="mailto:hallo@studiolumen.example" method="post" enctype="text/plain">
-  <h3>Stuur een bericht</h3>
-  <label>Naam <input name="naam" autocomplete="name" required></label>
-  <label>E-mail <input name="email" type="email" autocomplete="email" required></label>
-  <label>Waar gaat het over?
-    <select name="onderwerp">
-      <option>Kennismaking</option><option>Coaching</option><option>Workshop</option><option>Teamdag</option><option>Iets anders</option>
-    </select>
-  </label>
-  <label>Bericht <textarea name="bericht"></textarea></label>
-  <button class="knop" type="submit">Verstuur</button>
-</form>
-[/html]
+[sectie thema=donker patroon=images/topografie.svg sterkte=1.5 uitlijning=midden]
+[kaart]
+### Wat heb je nodig?
+- Een gratis account bij GitHub
+- Een browser; een teksteditor mag ook
+- Een middag de tijd
+- Je eigen teksten en foto's

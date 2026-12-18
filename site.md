@@ -83,12 +83,12 @@ accent: primair
 knoptekst: licht
 
 [menu]
-- [Aanbod](./#aanbod)
+- [Wat je ziet](./#onderdelen)
 - [Werkwijze](./#werkwijze)
-- [Over mij](./#over-mij)
-- [Bouwstenen](bouwstenen.html)
+- [Hosting](./#hosting)
+- [Handleiding](bouwstenen.html)
 - [Kies je stijl](stijl.html)
-- [Contact](./#contact){.knop}
+- [Aan de slag](./#aan-de-slag){.knop}
 
 [footer]
 [rij verhouding=2:1]
@@ -97,5 +97,5 @@ knoptekst: licht
 Deze site is zelf met Nubbit gemaakt.
 
 [sectie thema=donker]
-[Bouwstenen van dit sjabloon](bouwstenen.html)\
-[Kies je eigen stijl](stijl.html)
+[Handleiding](bouwstenen.html)\
+[Kies je stijl](stijl.html)
