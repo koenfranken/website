@@ -1,8 +1,8 @@
-# Website-sjabloon
+# Nubbit
 
 Statische website zonder bouwstap. Alle tekst en instellingen staan in `.md`-bestanden die je gewoon in GitHub bewerkt (potloodje → wijzigen → *Commit changes*). Binnen een minuut staat het online.
 
-Deze repository is een **voorbeeldsite** voor de fictieve *Studio Lumen*. Hij laat zien wat het sjabloon kan, en met de **stijlkiezer** kan een klant zelf kleuren, letters, logo en vorm uitproberen en zijn keuze opsturen.
+Nubbit is een websitesjabloon. Deze repository is meteen de site van Nubbit zelf: hij laat zien hoe een site met het sjabloon eruitziet, hoe je hem maakt, en met de **stijlkiezer** probeer je kleuren, letters en vorm uit.
 
 | Pagina | Laat zien |
 |---|---|
@@ -27,9 +27,9 @@ Tekst vóór de eerste `[markering]` in een `.md`-bestand wordt niet getoond; ha
 
 ```
 [site]
-naam: Studio Lumen
+naam: Nubbit
 logo: images/logo.svg
-titel: Studio Lumen · coaching en workshops     ← tabblad en Google
+titel: Nubbit · een professionele website       ← tabblad en Google
 beschrijving: Korte omschrijving voor Google.
 font-koppen: Fraunces                           ← naam zoals op fonts.google.com
 font-tekst: Manrope
@@ -85,7 +85,7 @@ Verplicht zijn `titel`, `thema`, `font-koppen` en `font-tekst`.
 [footer]
 [rij verhouding=2:1]
 [sectie thema=donker]
-**Studio Lumen** · coaching en workshops
+**Nubbit** · een professionele website, zonder gedoe
 
 [sectie thema=donker]
 [Kies je stijl](stijl.html)

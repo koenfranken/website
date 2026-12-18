@@ -91,7 +91,7 @@ function leesBestand(tekst, basis) {
     return bestand;
 }
 
-// Regels als "naam: Studio Lumen" → { naam: 'Studio Lumen' }. Lege regels worden overgeslagen.
+// Regels als "naam: Nubbit" → { naam: 'Nubbit' }. Lege regels worden overgeslagen.
 function leesInstellingen(regels) {
     const instellingen = {};
     for (const regel of regels) {

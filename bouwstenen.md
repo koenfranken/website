@@ -3,7 +3,7 @@ In de voorbeeldcode staat &#91; in plaats van [ aan het begin van een regel: and
 script.js die regel als een echte markering (ook binnen [html]).
 
 [site]
-titel: Bouwstenen · Studio Lumen
+titel: Bouwstenen · Nubbit
 beschrijving: Alle onderdelen van het website-sjabloon op één pagina.
 
 [rij verhouding=3:2]

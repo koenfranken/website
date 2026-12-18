@@ -11,10 +11,10 @@ Getallen zijn pixels (maten) of seconden (tijden); een CSS-maat als 2rem of 300m
 De stijlkiezer volgt hoeken, ruimte en invagen tot de bezoeker er zelf een kiest.
 
 [site]
-naam: Studio Lumen
+naam: Nubbit
 logo: images/logo.svg
-titel: Studio Lumen · coaching en workshops
-beschrijving: Studio Lumen helpt mensen en teams helder te denken en met plezier te werken. Coaching, workshops en teamdagen.
+titel: Nubbit · een professionele website, zonder gedoe
+beschrijving: Nubbit is een gratis websitesjabloon: tekst in gewone bestanden, geen bouwstap, gratis te hosten.
 font-koppen: Fraunces
 font-tekst: Manrope
 thema: licht
@@ -93,10 +93,8 @@ knoptekst: licht
 [footer]
 [rij verhouding=2:1]
 [sectie thema=donker]
-© 2026 **Studio Lumen** · coaching en workshops\
-Voorbeeldstraat 12, 1234 AB Ergenshoven
-
-Dit is een voorbeeldsite. Alle namen, teksten en cijfers zijn verzonnen.
+**Nubbit** · een professionele website, zonder gedoe\
+Deze site is zelf met Nubbit gemaakt.
 
 [sectie thema=donker]
 [Bouwstenen van dit sjabloon](bouwstenen.html)\
