@@ -33,12 +33,12 @@ invagen-na-elkaar: 0.1
 font-wachttijd: 1
 
 [kleuren]
-licht: #F6F4EF
-zacht: #E3ECEC
-donker: #14232B
-primair: #1F4E5F
-secundair: #2F5D5C
-accent: #E9A84C
+licht: #F5F7FA
+zacht: #E3E9F2
+donker: #18202B
+primair: #2B4C7E
+secundair: #45526A
+accent: #8FD3C1
 
 [thema licht]
 achtergrond: licht
@@ -91,12 +91,8 @@ knoptekst: licht
 - [Laat maken](./#laten-maken){.knop}
 
 [footer]
-[rij verhouding=2:1]
+[rij]
 [sectie thema=donker]
-**Nubbit Slim** · een professionele website, zonder gedoe\
-Een product van Nubbit · [Neem contact op](mailto:koen@nubbit.nl?subject=Interesse%20in%20een%20site)
-
-[sectie thema=donker]
-[Handleiding](handleiding.html)\
-[Kies je stijl](stijl.html)\
-Site gemaakt met [Nubbit Slim](https://slim.nubbit.nl)
+[html]
+<p style="text-align: center; margin-inline: auto">Site gemaakt met <a href="https://slim.nubbit.nl">Nubbit Slim</a></p>
+[/html]

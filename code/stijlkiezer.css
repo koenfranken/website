@@ -10,7 +10,6 @@
 .sk-raster { display: grid; gap: 1.25rem; margin-top: .75rem; }
 .sk-r-palet { grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); }
 .sk-r-font { grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); }
-.sk-r-patroon { grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr)); }
 
 .sk-optie {
     display: flex; flex-direction: column; min-width: 0; overflow: hidden;
@@ -29,9 +28,6 @@
     border: 1.5px solid color-mix(in srgb, var(--tekst) 25%, transparent); background: none;
 }
 .sk-kies[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--knoptekst) !important; }
-.sk-hart { flex: none; border: 0; background: none; cursor: pointer; padding: .25rem; line-height: 0; color: color-mix(in srgb, var(--tekst) 55%, transparent) !important; }
-.sk-hart svg { width: 22px; height: 22px; }
-.sk-hart[aria-pressed="true"] { color: #D2394E !important; }
 
 /* Paletkaart: vlakken en een mini-website in dat palet */
 .sk-vlakken { display: grid; grid-template-columns: repeat(6, 1fr); height: 84px; }
@@ -58,10 +54,6 @@
 .sk-abc { font-size: .78rem; opacity: .7; }
 
 /* Patroonkaart */
-.sk-patroonvlak { position: relative; height: 140px; background: var(--kleur-zacht); }
-.sk-patroonvlak::before { content: ''; position: absolute; inset: 0; background: var(--kleur-primair); opacity: .6; mask-image: var(--patroon, linear-gradient(transparent, transparent)); }
-.sk-patroon .sk-voet { padding-block: .6rem; }
-.sk-patroon .sk-code { color: color-mix(in srgb, var(--tekst) 60%, transparent); text-transform: none; letter-spacing: 0; font-weight: 400; }
 
 /* Vorm */
 .sk-vormen { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
@@ -84,9 +76,6 @@
 .sk-samenvatting textarea { min-height: 7rem; resize: vertical; }
 .sk-melding { min-height: 1.5em; font-weight: 600; color: var(--accent); }
 
-/* Hartjes */
-.sk-hart svg path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-.sk-hart[aria-pressed="true"] svg path { fill: currentColor; }
 
 /* Segmentknoppen: achtergrond, hoeken, ruimte, invagen */
 .sk-segment { display: flex; flex-wrap: wrap; align-content: start; gap: .3rem; border: 0; padding: 0; margin: .5rem 0 0; min-width: 0; }   /* knoppen niet uitrekken als een buur hoger is */

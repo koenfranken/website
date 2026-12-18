@@ -13,33 +13,36 @@ Wat je nu ziet, is op dezelfde manier gemaakt. Scroll gerust door: elk blok op d
 [Laat hem maken](#laten-maken){.knop}
 [Kies je stijl](stijl.html){.knop}
 
-[sectie patroon=images/molecuulnet-blad.svg schaal=1.5 beweging=drijven tempo=60 uitlijning=midden]
+[sectie patroon=images/cirkels.svg beweging=drijven tempo=60 uitlijning=midden]
 ![Logo van Nubbit Slim](images/logo.svg)
 
-[rij]
-[sectie thema=zacht]
-[kaart]
-## 0
-updates, plug-ins of databases om bij te houden.
-[kaart]
-## 0
-cookies, dus ook geen cookiemelding voor je bezoekers.
-[kaart]
-## 0
-code om te onderhouden. Je teksten staan in gewone, leesbare bestanden.
-[kaart]
-## € 0*
-voor hosting, bij een host in de EU of in de VS.
-
-*E-mail niet inbegrepen.
-
 [rij verhouding=2:3]
+[sectie thema=accent patroon=images/schubben.svg id=laten-maken]
+[label Laten maken]
+## Je site laten maken? Zo'n ==twee uur== werk.
+Een site met Slim maken gaat snel: voor een eenvoudige site is het meestal zo'n twee uur werk. Daarom blijft de prijs laag. De teksten en foto's zijn van jou, de opmaak doet Nubbit. Interesse? Neem contact op, dan overleggen we wat je nodig hebt.
+
+[Neem contact op](mailto:koen@nubbit.nl?subject=Interesse%20in%20een%20site){.knop}
+[Bekijk de stijlen](stijl.html){.knop}
+
+[sectie thema=accent patroon=images/schubben.svg uitlijning=midden]
+[kaart]
+### Wie doet wat?
+**Jij:** de teksten, de foto's en eventueel je logo.\
+**Nubbit:** de opmaak, de stijl en het online zetten.
+
+Hoe completer je teksten en foto's, hoe sneller het gaat.
+[kaart]
+### Je domeinnaam blijft van jou
+Een eigen adres, zoals *jouwbedrijf.nl*, regel je zelf bij een registrar naar keuze. Nubbit wordt nooit de eigenaar of registrar van je domein.
+
+[rij]
 [sectie id=werkwijze]
 [label Werkwijze]
 ## Zo staat je site online
 Vier stappen, en voor geen ervan heb je verstand van computers nodig. Het begint met een mailtje.
 
-Deze tekst blijft staan terwijl je langs de tijdlijn scrolt.
+Op een computer blijft deze tekst staan terwijl je langs de tijdlijn scrolt.
 
 [Neem contact op](mailto:koen@nubbit.nl?subject=Interesse%20in%20een%20site){.knop}
 
@@ -58,10 +61,27 @@ Het zijn jouw woorden: niemand kent je bedrijf beter dan jij. Gewoon in een mail
 Nubbit doet de opmaak en zet je site online. Jij krijgt het adres en kunt hem delen.
 
 [rij]
-[sectie thema=primair patroon=images/schubben.svg schaal=1.5 id=onderdelen]
+[sectie thema=zacht]
+[kaart]
+## 0
+updates, plug-ins of databases om bij te houden.
+[kaart]
+## 0
+cookies, dus ook geen cookiemelding voor je bezoekers.
+[kaart]
+## 0
+code om te onderhouden. Je teksten staan in gewone, leesbare bestanden.
+[kaart]
+## € 0*
+voor hosting, bij een host in de EU of in de VS.
+
+*E-mail niet inbegrepen.
+
+[rij]
+[sectie thema=primair patroon=images/stippen.svg id=onderdelen]
 [label Wat je ziet]
 ## Wat er op je site kan
-Een pagina bestaat uit rijen met één of twee vlakken. Elk vlak krijgt een kleur uit je eigen palet, en eventueel een patroon, zoals hier.
+Een pagina bestaat uit rijen met één of twee vlakken. Elk vlak krijgt een kleur uit je eigen palet, en eventueel een patroon, zoals hier. In de handleiding staan er meer.
 
 [kaart]
 ### Vlakken naast elkaar
@@ -88,75 +108,11 @@ Wat gewone tekst niet kan, kan met een stukje code.
 
 [Bekijk de voorbeelden](handleiding.html#eigen-html){.knop}
 
-[rij verhouding=3:2]
-[sectie thema=accent patroon=images/cirkels.svg id=laten-maken]
-[label Laten maken]
-## Je site laten maken? Zo'n ==twee uur== werk.
-Een site met Slim maken gaat snel: voor een eenvoudige site is het meestal zo'n twee uur werk. Daarom blijft de prijs laag. De teksten en foto's zijn van jou, de opmaak doet Nubbit. Interesse? Neem contact op, dan overleggen we wat je nodig hebt.
-
-[Neem contact op](mailto:koen@nubbit.nl?subject=Interesse%20in%20een%20site){.knop}
-[Bekijk de stijlen](stijl.html){.knop}
-
-[sectie thema=accent patroon=images/cirkels.svg uitlijning=midden]
-[kaart]
-### Wie doet wat?
-**Jij:** de teksten, de foto's en eventueel je logo.\
-**Nubbit:** de opmaak, de stijl en het online zetten.
-
-Hoe completer je teksten en foto's, hoe sneller het gaat.
-[kaart]
-### Je domeinnaam blijft van jou
-Een eigen adres, zoals *jouwbedrijf.nl*, regel je zelf bij een registrar naar keuze. Nubbit wordt nooit de eigenaar of registrar van je domein.
-
-[rij]
-[sectie thema=secundair patroon=images/stippen.svg]
-[label Uitgangspunten]
-## Waarom zo?
-> Tekst hoort in tekstbestanden. Die lees je over twintig jaar nog steeds.
-
-**Uitgangspunt 1**, eenvoud
-
-[sectie thema=secundair patroon=images/stippen.svg uitlijning=onder]
-> Wat je niet bouwt, hoef je ook niet te onderhouden.
-
-**Uitgangspunt 2**, niets bij te houden
-
-> Je site is een map met gewone bestanden. Die neem je mee waar je wilt.
-
-**Uitgangspunt 3**, niet vastzitten
-
-[rij]
-[sectie id=hosting]
-[label Hosting]
-## Waar staat je site?
-Slim is een eenvoudige site: een paar bestanden, verder niets. Daarom kan hij gratis staan, bij een host naar keuze. Wil je niets via Amerikaanse servers? Dat kan: ook de letters komen uit de EU.
-
-[kaart]
-### statichost.eu
-**Gratis · EU**\
-Volledig Europees, tot in de servers, het CDN en de DNS.
-
-[Bekijk statichost.eu](https://www.statichost.eu){.knop}
-[kaart]
-### GitHub Pages
-**Gratis · VS**\
-Met één instelling online, als je bestanden al op GitHub staan.
-
-[Bekijk GitHub Pages](https://pages.github.com){.knop}
-
-[kaart]
-### Of een andere host
-Netlify, Cloudflare Pages of je huidige hostingpakket: elke host die bestanden kan serveren, kan Slim aan.
-
-[kaart]
-### Hosting is geen e-mail
-Hosting is de plek waar je website staat. E-mail op je eigen adres, zoals *info@jouwbedrijf.nl*, hoort daar niet bij. Die regel je apart, bijvoorbeeld bij de partij waar je je domeinnaam hebt.
-
 [rij verhouding=2:3]
 [sectie]
 ![Plaatsvervanger voor een foto](images/portret.svg)
 
-[sectie thema=zacht id=foto]
+[sectie id=foto]
 [label Beeld]
 ## Een gezicht bij je verhaal
 Een foto naast een tekst, zoals hier. Op een telefoon komt hij boven de tekst te staan. De hoeken volgen de rest van de site: kies je rechte hoeken, dan is deze foto ook recht.
@@ -170,32 +126,36 @@ De afbeelding hiernaast is een plaatsvervanger. Op jouw site komt hier je eigen 
 - Netjes printen, met kleuren
 
 [rij verhouding=1:2]
-[sectie thema=zacht id=zelf-maken]
-[label Zelf maken]
-## Handig met computers? Doe het zelf.
-Het sjabloon is gratis. Webcode kun je toch niet afschermen, dus waarom zou ik het proberen?
+[sectie thema=zacht patroon=images/water.svg id=hosting]
+[label Hosting]
+## Waar staat je site?
+Slim is een eenvoudige site: een paar bestanden, verder niets. Daarom kan hij gratis staan, bij een host naar keuze. Wil je niets via Amerikaanse servers? Dat kan: ook de letters komen uit de EU.
 
-[Lees de handleiding](handleiding.html){.knop}
+**Hosting is geen e-mail.** Hosting is de plek waar je website staat. E-mail op je eigen adres, zoals *info@jouwbedrijf.nl*, hoort daar niet bij. Die regel je apart, bijvoorbeeld bij de partij waar je je domeinnaam hebt.
 
-[sectie thema=zacht]
+[sectie thema=zacht patroon=images/water.svg uitlijning=midden]
 [kaart]
-### Zo begin je
-1. Download Slim, of maak een kopie op GitHub. Het is een map met bestanden.
-2. Pas *site.md* aan met je naam, kleuren en letters.
-3. Schrijf je pagina's in gewone tekst, met een paar eenvoudige tekens.
-4. Zet de map bij een host naar keuze.
+### statichost.eu
+**Gratis · EU**\
+Volledig Europees, tot in de servers, het CDN en de DNS.
+[kaart]
+### GitHub Pages
+**Gratis · VS**\
+Met één instelling online, als je bestanden al op GitHub staan.
+[kaart]
+### Of een andere host
+**Naar keuze**\
+Netlify, Cloudflare Pages of je huidige hostingpakket: elke host die bestanden kan serveren, kan Slim aan.
 
-Eén verzoek: laat de regel *Site gemaakt met Nubbit Slim* in de footer staan.
-
-[rij verhouding=1:2]
-[sectie]
+[rij verhouding=2:3]
+[sectie thema=secundair patroon=images/terrazzo.svg]
 [label Veelgestelde vragen]
 ## Goed om te weten
 Staat je vraag er niet bij? Stel hem gerust.
 
 [Neem contact op](mailto:koen@nubbit.nl?subject=Interesse%20in%20een%20site){.knop}
 
-[sectie]
+[sectie thema=secundair patroon=images/terrazzo.svg]
 ### Hoe snel staat mijn site online?
 Het maken is meestal zo'n twee uur werk, als je teksten en foto's compleet zijn. Wanneer hij online staat, spreken we samen af.
 
@@ -221,7 +181,38 @@ Nee. Slim zet geen cookies en de letters komen van een Europese dienst. Kies je 
 Ja, gratis, ook voor je bedrijf. Zie [Zelf maken](#zelf-maken).
 
 [rij]
-[sectie thema=donker patroon=images/water.svg id=aan-de-slag]
+[sectie id=zelf-maken]
+[label Zelf maken]
+## Handig met computers? Doe het zelf.
+Het sjabloon is gratis. Webcode kun je toch niet afschermen, dus waarom zou ik het proberen?
+
+[kaart]
+### Zo begin je
+1. Download Slim, of maak een kopie op GitHub. Het is een map met bestanden.
+2. Pas *site.md* aan met je naam, kleuren en letters.
+3. Schrijf je pagina's in gewone tekst, met een paar eenvoudige tekens.
+4. Zet de map bij een host naar keuze.
+
+Eén verzoek: laat de regel *Site gemaakt met Nubbit Slim* in de footer staan.
+
+[Lees de handleiding](handleiding.html){.knop}
+
+[sectie uitlijning=midden]
+[label Waarom zo?]
+> Tekst hoort in tekstbestanden. Die lees je over twintig jaar nog steeds.
+
+**Uitgangspunt 1**, eenvoud
+
+> Wat je niet bouwt, hoef je ook niet te onderhouden.
+
+**Uitgangspunt 2**, niets bij te houden
+
+> Je site is een map met gewone bestanden. Die neem je mee waar je wilt.
+
+**Uitgangspunt 3**, niet vastzitten
+
+[rij]
+[sectie thema=donker patroon=images/topografie.svg sterkte=1.5 id=aan-de-slag]
 [label Aan de slag]
 ## Klaar voor je eigen site?
 Neem contact op, dan bespreken we samen wat je nodig hebt. Liever zelf aan de slag? De handleiding helpt je op weg.
@@ -229,7 +220,7 @@ Neem contact op, dan bespreken we samen wat je nodig hebt. Liever zelf aan de sl
 [Laat hem maken](#laten-maken){.knop}
 [Zelf maken](#zelf-maken){.knop}
 
-[sectie thema=donker patroon=images/water.svg uitlijning=midden]
+[sectie thema=donker patroon=images/topografie.svg sterkte=1.5 uitlijning=midden]
 [kaart]
 ### Wat heb je nodig?
 - Je eigen teksten en foto's

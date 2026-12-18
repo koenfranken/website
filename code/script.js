@@ -397,6 +397,26 @@ function maakMenubalk(site, menu, siteBasis) {
     return balk;
 }
 
+// Het logo staat als <img> in de menubalk en soms in een pagina. Een <img> kan de kleuren van de
+// site niet zien; daarom komt de SVG zelf in de pagina. Dan werken var(--kleur-…) in het bestand,
+// en volgt het logo het palet (ook de keuze uit de stijlkiezer).
+function zetLogoInPagina(adres) {
+    const plaatjes = [...document.querySelectorAll('img')].filter(img => img.src === new URL(adres, location.href).href);
+    if (!plaatjes.length || !/\.svg($|\?)/i.test(adres)) return Promise.resolve();
+    return fetch(adres).then(antwoord => antwoord.ok ? antwoord.text() : Promise.reject())
+        .then(tekst => {
+            for (const img of plaatjes) {
+                const svg = new DOMParser().parseFromString(tekst, 'image/svg+xml').documentElement;
+                if (svg.nodeName !== 'svg') return;
+                svg.classList.add('logo');
+                if (img.alt) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', img.alt); }
+                else svg.setAttribute('aria-hidden', 'true');
+                img.replaceWith(document.importNode(svg, true));
+            }
+        })
+        .catch(() => { /* lukt het niet, dan blijft het gewone plaatje staan */ });
+}
+
 function maakRij(rij, stijl) {
     const element = document.createElement('div');
     element.className = rij.secties.length === 2 ? 'rij twee' : 'rij';
@@ -618,16 +638,22 @@ function openExterneLinksApart() {
 function activeerInvagen() {
     // Een rij telt als in beeld zodra de bovenkant boven de onderste 10% van het scherm komt,
     // ongeacht hoe hoog de rij is (rootMargin haalt die 10% van het scherm af).
-    const waarnemer = new IntersectionObserver(items => {
-        const rijen = items.filter(item => item.isIntersecting).map(item => item.target);
-        const blokken = rijen.flatMap(rij => [...rij.querySelectorAll('.reveal')]);
-        blokken.forEach((blok, volgorde) => {
-            blok.style.setProperty('--volgorde', volgorde);
-            blok.classList.add('visible');
-        });
-        rijen.forEach(rij => waarnemer.unobserve(rij));
-    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
-    document.querySelectorAll('.rij').forEach(rij => waarnemer.observe(rij));
+    // De footer staat onderaan de pagina en komt op een hoog scherm nooit boven die lijn
+    // als hij laag is: die telt al zodra hij in beeld is.
+    const maakWaarnemer = marge => {
+        const waarnemer = new IntersectionObserver(items => {
+            const rijen = items.filter(item => item.isIntersecting).map(item => item.target);
+            const blokken = rijen.flatMap(rij => [...rij.querySelectorAll('.reveal')]);
+            blokken.forEach((blok, volgorde) => {
+                blok.style.setProperty('--volgorde', volgorde);
+                blok.classList.add('visible');
+            });
+            rijen.forEach(rij => waarnemer.unobserve(rij));
+        }, { threshold: 0, rootMargin: `0px 0px ${marge} 0px` });
+        return waarnemer;
+    };
+    const pagina = maakWaarnemer('-10%'), footer = maakWaarnemer('0px');
+    document.querySelectorAll('.rij').forEach(rij => (rij.closest('.footer') ? footer : pagina).observe(rij));
 }
 
 
@@ -681,6 +707,7 @@ async function laadTekst(adres) {
         document.body.append(main);
         if (footer) document.body.append(maakFooter(footer, stijl));
 
+        if (instellingen.logo) nagekomen.push(zetLogoInPagina(instellingen.logo));
         maakAnkers();
         voerScriptsUit();
         openExterneLinksApart();

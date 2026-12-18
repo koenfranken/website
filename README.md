@@ -12,7 +12,7 @@ Nubbit Slim is een websitesjabloon van [Nubbit](mailto:koen@nubbit.nl). Deze rep
 |---|---|
 | `index.html` | Hoe een site met Slim eruitziet: held met logo en bewegend patroon, kaarten, tijdlijn, citaten, foto en veelgestelde vragen |
 | `handleiding.html` | Hoe je de site maakt: de bestanden, en elk onderdeel met de markdown erbij |
-| `stijl.html` | De stijlkiezer: 12 paletten, 14 lettercombinaties, 14 patronen, vorm en een samenvatting |
+| `stijl.html` | De stijlkiezer: 12 paletten, 14 lettercombinaties, vorm en een samenvatting |
 
 ## Bestanden
 
@@ -194,10 +194,10 @@ Paden (`images/…`, `stijl.html`) schrijf je vanaf de plek van het `.md`-bestan
 
 ## Stijlkiezer
 
-`stijl.html` laadt als enige pagina `code/stijlkiezer.js` en `code/stijlkiezer.css`. Daar probeer je palet, letters, patronen, achtergrond, hoeken, ruimte en invagen uit; de hele site past zich meteen aan.
+`stijl.html` laadt als enige pagina `code/stijlkiezer.js` en `code/stijlkiezer.css`. Daar probeer je palet, letters, achtergrond, hoeken, ruimte en invagen uit; de hele site past zich meteen aan.
 
 - Een venster toont de homepagina in de gekozen stijl, met het invagen vertraagd en de volgorde van de blokken in roze nummers.
-- Hartjes bewaren favorieten. Onderaan staat een samenvatting met de regels voor `site.md`: kopiëren, mailen of delen als link (wie de link opent, ziet dezelfde keuze).
+- Onderaan staat een samenvatting met de regels voor `site.md`: kopiëren, mailen of delen als link (wie de link opent, ziet dezelfde keuze).
 - Het e-mailadres voor *Mail mijn keuze* zet je in `stijl.md`: `<div id="stijlkiezer" data-mail="jij@voorbeeld.nl">`.
 - De keuze blijft bewaard in de browser (localStorage, geen cookie). `script.js` past hem op elke pagina toe, ook in een ander tabblad. *Begin opnieuw* wist hem: dan geldt weer `site.md`.
 - Paletten en fonts staan bovenaan `stijlkiezer.js` en zijn makkelijk aan te vullen. Elk palet gebruikt dezelfde zes kleurnamen als `site.md`.

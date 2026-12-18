@@ -53,6 +53,7 @@ html:not(.ready) body { opacity: 0; animation: toon 0s 2s forwards; }
 @keyframes toon { to { opacity: 1; } }
 
 img { display: block; max-width: 100%; height: auto; border-radius: var(--rond); }
+svg.logo { display: block; width: 100%; max-width: 100%; height: auto; }   /* het logo, in de pagina gezet door script.js */
 h1, h2, h3, h4 {
     font-family: var(--font-koppen), Georgia, serif;
     font-weight: 400;
@@ -215,7 +216,7 @@ button.knop { font-family: inherit; line-height: inherit; }   /* een <button> er
 }
 .menubalk .breedte { display: flex; align-items: center; justify-content: space-between; height: 100%; }
 .merk { display: flex; align-items: center; gap: .75rem; font: 1.3rem var(--font-koppen), Georgia, serif; color: var(--koppen); text-decoration: none; }
-.merk img { height: 44px; width: auto; border-radius: 0; }
+.merk :is(img, svg) { height: 44px; width: auto; border-radius: 0; }
 .menubalk ul { display: flex; gap: .25rem; padding: 0; list-style: none; }
 .menubalk nav a { display: block; font-weight: 500; }
 @media (hover: hover) { .menubalk nav a:not(.knop):hover { background: color-mix(in srgb, var(--accent) 20%, transparent); } }
@@ -276,6 +277,8 @@ button.knop { font-family: inherit; line-height: inherit; }   /* een <button> er
     .rij.twee { grid-template-columns: minmax(0, 1fr); }
     .twee > .sectie:is(:first-child, :last-child) { padding-inline: 0; clip-path: inset(0 -100vmax -1px); }
     main > .rij:first-child .sectie + .sectie { padding-top: var(--ruimte); }
+    /* Een afbeelding naast de openingstekst (zoals een logo) neemt op een telefoon niet het hele scherm */
+    main > .rij.twee:first-child .sectie + .sectie :is(img, svg.logo) { max-width: min(100%, 220px); margin-inline: auto; }
     .footer > .rij:first-child .sectie + .sectie::after { content: none; }
     .plakt { position: static; }
     .menuknop { display: block; }

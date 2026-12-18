@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- Beeldmerk "Baan": een kern met iets dat eromheen draait. Tijdelijk logo. -->
-  <circle cx="50" cy="50" r="34" fill="none" stroke="#1F4E5F" stroke-width="8"/>
-  <circle cx="50" cy="50" r="14" fill="#E9A84C"/>
-  <circle cx="74" cy="26" r="11" fill="#E9A84C" stroke="#F6F4EF" stroke-width="6"/>
+  <!-- Beeldmerk "Baan": een kern met iets dat eromheen draait. Tijdelijk logo.
+       De kleuren volgen het palet als de site het logo in de pagina zet (script.js);
+       als los bestand (zoals het tabbladicoon) gelden de kleuren na de komma. -->
+  <circle cx="50" cy="50" r="34" fill="none" stroke-width="8" style="stroke: var(--kleur-primair, #2B4C7E)"/>
+  <circle cx="50" cy="50" r="14" style="fill: var(--kleur-accent, #8FD3C1)"/>
+  <circle cx="74" cy="26" r="11" stroke-width="6" style="fill: var(--kleur-accent, #8FD3C1); stroke: var(--achtergrond, #F5F7FA)"/>
 </svg>

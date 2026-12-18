@@ -1,6 +1,6 @@
 /*
- * Stijlkiezer voor stijl.html: kleuren, letters, patronen en vorm uitproberen,
- * met hartjes bewaren wat je mooi vindt, en de keuze als regels voor site.md meenemen.
+ * Stijlkiezer voor stijl.html: kleuren, letters en vorm uitproberen,
+ * en de keuze als regels voor site.md meenemen.
  * Werkt bovenop script.js; de .md-bestanden blijven zoals ze zijn.
  *
  *   - De gekozen paletkleuren en fonts worden CSS-variabelen met !important, zodat ze
@@ -52,14 +52,6 @@ const FONTS = [
     { id: 'caveat', naam: 'Handgeschreven', kop: 'Caveat', tekst: 'Nunito', soort: 'cursive' },
 ];
 
-// De patronen in images/. Alleen om te bekijken en te bewaren met een hartje;
-// welk patroon in welke sectie komt, staat in de .md-bestanden.
-const PATRONEN = [
-    ['stippen', 'Stippen'], ['raster', 'Raster'], ['lijnen', 'Lijnen'], ['plus', 'Plusjes'], ['ruit', 'Ruiten'],
-    ['zigzag', 'Zigzag'], ['schubben', 'Schubben'], ['cirkels', 'Cirkels'], ['water', 'Water'], ['zon', 'Zonnetjes'],
-    ['blad', 'Blaadjes'], ['kiezels', 'Kiezels'], ['terrazzo', 'Terrazzo'], ['topografie', 'Hoogtelijnen'],
-];
-
 // De rijen knoppen voor de vorm. Hoeken en ruimte hebben dezelfde woorden als in site.md (VORM in script.js).
 const knoppen = woorden => Object.fromEntries(woorden.map(w => [w, w.charAt(0).toUpperCase() + w.slice(1)]));
 const SEGMENTEN = {
@@ -79,7 +71,6 @@ const BASIS = {
 const SLEUTEL = 'stijlkiezer';
 const STANDAARD = {
     palet: '', font: '', basis: 'licht', hoeken: '', ruimte: '', invagen: '',   // '' = zoals in site.md
-    hart: { palet: [], font: [], patroon: [] },
     notitie: '',
 };
 const kopie = o => JSON.parse(JSON.stringify(o));
@@ -99,8 +90,7 @@ if (gedeeld) {
 function mengIn(doel, bron) {
     for (const k in STANDAARD) {
         if (!(k in bron)) continue;
-        if (k === 'hart') for (const s in STANDAARD.hart) doel.hart[s] = Array.isArray(bron.hart?.[s]) ? bron.hart[s] : [];
-        else doel[k] = bron[k];
+        doel[k] = bron[k];
     }
     if (!PALETTEN.some(p => p.id === doel.palet)) doel.palet = STANDAARD.palet;   // bijv. een palet dat niet meer bestaat
     if (!FONTS.some(f => f.id === doel.font)) doel.font = STANDAARD.font;
@@ -178,16 +168,13 @@ function pasToe() {
 
 /* ─── 4. Bouwstenen van het overzicht ─────────────────────────────────────── */
 
-const hartSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
-const hartKnop = (soort, id, naam) =>
-    `<button type="button" class="sk-hart" data-hart="${soort}" data-id="${ontsnap(id)}" aria-pressed="false" aria-label="Bewaar ${ontsnap(naam)}">${hartSvg}</button>`;
 const kiesKnop = (soort, id) => `<button type="button" class="sk-kies" data-kies="${soort}" data-id="${id}">Kies</button>`;
 const paletVars = p => Object.entries(p.k).map(([n, w]) => `--kleur-${n}:${w}`).join(';');
 const tekstOp = (p, naam) => ['licht', 'zacht', 'accent'].includes(naam) ? p.k.donker : p.k.licht;
 
 function voet(code, naam, idee, soort, id) {
     return `<div class="sk-voet"><div class="sk-meta"><div class="sk-code">${code}</div><div class="sk-naam">${ontsnap(naam)}</div><div class="sk-idee">${ontsnap(idee)}</div></div>
-        ${hartKnop(soort, id, naam)}${kiesKnop(soort, id)}</div>`;
+        ${kiesKnop(soort, id)}</div>`;
 }
 
 // Een mini-website in de kleuren van één palet (de variabelen gelden alleen binnen dit blok)
@@ -217,13 +204,6 @@ function fontKaart(f, i) {
             <div class="sk-abc" style="font-family:'${f.tekst}',system-ui,sans-serif">Kop: ${f.kop} · Tekst: ${f.tekst}</div>
         </div>
         ${voet(`Letters ${i + 1}`, f.naam, `${f.kop} met ${f.tekst}`, 'font', f.id)}</article>`;
-}
-
-// Het patroon zelf zet maakOverzicht erin, met zetPatroon uit script.js
-function patroonKaart([bestand, naam]) {
-    return `<article class="sk-optie sk-patroon" data-soort="patroon" data-id="${bestand}">
-        <div class="sk-patroonvlak" data-patroon="${new URL(`images/${bestand}.svg`, location.href).href}"></div>
-        <div class="sk-voet"><div class="sk-meta"><div class="sk-naam">${naam}</div><div class="sk-code">${bestand}.svg</div></div>${hartKnop('patroon', bestand, naam)}</div></article>`;
 }
 
 function vormKeuze(sleutel) {
@@ -325,22 +305,19 @@ function maakOverzicht(plek) {
         <p class="label">${nummer}</p><h2>${titel}</h2><p class="sk-uitleg">${uitleg}</p>${inhoud}</section>`;
     plek.classList.add('sk-overzicht');
     plek.innerHTML = [
-        blok('kleur', '1 · Kleur', 'Twaalf paletten', 'Elk palet heeft dezelfde zes rollen: licht, zacht, donker, primair, secundair en accent. Daardoor past elk palet op elke pagina. Klik op <b>Kies</b> om het meteen te zien, of bewaar het met het hartje.',
+        blok('kleur', '1 · Kleur', 'Twaalf paletten', 'Elk palet heeft dezelfde zes rollen: licht, zacht, donker, primair, secundair en accent. Daardoor past elk palet op elke pagina. Klik op <b>Kies</b> om het meteen te zien.',
             `<div class="sk-raster sk-r-palet">${PALETTEN.map(paletKaart).join('')}</div>`),
         blok('letters', '2 · Letters', 'Veertien lettercombinaties', 'Een letter met karakter voor de koppen en een rustige letter voor de lopende tekst. Allemaal gratis, en geladen zonder cookies.',
             `<div class="sk-raster sk-r-font">${FONTS.map(fontKaart).join('')}</div>`),
-        blok('patronen', '3 · Patronen', 'Veertien patronen', 'Patronen geven een sectie wat textuur. Ze nemen automatisch de kleur van de achtergrond aan, iets lichter of donkerder. Bewaar met het hartje wat je mooi vindt.',
-            `<div class="sk-raster sk-r-patroon">${PATRONEN.map(patroonKaart).join('')}</div>`),
-        blok('vorm', '4 · Vorm', 'Hoeken, ruimte en beweging', 'Kleine knoppen met groot effect. In het venster hieronder zie je de homepagina in alles wat je tot nu toe hebt gekozen.',
+        blok('vorm', '3 · Vorm', 'Hoeken, ruimte en beweging', 'Kleine knoppen met groot effect. In het venster hieronder zie je de homepagina in alles wat je tot nu toe hebt gekozen.',
             `<div class="sk-vormen">${Object.keys(SEGMENTEN).map(vormKeuze).join('')}</div>${maakKijker()}`),
-        blok('samenvatting', '5 · Samen', 'Jouw keuze', 'Dit is wat je hebt gekozen en bewaard. Kopieer het, of stuur het direct per mail. Met de link ziet de ontvanger deze pagina precies zoals jij hem nu ziet.',
+        blok('samenvatting', '4 · Samen', 'Jouw keuze', 'Dit is wat je hebt gekozen. Kopieer het, of stuur het direct per mail. Met de link ziet de ontvanger deze pagina precies zoals jij hem nu ziet.',
             `<div class="sk-samenvatting kaart"><pre data-samenvatting></pre>
              <label class="sk-veld"><span>Opmerkingen (wat vind je mooi, wat juist niet?)</span><textarea data-notitie placeholder="Bijvoorbeeld: palet Bosrijk, maar dan met wat meer geel…"></textarea></label>
              <p class="knoppen"><button type="button" class="knop" data-actie="kopieer">Kopieer mijn keuze</button><button type="button" class="knop" data-actie="link">Kopieer de link</button><a class="knop" data-actie="mail" href="#">Mail mijn keuze</a><button type="button" class="knop" data-actie="herstel">Begin opnieuw</button></p>
              <p class="sk-melding" data-melding aria-live="polite"></p></div>`),
     ].join('');
 
-    plek.querySelectorAll('[data-patroon]').forEach(vlak => zetPatroon(vlak, vlak.dataset.patroon));
     const kijker = plek.querySelector('.sk-kijker');
     new IntersectionObserver(([item], waarnemer) => {
         if (item.isIntersecting) { waarnemer.disconnect(); speelKijker(kijker); }
@@ -351,8 +328,8 @@ function maakOverzicht(plek) {
         const actie = e.target.closest('[data-actie]')?.dataset.actie;
         if (!actie || actie === 'mail') return;   // mail is een gewone link; werkSamenvattingBij zet het adres
         if (actie === 'herstel') {
-            const { hart, notitie } = st;   // hartjes en opmerkingen blijven staan
-            st = { ...kopie(STANDAARD), hart, notitie };
+            const { notitie } = st;   // opmerkingen blijven staan
+            st = { ...kopie(STANDAARD), notitie };
             return verander();
         }
         const melding = plek.querySelector('[data-melding]');
@@ -366,18 +343,11 @@ function maakOverzicht(plek) {
 
 function samenvatting(compleet) {
     const p = palet(), f = font();
-    const namen = (soort, lijst, naamVan) => st.hart[soort].map(id => naamVan(lijst.find(x => (x.id ?? x[0]) === id))).filter(Boolean);
     const regels = [
         `Palet: ${p?.naam ?? 'eigen kleuren uit site.md'}`,
         `Letters: ${f ? `${f.naam} (${f.kop} + ${f.tekst})` : 'eigen letters uit site.md'}`,
         `Vorm: achtergrond ${st.basis} · hoeken ${vormNu('hoeken') || 'eigen maat'} · ruimte ${vormNu('ruimte') || 'eigen maat'} · invagen ${vormNu('invagen')}`,
     ];
-    const bewaard = [
-        ['Paletten', namen('palet', PALETTEN, x => x?.naam)],
-        ['Letters', namen('font', FONTS, x => x?.naam)],
-        ['Patronen', namen('patroon', PATRONEN, x => x?.[1])],
-    ].filter(([, lijst]) => lijst.length);
-    if (bewaard.length) regels.push('', '♥ Bewaard', ...bewaard.map(([s, lijst]) => `${s}: ${lijst.join(', ')}`));
     if (compleet && st.notitie.trim()) regels.push('', `Opmerkingen: ${st.notitie.trim()}`);
     if (compleet) regels.push('', `Bekijk het zelf: ${deelLink()}`, '', 'Voor site.md:', ...siteMd());
     return regels.join('\n');
@@ -411,7 +381,6 @@ function werkBij() {
         k.closest('.sk-optie').classList.toggle('sk-gekozen', aan);
     });
     document.querySelectorAll('[data-vorm]').forEach(k => k.setAttribute('aria-pressed', vormNu(k.dataset.vorm) === k.dataset.id));
-    document.querySelectorAll('[data-hart]').forEach(h => h.setAttribute('aria-pressed', st.hart[h.dataset.hart].includes(h.dataset.id)));
     const notitie = document.querySelector('[data-notitie]');
     if (notitie !== document.activeElement) notitie.value = st.notitie;
     werkSamenvattingBij();
@@ -421,15 +390,11 @@ const verander = () => { pasToe(); werkBij(); };
 document.addEventListener('click', e => {
     const kies = e.target.closest('[data-kies]');
     const vorm = e.target.closest('[data-vorm]');
-    const hart = e.target.closest('[data-hart]');
     const kijker = document.querySelector('.sk-kijker');
     if (e.target.closest('[data-afspelen]')) return speelKijker(kijker);
     if (kies) st[kies.dataset.kies] = kies.dataset.id;
     else if (vorm) st[vorm.dataset.vorm] = vorm.dataset.id;
-    else if (hart) {
-        const lijst = st.hart[hart.dataset.hart], id = hart.dataset.id;
-        st.hart[hart.dataset.hart] = lijst.includes(id) ? lijst.filter(x => x !== id) : [...lijst, id];
-    } else return;
+    else return;
     verander();
     if (vorm?.dataset.vorm === 'invagen') speelKijker(kijker);
 });
