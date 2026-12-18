@@ -28,7 +28,7 @@ cookies, dus ook geen cookiemelding voor je bezoekers.
 bestanden met code. De rest van je site is gewone tekst.
 [kaart]
 ## € 0
-voor hosting, op GitHub Pages, Cloudflare Pages of Netlify.
+voor hosting, bij een host in de EU of in de VS.
 
 [rij]
 [sectie thema=primair patroon=images/schubben.svg schaal=1.5 id=onderdelen]
@@ -55,8 +55,8 @@ Zoals deze drie. Naast elkaar of onder elkaar, met koppen, lijsten en knoppen.
 [kaart]
 ### Eigen HTML
 Wat tekst niet kan, doe je met een stukje HTML.
-- Een formulier
-- Een agenda of kaart
+- Uitklapvragen
+- Een tabel
 - Een klein script
 
 [Bekijk de HTML](handleiding.html#eigen-html){.knop}
@@ -74,7 +74,7 @@ Deze tekst blijft staan terwijl je langs de tijdlijn scrolt.
 [sectie]
 [tijdlijn Stap 1 · 2 minuten]
 ### Kopieer het sjabloon
-Maak op GitHub een kopie van Slim. Dat is meteen de plek waar je site woont.
+Download Slim, of maak een kopie op GitHub. Het is een map met bestanden, meer niet.
 [tijdlijn Stap 2 · 10 minuten]
 ### Kies je stijl
 Probeer paletten, letters en vormen uit op [Kies je stijl](stijl.html), en neem de regels over in *site.md*.
@@ -83,7 +83,7 @@ Probeer paletten, letters en vormen uit op [Kies je stijl](stijl.html), en neem 
 Elke pagina is een tekstbestand. Koppen, lijsten, knoppen en kaarten typ je zoals je een mail schrijft.
 [tijdlijn Stap 4 · 1 minuut]
 ### Zet hem online
-Zet GitHub Pages aan, of koppel Cloudflare Pages of Netlify. Elke keer dat je opslaat, staat de nieuwe versie online.
+Zet de map bij een host naar keuze, in de EU of in de VS. Bij de meeste staat elke wijziging die je opslaat vanzelf online.
 
 [rij verhouding=3:2]
 [sectie thema=accent patroon=images/plus.svg id=laten-maken]
@@ -125,30 +125,29 @@ Een eigen adres, zoals *jouwbedrijf.nl*, regel je zelf bij een registrar naar ke
 [sectie id=hosting]
 [label Hosting]
 ## Waar zet je hem neer?
-Slim is een gewone statische site: een paar bestanden, verder niets. Elke host die bestanden kan serveren, kan Slim aan.
+Slim is een gewone statische site: een paar bestanden, verder niets. Daarom kies je zelf waar hij staat. Wil je niets via Amerikaanse servers? Dat kan: ook de letters komen uit de EU.
+
+[kaart]
+### statichost.eu
+**Gratis · EU**\
+Een Zweedse host, volledig Europees. Elke wijziging staat vanzelf online.
+
+[Bekijk statichost.eu](https://www.statichost.eu){.knop}
+[kaart]
+### Je eigen webhost
+**Vanaf een paar euro · EU**\
+Bij een Nederlandse partij zoals TransIP of Antagonist, of je huidige hostingpakket.
 
 [kaart]
 ### GitHub Pages
-**Gratis**\
-Je site staat al op GitHub; één instelling en hij is online.
+**Gratis · VS**\
+Staat je kopie al op GitHub, dan is je site met één instelling online.
 
-[Zo werkt het](https://pages.github.com){.knop}
-[kaart]
-### Cloudflare Pages
-**Gratis**\
-Snel over de hele wereld, met je eigen domein.
-
-[Zo werkt het](https://pages.cloudflare.com){.knop}
-[kaart]
-### Netlify
-**Gratis**\
-Koppel je repository en elke wijziging staat vanzelf online.
-
-[Zo werkt het](https://www.netlify.com){.knop}
+[Bekijk GitHub Pages](https://pages.github.com){.knop}
 
 [kaart]
-### Of iets anders
-Een eigen webserver, een NAS of je huidige hostingpakket: zet de bestanden erop en klaar. Alleen dubbelklikken op een bestand werkt niet; de pagina's hebben een webserver nodig.
+### Of Netlify, Cloudflare Pages, …
+Elke host die bestanden kan serveren, kan Slim aan. Alleen dubbelklikken op een bestand werkt niet: de pagina's hebben een webserver nodig.
 
 [rij verhouding=2:3]
 [sectie]
@@ -185,8 +184,8 @@ Nee. Je schrijft tekst met een paar eenvoudige tekens, zoals *#* voor een kop en
 ### Werkt het op een telefoon?
 Ja. Secties en kaarten schuiven vanzelf onder elkaar, en het menu klapt in achter een knop.
 
-### Kan ik een formulier of agenda insluiten?
-Ja. Plak de code van je formulier- of agendadienst in een *[html]*-blok, en hij neemt de kleuren van je site over.
+### Heb ik een cookiemelding nodig?
+Nee. Slim zet geen cookies en de letters komen van een Europese dienst. Kies je ook een host in de EU, dan blijft alles in Europa.
 
 ### Wat als ik een typfout maak?
 Dan staat er bovenaan de pagina een rode balk die zegt wat er mis is en waar.
@@ -203,7 +202,7 @@ Begin met een kopie van Slim. Pas *site.md* aan met je naam, kleuren en letters,
 [sectie thema=donker patroon=images/topografie.svg sterkte=1.5 uitlijning=midden]
 [kaart]
 ### Wat heb je nodig?
-- Een gratis account bij GitHub
+- Een host naar keuze, gratis te vinden in de EU of de VS
 - Een browser; een teksteditor mag ook
 - Een middag de tijd
 - Je eigen teksten en foto's

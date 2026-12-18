@@ -63,11 +63,8 @@
 .sk-patroon .sk-voet { padding-block: .6rem; }
 .sk-patroon .sk-code { color: color-mix(in srgb, var(--tekst) 60%, transparent); text-transform: none; letter-spacing: 0; font-weight: 400; }
 
-/* Vorm en wensen */
+/* Vorm */
 .sk-vormen { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
-.sk-wensen { display: grid; gap: .6rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); }
-.sk-wensen label { display: flex; align-items: center; gap: .6rem; cursor: pointer; }
-.sk-wensen input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
 
 /* Kijker: het invagen vertraagd bekijken */
 .sk-kijker { display: grid; gap: 1rem; margin-top: 1.5rem; }

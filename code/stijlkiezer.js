@@ -74,19 +74,13 @@ const BASIS = {
     donker: { achtergrond: 'donker', tekst: 'licht', koppen: 'licht', accent: 'accent', knoptekst: 'donker' },
 };
 
-const WENSEN = [
-    'Contactformulier', 'Online afspraken maken', 'Tarieven', 'Veelgestelde vragen', 'Ervaringen van klanten',
-    'Tijdlijn of werkwijze', 'Fotogalerij', 'Nieuws of blog', 'Nieuwsbrief', 'Route en kaart', 'Meerdere talen', 'Link naar webshop',
-];
-
-
 /* ─── 2. Toestand: wat is er gekozen ──────────────────────────────────────── */
 
 const SLEUTEL = 'stijlkiezer';
 const STANDAARD = {
     palet: '', font: '', basis: 'licht', hoeken: '', ruimte: '', invagen: '',   // '' = zoals in site.md
     hart: { palet: [], font: [], patroon: [] },
-    wensen: [], notitie: '',
+    notitie: '',
 };
 const kopie = o => JSON.parse(JSON.stringify(o));
 let st = kopie(STANDAARD);
@@ -339,9 +333,7 @@ function maakOverzicht(plek) {
             `<div class="sk-raster sk-r-patroon">${PATRONEN.map(patroonKaart).join('')}</div>`),
         blok('vorm', '4 · Vorm', 'Hoeken, ruimte en beweging', 'Kleine knoppen met groot effect. In het venster hieronder zie je de homepagina in alles wat je tot nu toe hebt gekozen.',
             `<div class="sk-vormen">${Object.keys(SEGMENTEN).map(vormKeuze).join('')}</div>${maakKijker()}`),
-        blok('wensen', '5 · Wensen', 'Wat moet er op je site?', 'Vink aan wat je graag wilt. Twijfel je? Laat het dan open.',
-            `<div class="sk-wensen">${WENSEN.map(w => `<label><input type="checkbox" data-wens="${ontsnap(w)}"> ${ontsnap(w)}</label>`).join('')}</div>`),
-        blok('samenvatting', '6 · Samen', 'Jouw keuze', 'Dit is wat je hebt gekozen en bewaard. Kopieer het, of stuur het direct per mail. Met de link ziet de ontvanger deze pagina precies zoals jij hem nu ziet.',
+        blok('samenvatting', '5 · Samen', 'Jouw keuze', 'Dit is wat je hebt gekozen en bewaard. Kopieer het, of stuur het direct per mail. Met de link ziet de ontvanger deze pagina precies zoals jij hem nu ziet.',
             `<div class="sk-samenvatting kaart"><pre data-samenvatting></pre>
              <label class="sk-veld"><span>Opmerkingen (wat vind je mooi, wat juist niet?)</span><textarea data-notitie placeholder="Bijvoorbeeld: palet Bosrijk, maar dan met wat meer geel…"></textarea></label>
              <p class="knoppen"><button type="button" class="knop" data-actie="kopieer">Kopieer mijn keuze</button><button type="button" class="knop" data-actie="link">Kopieer de link</button><a class="knop" data-actie="mail" href="#">Mail mijn keuze</a><button type="button" class="knop" data-actie="herstel">Begin opnieuw</button></p>
@@ -355,18 +347,12 @@ function maakOverzicht(plek) {
     }).observe(kijker);
     kijker.addEventListener('change', e => e.target.matches('select, input') && speelKijker(kijker));
     plek.querySelector('[data-notitie]').addEventListener('input', e => { st.notitie = e.target.value; bewaar(); werkSamenvattingBij(); });
-    plek.addEventListener('change', e => {
-        const wens = e.target.dataset.wens;
-        if (wens === undefined) return;
-        st.wensen = e.target.checked ? [...new Set([...st.wensen, wens])] : st.wensen.filter(w => w !== wens);
-        bewaar(); werkSamenvattingBij();
-    });
     plek.addEventListener('click', e => {
         const actie = e.target.closest('[data-actie]')?.dataset.actie;
         if (!actie || actie === 'mail') return;   // mail is een gewone link; werkSamenvattingBij zet het adres
         if (actie === 'herstel') {
-            const { hart, wensen, notitie } = st;   // hartjes, wensen en opmerkingen blijven staan
-            st = { ...kopie(STANDAARD), hart, wensen, notitie };
+            const { hart, notitie } = st;   // hartjes en opmerkingen blijven staan
+            st = { ...kopie(STANDAARD), hart, notitie };
             return verander();
         }
         const melding = plek.querySelector('[data-melding]');
@@ -392,7 +378,6 @@ function samenvatting(compleet) {
         ['Patronen', namen('patroon', PATRONEN, x => x?.[1])],
     ].filter(([, lijst]) => lijst.length);
     if (bewaard.length) regels.push('', '♥ Bewaard', ...bewaard.map(([s, lijst]) => `${s}: ${lijst.join(', ')}`));
-    if (st.wensen.length) regels.push('', `Wensen: ${st.wensen.join(', ')}`);
     if (compleet && st.notitie.trim()) regels.push('', `Opmerkingen: ${st.notitie.trim()}`);
     if (compleet) regels.push('', `Bekijk het zelf: ${deelLink()}`, '', 'Voor site.md:', ...siteMd());
     return regels.join('\n');
@@ -427,7 +412,6 @@ function werkBij() {
     });
     document.querySelectorAll('[data-vorm]').forEach(k => k.setAttribute('aria-pressed', vormNu(k.dataset.vorm) === k.dataset.id));
     document.querySelectorAll('[data-hart]').forEach(h => h.setAttribute('aria-pressed', st.hart[h.dataset.hart].includes(h.dataset.id)));
-    document.querySelectorAll('[data-wens]').forEach(v => v.checked = st.wensen.includes(v.dataset.wens));
     const notitie = document.querySelector('[data-notitie]');
     if (notitie !== document.activeElement) notitie.value = st.notitie;
     werkSamenvattingBij();

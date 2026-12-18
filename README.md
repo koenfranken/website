@@ -12,7 +12,7 @@ Nubbit Slim is een websitesjabloon van [Nubbit](mailto:koen@nubbit.nl). Deze rep
 |---|---|
 | `index.html` | Hoe een site met Slim eruitziet: held met logo en bewegend patroon, kaarten, tijdlijn, citaten, foto en veelgestelde vragen |
 | `handleiding.html` | Hoe je de site maakt: de bestanden, en elk onderdeel met de markdown erbij |
-| `stijl.html` | De stijlkiezer: 12 paletten, 14 lettercombinaties, 14 patronen, vorm, wensen en een samenvatting |
+| `stijl.html` | De stijlkiezer: 12 paletten, 14 lettercombinaties, 14 patronen, vorm en een samenvatting |
 
 ## Bestanden
 
@@ -174,7 +174,7 @@ Het script laadt elk patroon zelf en geeft het als `data:`-adres aan de CSS. Zo 
 | `[label Diensten]` | Klein label boven een kop |
 | `[kaart]` | Tegel. Zonder lege regel vóór de volgende `[kaart]` staan ze naast elkaar, met een lege regel onder elkaar. Op mobiel altijd onder elkaar |
 | `[tijdlijn 2020 – heden]` | Item in een tijdlijn |
-| `[html]` … `[/html]` | Gewone HTML, bijvoorbeeld een agenda of formulier van een andere website. Beide markeringen alleen op een regel. Scripts erin worden uitgevoerd |
+| `[html]` … `[/html]` | Gewone HTML, bijvoorbeeld uitklapvragen of een tabel. Iets van een andere website (video, kaart, formulier) brengt vaak cookies mee: dan is er wél een cookiemelding nodig. Beide markeringen alleen op een regel. Scripts erin worden uitgevoerd |
 
 Een kaart of tijdlijn-item loopt door tot de volgende `[markering]`.
 
@@ -218,10 +218,14 @@ python -m http.server 8000
 
 Open http://localhost:8000. Dubbelklikken op een `.html`-bestand werkt niet: de `.md`-bestanden worden met `fetch()` geladen, en dat heeft een server nodig.
 
-## Publiceren via GitHub Pages
+## Publiceren
 
-1. **Settings → Pages →** *Deploy from a branch*, `main`, `/ (root)`.
-2. Eigen domein: maak een `CNAME`-bestand met één regel (bijvoorbeeld `www.voorbeeld.nl`) en een DNS-record naar `<gebruiker>.github.io`.
+Elke host die bestanden kan serveren, kan Slim aan. Zet de hele map erop.
+
+- **In de EU:** [statichost.eu](https://www.statichost.eu) (gratis, koppelt aan een git-repository), of een Nederlandse webhost zoals TransIP of Antagonist (uploaden met FTP).
+- **GitHub Pages (VS):** **Settings → Pages →** *Deploy from a branch*, `main`, `/ (root)`. Eigen domein: een `CNAME`-bestand met één regel (bijvoorbeeld `www.voorbeeld.nl`) en een DNS-record naar `<gebruiker>.github.io`.
+
+Een eigen domeinnaam registreer je zelf, bij een registrar naar keuze.
 
 ## Animaties
 

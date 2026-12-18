@@ -73,7 +73,7 @@ main, .footer { overflow-x: clip; }   /* achtergronden lopen door tot de rand; n
 .breedte, .rij { width: min(var(--breedte), 100% - 2 * var(--marge)); margin-inline: auto; }
 .rij { display: grid; grid-template-columns: minmax(0, 1fr); position: relative; }   /* ankerpunt voor patronen, zie .patroon::before */
 /* minmax(0, ...): een kolom mag smaller worden dan zijn inhoud. Met alleen 1fr groeit de kolom
-   mee met het breedste stuk inhoud (zoals een ingesloten formulier) en steekt hij buiten de rij. */
+   mee met het breedste stuk inhoud (zoals een brede tabel) en steekt hij buiten de rij. */
 .rij.twee { grid-template-columns: calc(var(--deel, .5) * 100%) minmax(0, 1fr); }
 
 .sectie {
@@ -203,20 +203,6 @@ button.knop { font-family: inherit; line-height: inherit; }   /* een <button> er
 }
 .tijdlijn > li > * + * { margin-top: .4rem; }
 .periode { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-
-/* Formulier in een [html]-blok: <form class="formulier"> (zie handleiding.md) */
-.formulier { display: grid; gap: 1rem; }
-.formulier > * { margin: 0; }
-.formulier label { display: grid; gap: .35rem; font-size: .9rem; font-weight: 600; }
-.formulier :is(input, textarea, select) {
-    font: inherit; font-weight: 400; font-size: 16px; color: var(--tekst);
-    padding: .7rem .85rem; border-radius: calc(var(--rond) / 2);
-    border: 1.5px solid color-mix(in srgb, var(--tekst) 25%, transparent);
-    background: color-mix(in srgb, var(--achtergrond), var(--tekst) 6%);
-}
-.formulier :is(input, textarea, select):focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.formulier textarea { min-height: 8rem; resize: vertical; }
-.formulier button { justify-self: start; }
 
 /* ─── Menubalk ──────────────────────────────────────────── */
 .menubalk {

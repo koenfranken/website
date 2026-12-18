@@ -414,7 +414,9 @@ De omschrijving lezen schermlezers voor, en Google gebruikt hem ook.
 [sectie thema=donker]
 [label Eigen HTML]
 ## Alles wat markdown niet kan
-Tussen *[html]* en *[/html]* staat gewone HTML, inclusief scripts. Daarmee sluit je een agenda, formulier, kaart of video van een andere website in, of bouw je zelf iets kleins, zoals dit formulier en deze uitklapvragen.
+Tussen *[html]* en *[/html]* staat gewone HTML, inclusief scripts. Daarmee bouw je zelf iets kleins, zoals deze uitklapvragen.
+
+Let op: een video, kaart of formulier van een andere website brengt vaak cookies mee, of stuurt gegevens naar de VS. Dan heb je wél een cookiemelding nodig.
 
 In een *[html]*-blok kun je de kleuren van het palet gebruiken, zoals *var(--kleur-primair)*. Dan kleurt het mee als je een ander palet kiest.
 
@@ -425,18 +427,9 @@ In een *[html]*-blok kun je de kleuren van het palet gebruiken, zoals *var(--kle
   .uitklap summary { cursor: pointer; font-weight: 600; }
   .uitklap p { margin-top: .5rem; }
 </style>
-<!-- Een formulier; de opmaak (class="formulier") staat in styles.css. Zo opent het het mailprogramma
-     van de bezoeker; koppel het aan een dienst als Formspree of Netlify Forms om het echt te versturen. -->
-<form class="formulier kaart" action="mailto:jij@voorbeeld.nl" method="post" enctype="text/plain">
-  <h3>Stuur een bericht</h3>
-  <label>Naam <input name="naam" autocomplete="name" required></label>
-  <label>E-mail <input name="email" type="email" autocomplete="email" required></label>
-  <label>Bericht <textarea name="bericht"></textarea></label>
-  <button class="knop" type="submit">Verstuur</button>
-</form>
 <div class="uitklap">
   <details><summary>Werken scripts op elke pagina?</summary><p>Ja. Een script in een [html]-blok wordt uitgevoerd zodra de pagina is opgebouwd.</p></details>
-  <details><summary>Kan ik een agenda insluiten?</summary><p>Ja. Plak de code van je agendaleverancier tussen de twee markeringen.</p></details>
+  <details><summary>Mag ik een YouTube-video insluiten?</summary><p>Het kan, maar YouTube zet cookies. Zet de video liever zelf in images/, of link ernaar.</p></details>
 </div>
 [/html]
 
@@ -472,4 +465,4 @@ Blokken vagen één voor één in als ze in beeld komen.
 Een pagina printt zoals hij op het scherm staat, met kleuren.
 [kaart]
 ### Snel
-Geen bouwstap, geen database. Gratis te hosten op GitHub Pages, Cloudflare Pages of Netlify.
+Geen bouwstap, geen database, geen cookies. Gratis te hosten, in de EU of in de VS.
