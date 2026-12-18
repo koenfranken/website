@@ -35,9 +35,7 @@ beschrijving: Korte omschrijving voor Google.
 font-koppen: Fraunces                           ← naam zoals op fonts.google.com
 font-tekst: Manrope
 thema: licht                                    ← thema van de pagina, menubalk en secties zonder thema
-hoeken: licht rond                              ← recht · licht rond · rond · heel rond
-ruimte: normaal                                 ← compact · normaal · ruim (boven en onder elke sectie)
-invagen: aan                                    ← aan · uit (blokken vagen in en schuiven omhoog bij scrollen)
+hoeken: rond                                    ← optioneel, zie Vorm hieronder
 
 [kleuren]
 licht: #F6F4EF          ← het palet: eigen namen, als #rrggbb
@@ -55,9 +53,27 @@ accent: accent          ← labels, ==accent==, opsommingstekens, citaatstreep, 
 knoptekst: donker       ← tekst op een knop (die de accentkleur heeft)
 ```
 
+**Vorm (optioneel, in `[site]`).** Zonder deze regels geldt de standaard uit `code/styles.css`; `site.md` noemt ze allemaal met de standaardwaarde. Een getal is een aantal pixels (maat) of seconden (tijd); een CSS-waarde als `2rem`, `clamp(1rem, 3vw, 2rem)` of `300ms` mag ook. Een onbekende regel of waarde geeft een rode foutmelding.
+
+| Regel | Mogelijke waarden | Standaard | Doet |
+|---|---|---|---|
+| `breedte:` | maat | `1200` | Maximale breedte van de inhoud |
+| `marge:` | maat | `1.25rem` | Minimale ruimte tot de schermrand |
+| `menuhoogte:` | maat | `72` | Hoogte van de menubalk |
+| `hoeken:` | `recht`, `licht rond`, `rond`, `heel rond` of een maat | `rond` (12) | Hoeken van kaarten en afbeeldingen; knoppen en velden krijgen de helft |
+| `ruimte:` | `compact`, `normaal`, `ruim` of een maat | `normaal` | Ruimte boven en onder een sectie |
+| `ruimte-naast:` | `compact`, `normaal`, `ruim` of een maat | `normaal` | Ruimte tussen twee secties naast elkaar (per kant) |
+| `invagen:` | `aan`, `uit` | `aan` | Blokken vagen in bij het scrollen |
+| `invagen-duur:` | tijd | `0.5` | Duur van het invagen per blok |
+| `invagen-afstand:` | maat | `32` | Hoe ver een blok omhoog schuift tijdens het invagen |
+| `invagen-na-elkaar:` | tijd | `0.1` | Tijd tussen het begin van twee blokken in een rij |
+| `font-wachttijd:` | seconden | `1` | Hoe lang de pagina maximaal op de fonts en patronen wacht |
+
+De stijlkiezer volgt `hoeken`, `ruimte` en `invagen` uit `site.md`, tot de bezoeker er zelf een kiest.
+
 **Tip:** geef kleuren een naam naar hun *rol* (licht, donker, primair …), niet naar hun tint (groen, rood …). Dan vervang je het hele palet zonder dat er een thema hoeft te veranderen. De stijlkiezer werkt zo.
 
-Verplicht zijn `titel`, `thema`, `font-koppen` en `font-tekst`. Zonder `hoeken`, `ruimte` of `invagen` geldt de eerste keuze uit het rijtje (licht rond, normaal, aan).
+Verplicht zijn `titel`, `thema`, `font-koppen` en `font-tekst`.
 
 **Alles wat per klant verschilt, staat in `site.md`** (en in de `.md`-bestanden en `images/`). `code/` is voor elke site hetzelfde. Ontbreekt er één, of klopt er iets niet (onbekende kleurnaam, fout in de opbouw), dan staat er een rode foutmelding bovenaan de pagina. Zonder `naam`, `logo` en `[menu]` is er geen menubalk. Het menu is een lijst met links; de footer is vrije tekst:
 
@@ -138,6 +154,8 @@ De automatische patroonkleur is al subtiel. Bij een bestand dat zelf ook doorzic
 
 Een eigen patroon: een SVG met `width` en `height` (de tegelmaat), in één kleur. De kleur in het bestand doet er niet toe, alleen de vorm en de doorzichtigheid. Wat over de rand van de tegel steekt, moet aan de overkant terugkomen.
 
+Het script laadt elk patroon zelf en geeft het als `data:`-adres aan de CSS. Zo werkt een patroon in elke browser, ook als `code/` van een ander domein komt dan de site. Een patroon van een ander domein moet dan wel CORS toestaan (GitHub Pages doet dat). Een verkeerd pad geeft een rode foutmelding.
+
 ## Tekst binnen een sectie
 
 | Je typt | Resultaat |
@@ -206,6 +224,6 @@ Open http://localhost:8000. Dubbelklikken op een `.html`-bestand werkt niet: de 
 
 ## Animaties
 
-Aan of uit zet je in `site.md` (`invagen:`). De details staan bovenaan `code/styles.css` en gelden voor alle sites: `--reveal-duration`, `--reveal-distance`, `--reveal-stagger`, `--reveal-ease` en `--font-wait`.
+Het invagen stel je in met `invagen…` in `site.md` (zie Vorm). De standaardwaarden en `--reveal-ease` staan bovenaan `code/styles.css`.
 
 > De algemene voorwaarden zijn voorbeeldtekst. Laat ze controleren voordat je ze gebruikt.

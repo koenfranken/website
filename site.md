@@ -6,6 +6,10 @@ De kleuren hebben namen naar hun rol (licht, zacht, donker, primair, secundair, 
 niet naar hun tint. Zo kun je het hele palet vervangen zonder dat er één thema hoeft te veranderen.
 De stijlkiezer (stijl.html) gebruikt dezelfde zes namen.
 
+In [site] zijn titel, font-koppen, font-tekst en thema verplicht. Zonder de andere regels geldt de standaard uit code/styles.css.
+Getallen zijn pixels (maten) of seconden (tijden); een CSS-maat als 2rem of 300ms mag ook.
+De stijlkiezer volgt hoeken, ruimte en invagen tot de bezoeker er zelf een kiest.
+
 [site]
 naam: Studio Lumen
 logo: images/logo.svg
@@ -14,9 +18,19 @@ beschrijving: Studio Lumen helpt mensen en teams helder te denken en met plezier
 font-koppen: Fraunces
 font-tekst: Manrope
 thema: licht
-hoeken: licht rond
+
+breedte: 1200
+marge: 1.25rem
+menuhoogte: 72
+hoeken: rond
 ruimte: normaal
+ruimte-naast: normaal
+
 invagen: aan
+invagen-duur: 0.5
+invagen-afstand: 32
+invagen-na-elkaar: 0.1
+font-wachttijd: 1
 
 [kleuren]
 licht: #F6F4EF

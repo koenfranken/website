@@ -5,24 +5,38 @@
                                                       de rollen uit het thema van de pagina,
                                                       per sectie of footer overschreven
      --font-koppen, --font-tekst
-   Ontbreekt er één, dan meldt de pagina dat. */
-:root {
-    --breedte: 1200px;                          /* maximale breedte van de inhoud */
-    --marge: 1.25rem;                           /* minimale ruimte tot de schermrand */
-    --tussenruimte: clamp(1.5rem, 3vw, 2.5rem); /* ruimte tussen twee secties naast elkaar (per kant) */
-    /* --ruimte, --rond, --rond-knop, --reveal-duration en --reveal-distance kun je per site
-       kiezen in site.md (ruimte:, hoeken:, invagen:); dit zijn de standaardwaarden */
-    --ruimte: clamp(2rem, 4.5vw, 3.25rem);      /* ruimte boven en onder een sectie */
-    --menu-h: 72px;
-    --rond: 12px;                               /* hoeken van kaarten en afbeeldingen */
-    --rond-knop: 6px;                           /* hoeken van knoppen */
+   Ontbreekt er één, dan meldt de pagina dat.
 
-    /* Animatie bij het laden en scrollen */
-    --reveal-duration: .5s;                 /* duur van de fade-in per blok */
-    --reveal-distance: 32px;                /* afstand die een blok omhoog schuift */
-    --reveal-stagger: .1s;                 /* tijd tussen het begin van twee blokken in een rij */
+   De waarden hieronder zijn de standaard. Elke regel kan in [site] in site.md anders
+   (tussen haakjes de naam daar); script.js zet dan de variabele op <html>.
+   Een woord in site.md (hoeken: rond) kiest de variabele met dat woord (--rond-rond). */
+:root {
+    --breedte: 1200px;                          /* (breedte) maximale breedte van de inhoud */
+    --marge: 1.25rem;                           /* (marge) minimale ruimte tot de schermrand */
+    --menu-h: 72px;                             /* (menuhoogte) hoogte van de menubalk */
+
+    --rond: var(--rond-rond);                   /* (hoeken) kaarten en afbeeldingen; knoppen en velden de helft */
+    --rond-recht: 0px;
+    --rond-licht-rond: 6px;
+    --rond-rond: 12px;
+    --rond-heel-rond: 28px;
+
+    --ruimte: var(--ruimte-normaal);            /* (ruimte) ruimte boven en onder een sectie */
+    --ruimte-compact: clamp(1.25rem, 3vw, 2rem);
+    --ruimte-normaal: clamp(2rem, 4.5vw, 3.25rem);
+    --ruimte-ruim: clamp(3rem, 7vw, 5.5rem);
+
+    --tussenruimte: var(--tussenruimte-normaal);/* (ruimte-naast) ruimte tussen twee secties naast elkaar, per kant */
+    --tussenruimte-compact: clamp(1rem, 2vw, 1.5rem);
+    --tussenruimte-normaal: clamp(1.5rem, 3vw, 2.5rem);
+    --tussenruimte-ruim: clamp(2rem, 4.5vw, 3.75rem);
+
+    /* Invagen bij het laden en scrollen; "invagen: uit" zet het helemaal uit */
+    --reveal-duration: .5s;                     /* (invagen-duur) duur van de fade-in per blok */
+    --reveal-distance: 32px;                    /* (invagen-afstand) afstand die een blok omhoog schuift */
+    --reveal-stagger: .1s;                      /* (invagen-na-elkaar) tijd tussen het begin van twee blokken in een rij */
     --reveal-ease: cubic-bezier(.16, 1, .3, 1); /* snel op gang, rustig tot stilstand */
-    --font-wait: 1000;                      /* max. ms wachten op fonts (gelezen door script.js) */
+    --font-wait: 1000;                          /* (font-wachttijd, in seconden) max. ms wachten op fonts en patronen */
 }
 
 /* ─── Basis ─────────────────────────────────────────────── */
@@ -104,7 +118,8 @@ main > .rij:first-child .sectie { padding-top: calc(var(--menu-h) + var(--ruimte
     transform-origin: 0 0;
     background: var(--patroonkleur, oklch(from var(--achtergrond)
         calc(l + clamp(-1, (0.62 - l) * 1000, 1) * 0.045 * var(--patroonsterkte, 1)) c h));
-    mask: var(--patroon);
+    /* --patroon is een data:-adres (zie zetPatroon in script.js). Tot het er is: helemaal doorzichtig */
+    mask-image: var(--patroon, linear-gradient(transparent, transparent));
     mask-position: calc(100vmax / var(--schaal, 1)) 0;
 }
 
@@ -139,7 +154,7 @@ blockquote { padding-left: 1.25rem; border-left: 2px solid var(--accent); font: 
 
 /* Vorm van alle knoppen, en van de menu-items (die de vorm alleen bij hover laten zien).
    .knop werkt op een link uit de markdown én op een <button class="knop"> in een [html]-blok. */
-.knop, .menubalk nav a { padding: .45rem .9rem; border-radius: var(--rond-knop); font-size: .95rem; text-decoration: none; }
+.knop, .menubalk nav a { padding: .45rem .9rem; border-radius: calc(var(--rond) / 2); font-size: .95rem; text-decoration: none; }
 
 /* Knoppen ([tekst](adres){.knop}). Knoppen op opeenvolgende regels staan samen in .knoppen:
    de eerste in accentkleur, de volgende rustiger. */
@@ -251,6 +266,8 @@ button.knop { font-family: inherit; line-height: inherit; }   /* een <button> er
     transition-delay: calc(var(--volgorde, 0) * var(--reveal-stagger)); /* --volgorde: zie activeerInvagen in script.js */
 }
 .js .reveal.visible { opacity: 1; transform: none; }
+/* invagen: uit in [site]; de stijlkiezer gebruikt hetzelfde attribuut */
+.js[data-invagen="uit"] .reveal { opacity: 1; transform: none; transition: none; }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

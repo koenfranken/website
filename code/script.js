@@ -1,6 +1,6 @@
 /*
  * Bouwt de pagina op uit twee tekstbestanden:
- *   - site.md: instellingen die voor de hele site gelden (naam, logo, kleuren, thema's, menu, footer)
+ *   - site.md: instellingen die voor de hele site gelden (naam, logo, vorm, kleuren, thema's, menu, footer)
  *   - de .md van deze pagina: de rijen en secties, en eventueel instellingen die afwijken
  *
  * Welke bestanden dat zijn, staat in de HTML-pagina:
@@ -241,6 +241,60 @@ function zetTitelEnBeschrijving(site) {
     }
 }
 
+// De optionele regels in [site] voor de vorm van de site. Elke regel zet een CSS-variabele;
+// zonder de regel geldt de standaard uit styles.css (bovenaan, bij :root).
+//   lengte: een getal (pixels) of een CSS-maat, zoals 2rem of clamp(1rem, 3vw, 2rem)
+//   tijd:   een getal (seconden) of een CSS-tijd, zoals 300ms
+// Bij `woorden` mag je ook een van die woorden schrijven. De waarde van een woord staat in
+// styles.css: "hoeken: licht rond" → --rond: var(--rond-licht-rond). De stijlkiezer gebruikt deze lijst ook.
+const VORM = {
+    breedte:             { variabele: '--breedte', soort: 'lengte' },
+    marge:               { variabele: '--marge', soort: 'lengte' },
+    menuhoogte:          { variabele: '--menu-h', soort: 'lengte' },
+    hoeken:              { variabele: '--rond', soort: 'lengte', woorden: ['recht', 'licht rond', 'rond', 'heel rond'] },
+    ruimte:              { variabele: '--ruimte', soort: 'lengte', woorden: ['compact', 'normaal', 'ruim'] },
+    'ruimte-naast':      { variabele: '--tussenruimte', soort: 'lengte', woorden: ['compact', 'normaal', 'ruim'] },
+    'invagen-duur':      { variabele: '--reveal-duration', soort: 'tijd' },
+    'invagen-afstand':   { variabele: '--reveal-distance', soort: 'lengte' },
+    'invagen-na-elkaar': { variabele: '--reveal-stagger', soort: 'tijd' },
+};
+const SITE_REGELS = ['naam', 'logo', 'titel', 'beschrijving', 'font-koppen', 'font-tekst', 'thema',
+    ...Object.keys(VORM), 'invagen', 'font-wachttijd'];
+
+// "licht rond" bij --rond → "--rond-licht-rond"
+const woordVariabele = (variabele, woord) => `${variabele}-${woord.replaceAll(' ', '-')}`;
+
+function zetVorm(site) {
+    const onbekend = Object.keys(site).find(naam => !SITE_REGELS.includes(naam));
+    if (onbekend) throw new Error(`"${onbekend}:" bestaat niet in [site]; kies uit ${SITE_REGELS.join(', ')}`);
+    const root = document.documentElement;
+
+    for (const [naam, { variabele, soort, woorden = [] }] of Object.entries(VORM)) {
+        const waarde = site[naam];
+        if (!waarde) continue;
+        let css;
+        if (woorden.includes(waarde)) css = `var(${woordVariabele(variabele, waarde)})`;
+        else if (/^-?\d*\.?\d+$/.test(waarde)) css = soort === 'lengte' ? `${waarde}px` : `${waarde}s`;
+        else if (CSS.supports(soort === 'lengte' ? 'padding-top' : 'transition-duration', waarde)) css = waarde;
+        else {
+            const voorbeeld = soort === 'lengte' ? 'een getal (pixels) of een maat zoals 2rem' : 'een getal (seconden) of een tijd zoals 300ms';
+            const keuzes = woorden.length ? `${woorden.join(', ')} of ` : '';
+            throw new Error(`"${naam}: ${waarde}" klopt niet; schrijf ${keuzes}${voorbeeld}`);
+        }
+        root.style.setProperty(variabele, css);
+    }
+
+    if (site.invagen) {
+        if (!['aan', 'uit'].includes(site.invagen)) throw new Error(`"invagen: ${site.invagen}" klopt niet; schrijf aan of uit`);
+        root.dataset.invagen = site.invagen;
+    }
+    if (site['font-wachttijd']) {
+        const seconden = Number(site['font-wachttijd']);
+        if (!(seconden >= 0)) throw new Error(`"font-wachttijd: ${site['font-wachttijd']}" klopt niet; schrijf een aantal seconden, bijv. 1`);
+        root.style.setProperty('--font-wait', seconden * 1000);
+    }
+}
+
 // Elke kleur uit [kleuren] wordt een CSS-variabele: "primair: #1F4E5F" → --kleur-primair.
 // Elke kleur moet als #rrggbb geschreven zijn.
 function zetKleuren(kleuren) {
@@ -254,37 +308,6 @@ function zetKleuren(kleuren) {
 function kleur(naam, kleuren) {
     if (!(naam in kleuren)) throw new Error(`Kleur "${naam}" staat niet in [kleuren]`);
     return `var(--kleur-${naam})`;
-}
-
-// Vorm-instellingen in [site]: per keuze de CSS-variabelen die erbij horen.
-// Zonder deze regel in site.md gelden de standaardwaarden uit styles.css (die horen bij de eerste
-// keuze van elk rijtje). De stijlkiezer gebruikt dezelfde lijst.
-const VORMEN = {
-    hoeken: {
-        'licht rond': { '--rond': '12px', '--rond-knop': '6px' },
-        'recht': { '--rond': '0px', '--rond-knop': '0px' },
-        'rond': { '--rond': '20px', '--rond-knop': '12px' },
-        'heel rond': { '--rond': '32px', '--rond-knop': '999px' },
-    },
-    ruimte: {
-        'normaal': { '--ruimte': 'clamp(2rem, 4.5vw, 3.25rem)' },
-        'compact': { '--ruimte': 'clamp(1.25rem, 3vw, 2rem)' },
-        'ruim': { '--ruimte': 'clamp(3rem, 7vw, 5.5rem)' },
-    },
-    invagen: {
-        'aan': { '--reveal-duration': '.5s', '--reveal-distance': '32px' },
-        'uit': { '--reveal-duration': '0s', '--reveal-distance': '0px' },
-    },
-};
-
-// "hoeken: rond" in [site] → --rond en --rond-knop op de pagina
-function zetVormen(site) {
-    for (const [naam, keuzes] of Object.entries(VORMEN)) {
-        if (!site[naam]) continue;
-        const waarden = keuzes[site[naam].toLowerCase()];
-        if (!waarden) throw new Error(`"${naam}: ${site[naam]}" bestaat niet; kies ${Object.keys(keuzes).join(', ')}`);
-        for (const [variabele, waarde] of Object.entries(waarden)) document.documentElement.style.setProperty(variabele, waarde);
-    }
 }
 
 // De rollen die een [thema] invult. Elke rol wordt een CSS-variabele: achtergrond → --achtergrond.
@@ -386,20 +409,45 @@ const BEWEGINGEN = {
     },
 };
 
-async function maakBewegendPatroon(bestand, beweging, tempo) {
-    const antwoord = await fetch(bestand);
-    if (!antwoord.ok) throw new Error(`Patroon "${bestand}" kon niet geladen worden`);
-    const origineel = new DOMParser().parseFromString(await antwoord.text(), 'image/svg+xml').documentElement;
+// Een patroon komt als data:-adres in --patroon, niet als gewoon adres naar het bestand.
+// Een masker (mask-image) laadt zijn bestand strenger dan een gewone afbeelding: Firefox weigert het
+// als styles.css van een ander domein komt dan het patroon (bijvoorbeeld code/ van GitHub en de
+// site op een eigen domein). Een data:-adres hoeft niet geladen te worden en werkt dus overal.
+// fetch() laadt vanaf de pagina zelf; een patroon van een ander domein heeft dan alleen CORS nodig.
+const patronen = new Map();   // adres → belofte met de tekst van het bestand; elk bestand één keer
+function laadPatroon(adres) {
+    if (!patronen.has(adres)) {
+        patronen.set(adres, fetch(adres).then(antwoord => {
+            if (!antwoord.ok) throw new Error(`Patroon "${adres}" kon niet geladen worden (${antwoord.status})`);
+            return antwoord.text();
+        }));
+    }
+    return patronen.get(adres);
+}
+const svgAlsCss = svg => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+
+// Zet het patroon op het element zodra het binnen is. Geeft een belofte die altijd slaagt;
+// een fout komt als melding op de pagina.
+function zetPatroon(element, adres, beweging, tempo) {
+    return laadPatroon(adres)
+        .then(svg => element.style.setProperty('--patroon', svgAlsCss(beweging ? maakBewegend(svg, adres, beweging, tempo) : svg)))
+        .catch(fout => toonFout(fout.message));
+}
+
+function maakBewegend(svg, adres, beweging, tempo) {
+    const origineel = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
     const b = parseFloat(origineel.getAttribute('width'));
     const h = parseFloat(origineel.getAttribute('height'));
-    if (!b || !h) throw new Error(`Patroon "${bestand}" heeft geen width en height; die zijn nodig voor beweging=`);
+    if (!b || !h) throw new Error(`Patroon "${adres}" heeft geen width en height; die zijn nodig voor beweging=`);
     origineel.setAttribute('id', 'tegel');
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${b}" height="${h}" viewBox="0 0 ${b} ${h}">
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${b}" height="${h}" viewBox="0 0 ${b} ${h}">
         <defs>${new XMLSerializer().serializeToString(origineel)}</defs>
         ${BEWEGINGEN[beweging](b, h, tempo)}
     </svg>`;
-    return URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
 }
+
+// Wat na het opbouwen nog binnenkomt (de patronen). De pagina wacht erop, net als op de fonts.
+const nagekomen = [];
 
 function maakSectie(sectie, stijl) {
     const { patroon, schaal, sterkte, beweging, tempo = 5, uitlijning, id } = sectie.opties;
@@ -409,26 +457,20 @@ function maakSectie(sectie, stijl) {
     if (id) element.id = id;
 
     zetKleurrollen(element, sectie.opties, stijl);
-    if (patroon) {
-        element.classList.add('patroon');
-        element.style.setProperty('--patroon', `url("${pad(patroon, sectie.basis)}")`);
-    }
-    if (schaal) element.style.setProperty('--schaal', schaal);
-    if (sterkte) element.style.setProperty('--patroonsterkte', sterkte);
     if (beweging) {
         if (!patroon) throw new Error('beweging= werkt alleen samen met patroon=');
         if (!BEWEGINGEN[beweging]) throw new Error(`beweging=${beweging} bestaat niet; kies ${Object.keys(BEWEGINGEN).join(' of ')}`);
         if (!(Number(tempo) > 0)) throw new Error(`tempo=${tempo} kan niet; geef een aantal seconden groter dan 0, bijvoorbeeld tempo=60`);
-        // Alleen op een computer met muis: op telefoons en tablets haperde de animatie.
-        // (pointer: fine) is een muis of touchpad; een vinger is (pointer: coarse).
-        const metMuis = matchMedia('(pointer: fine)').matches;
-        const minderBeweging = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (metMuis && !minderBeweging) {
-            maakBewegendPatroon(pad(patroon, sectie.basis), beweging, Number(tempo))
-                .then(url => element.style.setProperty('--patroon', `url("${url}")`))
-                .catch(fout => toonFout(fout.message));
-        }
     }
+    if (patroon) {
+        element.classList.add('patroon');
+        // Bewegen alleen op een computer met muis (pointer: fine): op telefoons en tablets haperde de
+        // animatie. En niet voor wie minder beweging heeft ingesteld.
+        const bewegen = beweging && matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches;
+        nagekomen.push(zetPatroon(element, pad(patroon, sectie.basis), bewegen ? beweging : null, Number(tempo)));
+    }
+    if (schaal) element.style.setProperty('--schaal', schaal);
+    if (sterkte) element.style.setProperty('--patroonsterkte', sterkte);
     if (uitlijning) {
         const verticaal = { boven: 'start', midden: 'center', onder: 'end' }[uitlijning];
         if (verticaal) element.style.setProperty('--uitlijning', verticaal);
@@ -517,7 +559,7 @@ function activeerMenu() {
 // Bij twee secties naast elkaar blijft de kortste staan tijdens het scrollen (zie .plakt in de CSS).
 // Alleen als hij op het scherm past; anders zou de onderkant nooit in beeld komen.
 function controleerPlakken() {
-    const menuHoogte = document.querySelector('.menubalk').offsetHeight;
+    const menuHoogte = document.querySelector('.menubalk')?.offsetHeight ?? 0;
     document.querySelectorAll('.twee .inhoud').forEach(inhoud => {
         const past = inhoud.offsetHeight < innerHeight - menuHoogte - 64;
         inhoud.classList.toggle('plakt', past);
@@ -596,8 +638,8 @@ async function laadTekst(adres) {
         const footer = pagina.footer ?? site.footer;
 
         zetTitelEnBeschrijving(instellingen);
+        zetVorm(instellingen);
         zetKleuren(stijl.kleuren);
-        zetVormen(instellingen);
         zetKleurrollen(document.documentElement, { thema: instellingen.thema }, stijl);
         fontsGeladen = Promise.all([
             laadFont(instellingen['font-koppen'], '--font-koppen', ''),
@@ -619,20 +661,21 @@ async function laadTekst(adres) {
     } catch (fout) {
         toonFout(`De pagina kon niet geladen worden: ${fout.message}`);
     } finally {
-        // Wacht op de fonts (maximaal --font-wait ms), zodat de tekst niet verspringt.
+        // Wacht op de fonts en patronen (maximaal --font-wait ms), zodat er niets verspringt.
         // Eerst de opmaak forceren: pas dan vraagt de browser de fonts van de nieuwe tekst aan.
-        const fontWacht = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--font-wait'));
+        const maxWachten = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--font-wait'));
         const fontsKlaar = fontsGeladen.then(() => {
             void document.body.offsetHeight;
             return document.fonts.ready;
         });
-        await Promise.race([fontsKlaar, new Promise(klaar => setTimeout(klaar, fontWacht))]);
+        await Promise.race([
+            Promise.all([fontsKlaar, ...nagekomen]),
+            new Promise(klaar => setTimeout(klaar, maxWachten)),
+        ]);
 
-        if (document.querySelector('.menubalk')) {
-            controleerPlakken();
-            addEventListener('resize', controleerPlakken);
-            addEventListener('load', controleerPlakken);   // afbeeldingen kunnen de hoogte nog veranderen
-        }
+        controleerPlakken();
+        addEventListener('resize', controleerPlakken);
+        addEventListener('load', controleerPlakken);   // afbeeldingen kunnen de hoogte nog veranderen
         activeerInvagen();
         document.documentElement.classList.add('ready');
         // De ankers bestaan pas nu, dus zelf naar een #anker in de adresbalk springen.

@@ -111,11 +111,9 @@
 .sk-sectiehart svg { width: 16px; height: 16px; }
 .sk-sectiehart[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--knoptekst) !important; }
 
-/* Hoeken: alles op de site volgt de keuze "Hoeken". Kaarten en afbeeldingen gebruiken --rond,
-   knoppen --rond-knop (beide uit styles.css, de stijlkiezer overschrijft ze), velden de helft van --rond.
-   Het paneel (.sk) houdt zijn eigen vorm. */
-.sk-sectiehart, .sk-overzicht :is(.sk-kies, .sk-segment button) { border-radius: var(--rond-knop); }
-.sk-overzicht :is(input:not([type="checkbox"]), textarea) { border-radius: calc(var(--rond) / 2); }
+/* Hoeken: alles op de site volgt --rond (de keuze "Hoeken"), net als in styles.css:
+   kaarten en afbeeldingen --rond, knoppen en velden de helft. Het paneel (.sk) houdt zijn eigen vorm. */
+.sk-sectiehart, .sk-overzicht :is(.sk-kies, .sk-segment button, input:not([type="checkbox"]), textarea) { border-radius: calc(var(--rond) / 2); }
 
 /* Hartjes algemeen */
 :is(.sk-hart, .sk-sectiehart) svg path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
@@ -196,7 +194,7 @@
 
 /* Patroonkaart */
 .sk-patroonvlak { position: relative; height: 140px; background: var(--kleur-zacht); }
-.sk-patroonvlak::before { content: ''; position: absolute; inset: 0; background: var(--kleur-primair); opacity: .6; mask: var(--patroon); }
+.sk-patroonvlak::before { content: ''; position: absolute; inset: 0; background: var(--kleur-primair); opacity: .6; mask-image: var(--patroon, linear-gradient(transparent, transparent)); }
 .sk-patroon .sk-voet { padding-block: .6rem; }
 .sk-patroon .sk-code { color: color-mix(in srgb, var(--tekst) 60%, transparent); text-transform: none; letter-spacing: 0; font-weight: 400; }
 

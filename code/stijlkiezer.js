@@ -5,6 +5,7 @@
  *
  *   - De gekozen paletkleuren en fonts worden CSS-variabelen met !important, zodat ze
  *     winnen van wat site.md instelt. Thema's verwijzen naar die kleuren, dus alles kleurt mee.
+ *   - Hoeken, ruimte en invagen volgen site.md ([site]) tot de bezoeker er zelf een kiest.
  *   - Het logo (images/logo.svg) wordt opnieuw getekend in de gekozen kleuren.
  *   - De keuze blijft bewaard in de browser, en is te delen als link (?stijl=…).
  *
@@ -94,15 +95,13 @@ const PATRONEN = [
     ['blad', 'Blaadjes'], ['kiezels', 'Kiezels'], ['terrazzo', 'Terrazzo'], ['topografie', 'Hoogtelijnen'],
 ];
 
-// Hoeken, ruimte en invagen: dezelfde keuzes als in site.md (VORMEN in script.js)
-const hoofdletter = w => w.charAt(0).toUpperCase() + w.slice(1);
-const vormOpties = naam => Object.fromEntries(['recht', 'licht rond', 'rond', 'heel rond', 'compact', 'normaal', 'ruim', 'aan', 'uit']
-    .filter(w => w in VORMEN[naam]).map(w => [w, hoofdletter(w)]));
-const VORM = {
+// De rijen knoppen voor de vorm. Hoeken en ruimte hebben dezelfde woorden als in site.md (VORM in script.js).
+const knoppen = woorden => Object.fromEntries(woorden.map(w => [w, w.charAt(0).toUpperCase() + w.slice(1)]));
+const SEGMENTEN = {
     basis: { naam: 'Achtergrond van de pagina', opties: { licht: 'Licht', zacht: 'Zacht getint', donker: 'Donker' } },
-    hoeken: { naam: 'Hoeken', opties: vormOpties('hoeken') },
-    ruimte: { naam: 'Ruimte tussen secties', opties: vormOpties('ruimte') },
-    invagen: { naam: 'Invagen bij scrollen', opties: vormOpties('invagen') },
+    hoeken: { naam: 'Hoeken', opties: knoppen(VORM.hoeken.woorden) },
+    ruimte: { naam: 'Ruimte tussen secties', opties: knoppen(VORM.ruimte.woorden) },
+    invagen: { naam: 'Invagen bij scrollen', opties: knoppen(['aan', 'uit']) },
 };
 // De rollen van de pagina per achtergrond; gelijk aan [thema licht|zacht|donker] in site.md
 const BASIS = {
@@ -121,7 +120,7 @@ const WENSEN = [
 const SLEUTEL = 'stijlkiezer';
 const STANDAARD = {
     palet: 'zeezout', font: 'fraunces', logo: 'vonk', naam: '',
-    basis: 'licht', hoeken: 'licht rond', ruimte: 'normaal', invagen: 'aan',
+    basis: 'licht', hoeken: '', ruimte: '', invagen: '',   // '' = zoals in site.md
     hart: { palet: [], font: [], logo: [], patroon: [], sectie: [] },
     wensen: [], notitie: '',
 };
@@ -150,7 +149,7 @@ function mengIn(doel, bron) {
     if (!PALETTEN.some(p => p.id === doel.palet)) doel.palet = STANDAARD.palet;
     if (!FONTS.some(f => f.id === doel.font)) doel.font = STANDAARD.font;
     if (!LOGOS.some(l => l.id === doel.logo)) doel.logo = STANDAARD.logo;
-    for (const v in VORM) if (!(doel[v] in VORM[v].opties)) doel[v] = STANDAARD[v];   // bijv. een hoek die niet meer bestaat
+    for (const k in SEGMENTEN) if (doel[k] !== STANDAARD[k] && !(doel[k] in SEGMENTEN[k].opties)) doel[k] = STANDAARD[k];   // bijv. een hoek die niet meer bestaat
     return doel;
 }
 const bewaar = () => { try { localStorage.setItem(SLEUTEL, JSON.stringify(st)); } catch { /* privémodus */ } };
@@ -199,7 +198,19 @@ const varKleurenOpDonker = { P: 'var(--kleur-licht)', S: 'var(--kleur-zacht)', A
 const merkSvg = (l, kleuren = varKleuren, f) =>
     `<svg viewBox="0 0 100 100" aria-hidden="true">${tekenMerk(l, kleuren, f)}</svg>`;
 
-let origineleNaam = null;      // naam uit site.md, gelezen uit de menubalk
+let origineleNaam = null;      // naam uit site.md, gelezen uit de menubalk; null tot het opstarten
+let siteInvagen = 'aan';       // invagen uit site.md, gelezen bij het opstarten
+const css = naam => getComputedStyle(document.documentElement).getPropertyValue(naam).trim();
+const seconden = tijd => parseFloat(tijd) / (tijd.endsWith('ms') ? 1000 : 1);   // ".5s" of "500ms" → 0.5
+
+// De vorm die nu geldt: de keuze van de bezoeker, of anders wat site.md (of styles.css) instelt.
+// Een eigen maat in site.md (bijv. hoeken: 9) is geen van de knoppen: dan is er geen knop aan ('').
+function vormNu(sleutel) {
+    if (st[sleutel]) return st[sleutel];
+    if (sleutel === 'invagen') return siteInvagen;
+    const { variabele, woorden } = VORM[sleutel];
+    return woorden.find(w => css(woordVariabele(variabele, w)) === css(variabele)) ?? '';
+}
 let titelSjabloon = '';        // de oorspronkelijke paginatitel
 const huidigeNaam = () => st.naam.trim() || origineleNaam || 'Studio Lumen';
 
@@ -207,11 +218,17 @@ function pasToe() {
     const p = palet(), f = font();
     const regels = Object.entries(p.k).map(([naam, waarde]) => `--kleur-${naam}: ${waarde} !important;`);
     regels.push(`--font-koppen: '${f.kop}' !important;`, `--font-tekst: '${f.tekst}' !important;`);
-    for (const naam of ['hoeken', 'ruimte', 'invagen']) {
-        for (const [variabele, waarde] of Object.entries(VORMEN[naam][st[naam]])) regels.push(`${variabele}: ${waarde} !important;`);
+    for (const sleutel of ['hoeken', 'ruimte']) {
+        const { variabele } = VORM[sleutel];
+        if (st[sleutel]) regels.push(`${variabele}: var(${woordVariabele(variabele, st[sleutel])}) !important;`);
     }
-    if (BASIS[st.basis]) for (const [rol, kleur] of Object.entries(BASIS[st.basis])) regels.push(`--${rol}: var(--kleur-${kleur}) !important;`);
-    stijlElement.textContent = `:root { ${regels.join(' ')} color-scheme: ${st.basis === 'donker' ? 'dark' : 'light'} !important; }`;
+    if (BASIS[st.basis]) {
+        for (const [rol, kleur] of Object.entries(BASIS[st.basis])) regels.push(`--${rol}: var(--kleur-${kleur}) !important;`);
+        regels.push(`color-scheme: ${st.basis === 'donker' ? 'dark' : 'light'} !important;`);
+    }
+    stijlElement.textContent = `:root { ${regels.join(' ')} }`;
+    // Pas na het opstarten: daarvoor heeft script.js invagen uit site.md nog niet gezet
+    if (origineleNaam !== null) document.documentElement.dataset.invagen = vormNu('invagen');
     laadFonts([f]);
     if (origineleNaam !== null) { tekenLogo(); zetNaam(); }
     bewaar();
@@ -313,15 +330,15 @@ function logoKaart(l, i) {
         ${voet(`Logo ${i + 1}`, l.naam, l.idee, 'logo', l.id)}</article>`;
 }
 
-// Een url() in een variabele geldt vanaf het stylesheet dat hem gebruikt (code/); daarom een volledig adres
+// Het patroon zelf zet maakOverzicht erin, met zetPatroon uit script.js
 function patroonKaart([bestand, naam]) {
     return `<article class="sk-optie sk-patroon" data-soort="patroon" data-id="${bestand}">
-        <div class="sk-patroonvlak" style="--patroon:url('${new URL(`images/${bestand}.svg`, location.href).href}')"></div>
+        <div class="sk-patroonvlak" data-patroon="${new URL(`images/${bestand}.svg`, location.href).href}"></div>
         <div class="sk-voet"><div class="sk-meta"><div class="sk-naam">${naam}</div><div class="sk-code">${bestand}.svg</div></div>${hartKnop('patroon', bestand, naam)}</div></article>`;
 }
 
 function vormKeuze(sleutel, metAfspelen = false) {
-    const { naam, opties } = VORM[sleutel];
+    const { naam, opties } = SEGMENTEN[sleutel];
     return `<fieldset class="sk-segment"><legend>${naam}</legend>${Object.entries(opties).map(([w, t]) =>
         `<button type="button" data-vorm="${sleutel}" data-id="${w}" aria-pressed="false">${t}</button>`).join('')}${
         metAfspelen ? '<button type="button" data-afspelen>▶ Bekijk</button>' : ''}</fieldset>`;
@@ -381,16 +398,16 @@ function speelKijker(kijker) {
 }
 
 function volgKijker(doc, venster, veld, meld) {
+    // De tijden zoals ze op deze pagina gelden (uit site.md of styles.css); het venster toont dezelfde site
     const f = Number(veld('factor').value);
-    const uit = st.invagen === 'uit';
-    const aan = VORMEN.invagen.aan;
-    const duur = parseFloat(aan['--reveal-duration']);
-    const stap = parseFloat(getComputedStyle(doc.documentElement).getPropertyValue('--reveal-stagger'));
+    const uit = vormNu('invagen') === 'uit';
+    const duur = seconden(css('--reveal-duration'));
+    const stap = seconden(css('--reveal-stagger'));
     meld(uit ? 'Invagen staat uit: alles staat er meteen' : `Per blok ${duur}s, ${stap}s tussen twee blokken (hier ${f}× trager)`);
     const regels = ['.sk-open, .sk-paneel { display: none !important; }'];
     if (!uit) {
         regels.push(`:root { --reveal-duration: ${duur * f}s !important; --reveal-stagger: ${stap * f}s !important;
-            --reveal-distance: ${veld('omhoog').checked ? aan['--reveal-distance'] : '0px'} !important; }`);
+            --reveal-distance: ${veld('omhoog').checked ? css('--reveal-distance') : '0px'} !important; }`);
         if (!veld('vagen').checked) regels.push('.js .reveal { opacity: 1 !important; }');
     }
     if (veld('nummers').checked) regels.push(`.reveal { outline: 2px dashed #e0218a; outline-offset: 3px; }
@@ -494,7 +511,7 @@ function maakOverzicht(plek) {
         blok('patronen', '4 · Patronen', 'Veertien patronen', 'Patronen geven een sectie wat textuur. Ze nemen automatisch de kleur van de achtergrond aan, iets lichter of donkerder. Bewaar met het hartje wat je mooi vindt.',
             `<div class="sk-raster sk-r-patroon">${PATRONEN.map(patroonKaart).join('')}</div>`),
         blok('vorm', '5 · Vorm', 'Hoeken, ruimte en beweging', 'Kleine knoppen met groot effect. Scroll daarna gerust terug naar boven om het verschil te zien.',
-            `<div class="sk-vormen">${Object.keys(VORM).map(s => vormKeuze(s)).join('')}</div>${maakKijker()}`),
+            `<div class="sk-vormen">${Object.keys(SEGMENTEN).map(s => vormKeuze(s)).join('')}</div>${maakKijker()}`),
         blok('wensen', '6 · Wensen', 'Wat moet er op je site?', 'Vink aan wat je graag wilt. Twijfel je? Laat het dan open, we bespreken het samen.',
             `<div class="sk-wensen">${WENSEN.map(w => `<label><input type="checkbox" data-wens="${ontsnap(w)}"> ${ontsnap(w)}</label>`).join('')}</div>`),
         blok('samenvatting', '7 · Samen', 'Jouw keuze', 'Dit is wat je hebt gekozen en bewaard. Kopieer het, of stuur het direct per mail. Met de link ziet de ontvanger de site precies zoals jij hem nu ziet.',
@@ -504,6 +521,7 @@ function maakOverzicht(plek) {
              <p class="sk-melding" data-melding aria-live="polite"></p></div>`),
     ].join('');
 
+    plek.querySelectorAll('[data-patroon]').forEach(vlak => zetPatroon(vlak, vlak.dataset.patroon));
     const kijker = plek.querySelector('.sk-kijker');
     new IntersectionObserver(([item], waarnemer) => {
         if (item.isIntersecting) { waarnemer.disconnect(); speelKijker(kijker); }
@@ -537,7 +555,7 @@ function samenvatting(compleet) {
         `Palet: ${p.naam}`,
         `Letters: ${f.naam} (${f.kop} + ${f.tekst})`,
         `Logo: ${l.naam}`,
-        `Vorm: achtergrond ${st.basis} · hoeken ${st.hoeken} · ruimte ${st.ruimte} · invagen ${st.invagen}`,
+        `Vorm: achtergrond ${st.basis} · hoeken ${vormNu('hoeken') || 'eigen maat'} · ruimte ${vormNu('ruimte') || 'eigen maat'} · invagen ${vormNu('invagen')}`,
     ];
     const bewaard = [
         ['Paletten', namen('palet', PALETTEN, x => x?.naam)],
@@ -556,8 +574,8 @@ function samenvatting(compleet) {
 // De keuze als regels voor site.md: zo neemt de bouwer hem één op één over
 function siteMd() {
     const p = palet(), f = font();
-    return ['[site]', `naam: ${huidigeNaam()}`, `font-koppen: ${f.kop}`, `font-tekst: ${f.tekst}`, `thema: ${st.basis}`,
-        `hoeken: ${st.hoeken}`, `ruimte: ${st.ruimte}`, `invagen: ${st.invagen}`, '',
+    const vorm = ['hoeken', 'ruimte', 'invagen'].filter(vormNu).map(k => `${k}: ${vormNu(k)}`);   // een eigen maat staat al in site.md
+    return ['[site]', `naam: ${huidigeNaam()}`, `font-koppen: ${f.kop}`, `font-tekst: ${f.tekst}`, `thema: ${st.basis}`, ...vorm, '',
         '[kleuren]', ...Object.entries(p.k).map(([naam, waarde]) => `${naam}: ${waarde}`)];
 }
 
@@ -597,7 +615,7 @@ function werkBij() {
         if (k.classList.contains('sk-kies')) k.textContent = aan ? 'Gekozen' : 'Kies';
         k.closest('.sk-optie')?.classList.toggle('sk-gekozen', aan);
     });
-    document.querySelectorAll('[data-vorm]').forEach(k => k.setAttribute('aria-pressed', String(st[k.dataset.vorm]) === k.dataset.id));
+    document.querySelectorAll('[data-vorm]').forEach(k => k.setAttribute('aria-pressed', String(vormNu(k.dataset.vorm)) === k.dataset.id));
     document.querySelectorAll('[data-hart]').forEach(h => h.setAttribute('aria-pressed', st.hart[h.dataset.hart].includes(h.dataset.id)));
     document.querySelectorAll('[data-naam]').forEach(e => e.textContent = naam);
     document.querySelectorAll('[data-initiaal]').forEach(e => e.textContent = naam.charAt(0).toUpperCase());
@@ -644,6 +662,7 @@ document.addEventListener('input', e => {
 pasToe();   // kleuren en fonts meteen, nog voordat de pagina zichtbaar wordt
 
 function start() {
+    siteInvagen = document.documentElement.dataset.invagen || 'aan';
     origineleNaam = document.querySelector('.merk span')?.textContent.trim() || 'Studio Lumen';
     markeerNaam();
     markeerLogos();
