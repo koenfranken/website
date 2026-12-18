@@ -1,25 +1,28 @@
-Homepagina: laat zien hoe een site met Nubbit eruitziet. Elk blok vertelt over Nubbit en is
+Homepagina: laat zien hoe een site met Nubbit Slim eruitziet. Elk blok vertelt over Slim en is
 tegelijk een voorbeeld van een onderdeel. Op handleiding.html staat hoe je elk onderdeel maakt.
 
 [rij verhouding=3:2]
 [sectie]
 [label Websitesjabloon]
 # Een ==strakke== website, zonder gedoe.
-Nubbit is een sjabloon voor een professionele website. Je schrijft gewone tekst, kiest je kleuren en letters, en je site staat online. Geen bouwstap, geen database, geen beheersysteem.
+Nubbit Slim is een sjabloon voor een professionele website. Je schrijft gewone tekst, kiest je kleuren en letters, en je site staat online. Geen bouwstap, geen database, geen beheersysteem.
 
-Wat je nu ziet, is zelf met Nubbit gemaakt. Scroll gerust door: elk blok op deze pagina is een onderdeel dat jij ook kunt gebruiken.
+Wat je nu ziet, is zelf met Slim gemaakt. Scroll gerust door: elk blok op deze pagina is een onderdeel dat jij ook kunt gebruiken. Zelf aan de slag, of laat je hem maken?
 
-[Zo maak je hem](handleiding.html){.knop}
-[Kies je stijl](stijl.html){.knop}
+[Laat hem maken](#laten-maken){.knop}
+[Zelf maken](handleiding.html){.knop}
 
 [sectie patroon=images/topografie.svg schaal=1.2 beweging=drijven tempo=90 uitlijning=midden]
-![Logo van Nubbit](images/logo.svg)
+![Logo van Nubbit Slim](images/logo.svg)
 
 [rij]
 [sectie thema=zacht]
 [kaart]
 ## 0
 bouwstappen, databases of plug-ins om bij te houden.
+[kaart]
+## 0
+cookies, dus ook geen cookiemelding voor je bezoekers.
 [kaart]
 ## 2
 bestanden met code. De rest van je site is gewone tekst.
@@ -71,7 +74,7 @@ Deze tekst blijft staan terwijl je langs de tijdlijn scrolt.
 [sectie]
 [tijdlijn Stap 1 · 2 minuten]
 ### Kopieer het sjabloon
-Maak op GitHub een kopie van Nubbit. Dat is meteen de plek waar je site woont.
+Maak op GitHub een kopie van Slim. Dat is meteen de plek waar je site woont.
 [tijdlijn Stap 2 · 10 minuten]
 ### Kies je stijl
 Probeer paletten, letters en vormen uit op [Kies je stijl](stijl.html), en neem de regels over in *site.md*.
@@ -81,6 +84,25 @@ Elke pagina is een tekstbestand. Koppen, lijsten, knoppen en kaarten typ je zoal
 [tijdlijn Stap 4 · 1 minuut]
 ### Zet hem online
 Zet GitHub Pages aan, of koppel Cloudflare Pages of Netlify. Elke keer dat je opslaat, staat de nieuwe versie online.
+
+[rij verhouding=3:2]
+[sectie thema=accent patroon=images/plus.svg id=laten-maken]
+[label Laten maken]
+## Liever laten maken? Binnen ==twee uur== online.
+Geen tijd of geen zin om zelf te beginnen? Stuur je teksten en foto's, kies je stijl, en Nubbit zet je site binnen twee uur online.
+
+[Vraag het aan](mailto:koen@nubbit.nl?subject=Mijn%20site%20laten%20maken){.knop}
+[Eerst je stijl kiezen](stijl.html){.knop}
+
+[sectie thema=accent patroon=images/plus.svg uitlijning=midden]
+[kaart]
+### Zo gaat het
+1. Je stuurt je teksten en foto's.
+2. Je kiest je stijl op [Kies je stijl](stijl.html) en mailt je keuze mee.
+3. Binnen twee uur staat je site online.
+[kaart]
+### Je domeinnaam blijft van jou
+Een eigen adres, zoals *jouwbedrijf.nl*, regel je zelf bij een registrar naar keuze. Nubbit wordt nooit de eigenaar of registrar van je domein.
 
 [rij]
 [sectie thema=secundair patroon=images/stippen.svg]
@@ -103,7 +125,7 @@ Zet GitHub Pages aan, of koppel Cloudflare Pages of Netlify. Elke keer dat je op
 [sectie id=hosting]
 [label Hosting]
 ## Waar zet je hem neer?
-Nubbit is een gewone statische site: een paar bestanden, verder niets. Elke host die bestanden kan serveren, kan Nubbit aan.
+Slim is een gewone statische site: een paar bestanden, verder niets. Elke host die bestanden kan serveren, kan Slim aan.
 
 [kaart]
 ### GitHub Pages
@@ -146,14 +168,17 @@ De afbeelding hiernaast is een plaatsvervanger. Zet er je eigen foto voor in de 
 - Netjes printen, met kleuren
 
 [rij verhouding=1:2]
-[sectie thema=accent]
+[sectie]
 [label Veelgestelde vragen]
 ## Goed om te weten
 Staat je vraag er niet bij? De [handleiding](handleiding.html) gaat over elk onderdeel.
 
 [Naar de handleiding](handleiding.html){.knop}
 
-[sectie thema=accent]
+[sectie]
+### Mag ik Slim gratis gebruiken?
+Ja, ook voor je bedrijf, en je host hem waar je wilt. Eén verzoek: laat de regel *Site gemaakt met Nubbit Slim* in de footer staan.
+
 ### Moet ik kunnen programmeren?
 Nee. Je schrijft tekst met een paar eenvoudige tekens, zoals *#* voor een kop en *-* voor een lijst.
 
@@ -170,10 +195,10 @@ Dan staat er bovenaan de pagina een rode balk die zegt wat er mis is en waar.
 [sectie thema=donker patroon=images/topografie.svg sterkte=1.5 id=aan-de-slag]
 [label Aan de slag]
 ## Jouw site, vandaag nog online
-Begin met een kopie van Nubbit. Pas *site.md* aan met je naam, kleuren en letters, schrijf je eerste pagina, en zet hem online.
+Begin met een kopie van Slim. Pas *site.md* aan met je naam, kleuren en letters, schrijf je eerste pagina, en zet hem online. Of laat Nubbit het doen: binnen twee uur staat hij er.
 
 [Lees de handleiding](handleiding.html){.knop}
-[Kies je stijl](stijl.html){.knop}
+[Laat hem maken](#laten-maken){.knop}
 
 [sectie thema=donker patroon=images/topografie.svg sterkte=1.5 uitlijning=midden]
 [kaart]

@@ -1,15 +1,15 @@
-Handleiding: hoe je een site met Nubbit maakt, en elk onderdeel met de tekst die je ervoor typt.
+Handleiding: hoe je een site met Nubbit Slim maakt, en elk onderdeel met de tekst die je ervoor typt.
 In de voorbeeldcode staat &#91; in plaats van [ aan het begin van een regel: anders leest
 script.js die regel als een echte markering (ook binnen [html]).
 
 [site]
-titel: Handleiding · Nubbit
-beschrijving: Zo maak je een website met Nubbit: de bestanden, en elk onderdeel met de tekst die je ervoor typt.
+titel: Handleiding · Nubbit Slim
+beschrijving: Zo maak je een website met Nubbit Slim: de bestanden, en elk onderdeel met de tekst die je ervoor typt.
 
 [rij verhouding=3:2]
 [sectie]
 [label Handleiding]
-# Zo maak je je site met ==Nubbit==
+# Zo maak je je site met ==Slim==
 Alles wat je op de [homepagina](./) ziet, staat in gewone tekstbestanden. Op deze pagina staat elk onderdeel, met de tekst die je ervoor typt. Kopieer, pas aan, sla op: klaar.
 
 [Begin hier](#begin-hier){.knop}
@@ -456,7 +456,7 @@ Staat er iets in een *.md*-bestand dat niet klopt, zoals een kleur die niet best
 ## En verder
 [kaart]
 ### Menu en footer
-Eén keer in *site.md*, op elke pagina. Op een telefoon klapt het menu in achter een knop.
+Eén keer in *site.md*, op elke pagina. Op een telefoon klapt het menu in achter een knop. Laat in de footer de regel *Site gemaakt met Nubbit Slim* staan; meer vragen we niet.
 [kaart]
 ### Per pagina afwijken
 Een pagina kan eigen kleuren, titel, menu of footer hebben: zet hetzelfde blok in de *.md* van die pagina.

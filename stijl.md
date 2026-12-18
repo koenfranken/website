@@ -2,7 +2,7 @@ De stijlkiezer. Het overzicht zelf maakt code/stijlkiezer.js in <div id="stijlki
 Zet bij data-mail het adres waar klanten hun keuze naartoe mailen (leeg: de klant vult het zelf in).
 
 [site]
-titel: Kies je stijl · Nubbit
+titel: Kies je stijl · Nubbit Slim
 beschrijving: Probeer kleuren, letters, patronen en vorm uit, en neem je keuze mee naar site.md.
 
 [rij verhouding=3:2]
@@ -24,5 +24,5 @@ Probeer kleuren, letters, patronen en vormen uit. Alles wat je kiest, zie je met
 [rij]
 [sectie]
 [html]
-<div id="stijlkiezer" data-mail=""></div>
+<div id="stijlkiezer" data-mail="koen@nubbit.nl"></div>
 [/html]

@@ -1,12 +1,16 @@
-# Nubbit
+# Nubbit Slim
 
 Statische website zonder bouwstap. Alle tekst en instellingen staan in `.md`-bestanden die je gewoon in GitHub bewerkt (potloodje → wijzigen → *Commit changes*). Binnen een minuut staat het online.
 
-Nubbit is een websitesjabloon. Deze repository is meteen de site van Nubbit zelf: hij laat zien hoe een site met het sjabloon eruitziet, hoe je hem maakt, en met de **stijlkiezer** probeer je kleuren, letters en vorm uit.
+Nubbit Slim is een websitesjabloon van [Nubbit](mailto:koen@nubbit.nl). Deze repository is meteen de site van Slim zelf ([slim.nubbit.nl](https://slim.nubbit.nl)): hij laat zien hoe een site met het sjabloon eruitziet, hoe je hem maakt, en met de **stijlkiezer** probeer je kleuren, letters en vorm uit.
+
+**Gebruik:** gratis, ook voor je bedrijf, en te hosten waar je wilt. Eén verzoek: laat in de footer de regel `Site gemaakt met [Nubbit Slim](https://slim.nubbit.nl)` staan.
+
+**Privacy:** Slim zet geen cookies. Fonts komen van [Bunny Fonts](https://fonts.bunny.net) (EU, bewaart geen IP-adressen). Alleen wie op `stijl.html` zelf een stijl kiest, krijgt die keuze in `localStorage` van zijn eigen browser; dat is een door de bezoeker gevraagde instelling en heeft geen toestemming nodig. Een cookiemelding is dus niet nodig. Voeg je zelf iets toe (statistieken, een ingesloten video of kaart), kijk dan opnieuw.
 
 | Pagina | Laat zien |
 |---|---|
-| `index.html` | Hoe een site met Nubbit eruitziet: held met logo en bewegend patroon, kaarten, tijdlijn, citaten, foto en veelgestelde vragen |
+| `index.html` | Hoe een site met Slim eruitziet: held met logo en bewegend patroon, kaarten, tijdlijn, citaten, foto en veelgestelde vragen |
 | `handleiding.html` | Hoe je de site maakt: de bestanden, en elk onderdeel met de markdown erbij |
 | `stijl.html` | De stijlkiezer: 12 paletten, 14 lettercombinaties, 14 patronen, vorm, wensen en een samenvatting |
 
@@ -27,9 +31,9 @@ Tekst vóór de eerste `[markering]` in een `.md`-bestand wordt niet getoond; ha
 
 ```
 [site]
-naam: Nubbit
+naam: Nubbit Slim
 logo: images/logo.svg
-titel: Nubbit · een professionele website       ← tabblad en Google
+titel: Nubbit Slim · een professionele website  ← tabblad en Google
 beschrijving: Korte omschrijving voor Google.
 font-koppen: Fraunces                           ← naam zoals op fonts.bunny.net (dezelfde als Google Fonts)
 font-tekst: Manrope
@@ -85,7 +89,8 @@ Verplicht zijn `titel`, `thema`, `font-koppen` en `font-tekst`.
 [footer]
 [rij verhouding=2:1]
 [sectie thema=donker]
-**Nubbit** · een professionele website, zonder gedoe
+**Nubbit Slim** · een professionele website, zonder gedoe\
+Site gemaakt met [Nubbit Slim](https://slim.nubbit.nl)
 
 [sectie thema=donker]
 [Kies je stijl](stijl.html)

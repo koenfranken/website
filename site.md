@@ -11,10 +11,10 @@ Getallen zijn pixels (maten) of seconden (tijden); een CSS-maat als 2rem of 300m
 De stijlkiezer volgt hoeken, ruimte en invagen tot de bezoeker er zelf een kiest.
 
 [site]
-naam: Nubbit
+naam: Nubbit Slim
 logo: images/logo.svg
-titel: Nubbit · een professionele website, zonder gedoe
-beschrijving: Nubbit is een gratis websitesjabloon: tekst in gewone bestanden, geen bouwstap, gratis te hosten.
+titel: Nubbit Slim · een professionele website, zonder gedoe
+beschrijving: Nubbit Slim is een gratis websitesjabloon: tekst in gewone bestanden, geen bouwstap, geen cookies, gratis te hosten. Of laat Nubbit hem in twee uur voor je maken.
 font-koppen: Fraunces
 font-tekst: Manrope
 thema: licht
@@ -88,14 +88,15 @@ knoptekst: licht
 - [Hosting](./#hosting)
 - [Handleiding](handleiding.html)
 - [Kies je stijl](stijl.html)
-- [Aan de slag](./#aan-de-slag){.knop}
+- [Laat maken](./#laten-maken){.knop}
 
 [footer]
 [rij verhouding=2:1]
 [sectie thema=donker]
-**Nubbit** · een professionele website, zonder gedoe\
-Deze site is zelf met Nubbit gemaakt.
+**Nubbit Slim** · een professionele website, zonder gedoe\
+Een product van Nubbit · [koen@nubbit.nl](mailto:koen@nubbit.nl)
 
 [sectie thema=donker]
 [Handleiding](handleiding.html)\
-[Kies je stijl](stijl.html)
+[Kies je stijl](stijl.html)\
+Site gemaakt met [Nubbit Slim](https://slim.nubbit.nl)
