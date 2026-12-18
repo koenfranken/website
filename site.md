@@ -100,5 +100,4 @@ Dit is een voorbeeldsite. Alle namen, teksten en cijfers zijn verzonnen.
 
 [sectie thema=donker]
 [Bouwstenen van dit sjabloon](bouwstenen.html)\
-[Kies je eigen stijl](stijl.html)\
-[Algemene voorwaarden](voorwaarden.html)
+[Kies je eigen stijl](stijl.html)

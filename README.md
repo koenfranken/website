@@ -9,14 +9,13 @@ Deze repository is een **voorbeeldsite** voor de fictieve *Studio Lumen*. Hij la
 | `index.html` | Een complete site: held met groot logo en bewegend patroon, kaarten, tijdlijn, citaten, tarieven, foto, veelgestelde vragen, contact met formulier en een "nu open"-script |
 | `bouwstenen.html` | Elk onderdeel van het sjabloon, met de markdown erbij. Elke sectie heeft een hartje |
 | `stijl.html` | De stijlkiezer: 12 paletten, 14 lettercombinaties, 12 logo's, 14 patronen, vorm, wensen en een samenvatting |
-| `voorwaarden.html` | Inhoudsopgave met ankers, en een eigen menu voor alleen deze pagina |
 
 ## Bestanden
 
 | Bestand | Inhoud |
 |---|---|
 | `site.md` | Instellingen voor de hele site: naam, logo, kleuren, fonts, menu, footer |
-| `index.md`, `bouwstenen.md`, `stijl.md`, `voorwaarden.md` | De inhoud van een pagina |
+| `index.md`, `bouwstenen.md`, `stijl.md` | De inhoud van een pagina |
 | `*.html` | Vaste HTML; zegt alleen welke `.md`-bestanden de pagina gebruikt |
 | `images/` | Logo, foto's en patronen |
 | `code/` | `script.js` (leest de `.md`-bestanden) en `styles.css`; `stijlkiezer.js` en `stijlkiezer.css` voor de stijlkiezer |
@@ -80,7 +79,7 @@ Verplicht zijn `titel`, `thema`, `font-koppen` en `font-tekst`.
 ```
 [menu]
 - [Aanbod](./#aanbod)
-- [Voorwaarden](voorwaarden.html)
+- [Bouwstenen](bouwstenen.html)
 - [Contact](./#contact){.knop}      ← als knop in de accentkleur
 
 [footer]
@@ -89,12 +88,12 @@ Verplicht zijn `titel`, `thema`, `font-koppen` en `font-tekst`.
 **Studio Lumen** · coaching en workshops
 
 [sectie thema=donker]
-[Algemene voorwaarden](voorwaarden.html)
+[Kies je stijl](stijl.html)
 ```
 
 De footer bestaat uit gewone rijen en secties (zie hieronder), alleen met minder ruimte en een kleinere letter. Alles na `[footer]` hoort bij de footer, dus `[footer]` staat altijd als laatste in het bestand.
 
-**Per pagina afwijken:** zet hetzelfde blok in de `.md` van die pagina. Bij `[site]` en `[kleuren]` gelden alleen de regels die je daar noemt; `[thema …]`, `[menu]` en `[footer]` worden in hun geheel vervangen. Zie `voorwaarden.md` voor een eigen menu.
+**Per pagina afwijken:** zet hetzelfde blok in de `.md` van die pagina. Bij `[site]` en `[kleuren]` gelden alleen de regels die je daar noemt; `[thema …]`, `[menu]` en `[footer]` worden in hun geheel vervangen.
 
 ## Rijen en secties
 
@@ -186,7 +185,7 @@ Regels en alinea's werken zoals gewone markdown:
 
 Elke kop krijgt een anker: kleine letters, streepjes in plaats van spaties: `## 1. Definities` → `#1-definities`.
 
-Paden (`images/…`, `voorwaarden.html`) schrijf je vanaf de plek van het `.md`-bestand.
+Paden (`images/…`, `stijl.html`) schrijf je vanaf de plek van het `.md`-bestand.
 
 ## Stijlkiezer
 
@@ -205,7 +204,7 @@ Paden (`images/…`, `voorwaarden.html`) schrijf je vanaf de plek van het `.md`-
 
 ## Nieuwe pagina
 
-1. Kopieer `voorwaarden.html` naar `nieuw.html` en zet daarin `data-md="nieuw.md"`.
+1. Kopieer `bouwstenen.html` naar `nieuw.html` en zet daarin `data-md="nieuw.md"`.
 2. Maak `nieuw.md` met rijen en secties.
 3. Zet een link in `[menu]` in `site.md`.
 
@@ -225,5 +224,3 @@ Open http://localhost:8000. Dubbelklikken op een `.html`-bestand werkt niet: de 
 ## Animaties
 
 Het invagen stel je in met `invagen…` in `site.md` (zie Vorm). De standaardwaarden en `--reveal-ease` staan bovenaan `code/styles.css`.
-
-> De algemene voorwaarden zijn voorbeeldtekst. Laat ze controleren voordat je ze gebruikt.

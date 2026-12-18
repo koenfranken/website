@@ -451,7 +451,7 @@ Staat er iets in een *.md*-bestand dat niet klopt, zoals een kleur die niet best
 Eén keer in *site.md*, op elke pagina. Op een telefoon klapt het menu in achter een knop.
 [kaart]
 ### Per pagina afwijken
-Een pagina kan eigen kleuren, titel, menu of footer hebben. Kijk maar naar het menu op de [voorwaarden](voorwaarden.html).
+Een pagina kan eigen kleuren, titel, menu of footer hebben: zet hetzelfde blok in de *.md* van die pagina.
 [kaart]
 ### Ankers
 Elke kop en elk label krijgt vanzelf een anker om naar te linken, zoals *#typografie*.
