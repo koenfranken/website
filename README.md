@@ -222,7 +222,7 @@ Open http://localhost:8000. Dubbelklikken op een `.html`-bestand werkt niet: de 
 
 Elke host die bestanden kan serveren, kan Slim aan. Zet de hele map erop.
 
-- **In de EU:** [statichost.eu](https://www.statichost.eu) (gratis, koppelt aan een git-repository), of een Nederlandse webhost zoals TransIP of Antagonist (uploaden met FTP).
+- **statichost.eu (EU):** gratis Hobby-abonnement (10 GB dataverkeer per maand, eigen domein met HTTPS), volledig Europese infrastructuur. Koppel je GitHub-repository; elke commit staat vanzelf online.
 - **GitHub Pages (VS):** **Settings → Pages →** *Deploy from a branch*, `main`, `/ (root)`. Eigen domein: een `CNAME`-bestand met één regel (bijvoorbeeld `www.voorbeeld.nl`) en een DNS-record naar `<gebruiker>.github.io`.
 
 Een eigen domeinnaam registreer je zelf, bij een registrar naar keuze.

@@ -130,24 +130,19 @@ Slim is een gewone statische site: een paar bestanden, verder niets. Daarom kies
 [kaart]
 ### statichost.eu
 **Gratis · EU**\
-Een Zweedse host, volledig Europees. Elke wijziging staat vanzelf online.
+Volledig Europees, tot in de servers, het CDN en de DNS. Je code mag gewoon op GitHub staan; elke wijziging staat vanzelf online.
 
 [Bekijk statichost.eu](https://www.statichost.eu){.knop}
 [kaart]
-### Je eigen webhost
-**Vanaf een paar euro · EU**\
-Bij een Nederlandse partij zoals TransIP of Antagonist, of je huidige hostingpakket.
-
-[kaart]
 ### GitHub Pages
 **Gratis · VS**\
-Staat je kopie al op GitHub, dan is je site met één instelling online.
+Staat je kopie op GitHub, dan is je site met één instelling online.
 
 [Bekijk GitHub Pages](https://pages.github.com){.knop}
 
 [kaart]
-### Of Netlify, Cloudflare Pages, …
-Elke host die bestanden kan serveren, kan Slim aan. Alleen dubbelklikken op een bestand werkt niet: de pagina's hebben een webserver nodig.
+### Of een andere host
+Netlify, Cloudflare Pages of je huidige hostingpakket: elke host die bestanden kan serveren, kan Slim aan. Alleen dubbelklikken op een bestand werkt niet; de pagina's hebben een webserver nodig.
 
 [rij verhouding=2:3]
 [sectie]
@@ -202,7 +197,7 @@ Begin met een kopie van Slim. Pas *site.md* aan met je naam, kleuren en letters,
 [sectie thema=donker patroon=images/topografie.svg sterkte=1.5 uitlijning=midden]
 [kaart]
 ### Wat heb je nodig?
-- Een host naar keuze, gratis te vinden in de EU of de VS
+- Een gratis host, in de EU of de VS
 - Een browser; een teksteditor mag ook
 - Een middag de tijd
 - Je eigen teksten en foto's
