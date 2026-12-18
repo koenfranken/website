@@ -588,7 +588,6 @@ function openExterneLinksApart() {
 // Ze krijgen een volgnummer (0, 1, 2 …) in de volgorde van de pagina; de CSS laat elk
 // volgend blok --reveal-stagger later beginnen. Komen meerdere rijen tegelijk in beeld
 // (bij het laden), dan loopt de telling door over die rijen.
-// Opnieuw aanroepen speelt het nog eens af voor blokken zonder .visible (zo doet de stijlkiezer dat).
 function activeerInvagen() {
     // Een rij telt als in beeld zodra de bovenkant boven de onderste 10% van het scherm komt,
     // ongeacht hoe hoog de rij is (rootMargin haalt die 10% van het scherm af).
@@ -601,7 +600,7 @@ function activeerInvagen() {
         });
         rijen.forEach(rij => waarnemer.unobserve(rij));
     }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
-    document.querySelectorAll('.rij').forEach(rij => rij.querySelector('.reveal:not(.visible)') && waarnemer.observe(rij));
+    document.querySelectorAll('.rij').forEach(rij => waarnemer.observe(rij));
 }
 
 

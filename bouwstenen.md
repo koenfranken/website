@@ -12,8 +12,6 @@ beschrijving: Alle onderdelen van het website-sjabloon op één pagina.
 # Alles wat dit sjabloon ==kan==
 Op deze pagina staat elk onderdeel van het sjabloon, met de tekst die je ervoor typt. Alles wordt geschreven in gewone tekstbestanden; er is geen bouwstap en geen beheersysteem nodig.
 
-Zie je iets wat je mooi vindt? Tik op **Mooi** rechtsboven in de sectie. Het komt in je samenvatting op de pagina [Kies je stijl](stijl.html).
-
 [Naar de thema's](#themas){.knop}
 [Kies je stijl](stijl.html){.knop}
 
@@ -385,7 +383,7 @@ Twee kaarten naast elkaar.
 [sectie uitlijning=midden]
 [label Afbeeldingen]
 ## Foto's en illustraties
-Een uitroepteken, de omschrijving tussen vierkante haken en het pad tussen ronde haken zet een afbeelding in een sectie. De hoeken volgen de instelling voor rondheid; zet in de stijlkiezer de hoeken op *Recht* of *Heel rond* en kijk wat er gebeurt.
+Een uitroepteken, de omschrijving tussen vierkante haken en het pad tussen ronde haken zet een afbeelding in een sectie. De hoeken volgen *hoeken:* in *site.md*; op [Kies je stijl](stijl.html#vorm) zie je het verschil tussen *recht* en *heel rond*.
 
 De omschrijving lezen schermlezers voor, en Google gebruikt hem ook.
 

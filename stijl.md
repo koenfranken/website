@@ -3,25 +3,23 @@ Zet bij data-mail het adres waar klanten hun keuze naartoe mailen (leeg: de klan
 
 [site]
 titel: Kies je stijl · Studio Lumen
-beschrijving: Probeer kleuren, letters en logo's uit op de hele site, en stuur je keuze op.
+beschrijving: Probeer kleuren, letters, patronen en vorm uit, en neem je keuze mee naar site.md.
 
 [rij verhouding=3:2]
 [sectie]
 [label Stijl kiezen]
 # Maak het ==helemaal== van jou
-Probeer kleuren, letters, logo's en vormen uit. Alles wat je kiest, zie je meteen op de hele site, ook op de andere pagina's. Niets gaat verloren: je keuze blijft in deze browser bewaard.
+Probeer kleuren, letters, patronen en vormen uit. Alles wat je kiest, zie je meteen op deze pagina, en onder *Vorm* op de homepagina. Niets gaat verloren: je keuze blijft in deze browser bewaard.
 
 [Begin bij de kleuren](#kleur){.knop}
 [Bekijk de voorbeeldsite](./){.knop}
 
 [sectie thema=zacht patroon=images/plus.svg sterkte=2 uitlijning=midden]
 ### Zo werkt het
-1. Klik op **Kies** om iets op de hele site te zien.
+1. Klik op **Kies** om het meteen te zien.
 2. Bewaar met het **hartje** alles wat je mooi vindt, ook als je nog twijfelt.
-3. Typ bij het logo de **naam van je bedrijf**.
-4. Stuur onderaan je keuze op, of kopieer de link.
-
-De knop **Stijl** rechtsonder werkt op elke pagina. Op de pagina [Bouwstenen](bouwstenen.html) kun je ook hele onderdelen een hartje geven.
+3. Bekijk onder **Vorm** de homepagina in jouw stijl.
+4. Kopieer onderaan je keuze: de regels voor *site.md* staan erbij.
 
 [rij]
 [sectie]

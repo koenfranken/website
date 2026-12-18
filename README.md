@@ -7,8 +7,8 @@ Deze repository is een **voorbeeldsite** voor de fictieve *Studio Lumen*. Hij la
 | Pagina | Laat zien |
 |---|---|
 | `index.html` | Een complete site: held met groot logo en bewegend patroon, kaarten, tijdlijn, citaten, tarieven, foto, veelgestelde vragen, contact met formulier en een "nu open"-script |
-| `bouwstenen.html` | Elk onderdeel van het sjabloon, met de markdown erbij. Elke sectie heeft een hartje |
-| `stijl.html` | De stijlkiezer: 12 paletten, 14 lettercombinaties, 12 logo's, 14 patronen, vorm, wensen en een samenvatting |
+| `bouwstenen.html` | Elk onderdeel van het sjabloon, met de markdown erbij |
+| `stijl.html` | De stijlkiezer: 12 paletten, 14 lettercombinaties, 14 patronen, vorm, wensen en een samenvatting |
 
 ## Bestanden
 
@@ -18,7 +18,7 @@ Deze repository is een **voorbeeldsite** voor de fictieve *Studio Lumen*. Hij la
 | `index.md`, `bouwstenen.md`, `stijl.md` | De inhoud van een pagina |
 | `*.html` | Vaste HTML; zegt alleen welke `.md`-bestanden de pagina gebruikt |
 | `images/` | Logo, foto's en patronen |
-| `code/` | `script.js` (leest de `.md`-bestanden) en `styles.css`; `stijlkiezer.js` en `stijlkiezer.css` voor de stijlkiezer |
+| `code/` | `script.js` (leest de `.md`-bestanden) en `styles.css`; `stijlkiezer.js` en `stijlkiezer.css` alleen voor `stijl.html` |
 | `.nojekyll` | Leeg bestand; voorkomt dat GitHub de `.md`-bestanden zelf omzet |
 
 Tekst vóór de eerste `[markering]` in een `.md`-bestand wordt niet getoond; handig voor notities.
@@ -173,7 +173,7 @@ Het script laadt elk patroon zelf en geeft het als `data:`-adres aan de CSS. Zo 
 
 Een kaart of tijdlijn-item loopt door tot de volgende `[markering]`.
 
-In een `[html]`-blok kun je de kleuren van het palet gebruiken als CSS-variabele: `var(--kleur-primair)`, en de rollen van de sectie: `var(--accent)`, `var(--tekst)`. Zo kleurt het blok mee met de stijlkiezer. Let op: een regel die met `[sectie`, `[kaart` enz. begint, leest het script ook binnen `[html]` als markering; schrijf daar `&#91;` in plaats van `[`.
+In een `[html]`-blok kun je de kleuren van het palet gebruiken als CSS-variabele: `var(--kleur-primair)`, en de rollen van de sectie: `var(--accent)`, `var(--tekst)`. Zo kleurt het blok mee met een ander palet. Let op: een regel die met `[sectie`, `[kaart` enz. begint, leest het script ook binnen `[html]` als markering; schrijf daar `&#91;` in plaats van `[`.
 
 Regels en alinea's werken zoals gewone markdown:
 
@@ -189,18 +189,15 @@ Paden (`images/…`, `stijl.html`) schrijf je vanaf de plek van het `.md`-bestan
 
 ## Stijlkiezer
 
-`code/stijlkiezer.js` en `code/stijlkiezer.css` werken bovenop het sjabloon; aan `script.js`, `styles.css` en de `.md`-bestanden verandert niets.
+`stijl.html` laadt als enige pagina `code/stijlkiezer.js` en `code/stijlkiezer.css`. Daar probeer je palet, letters, patronen, achtergrond, hoeken, ruimte en invagen uit; de pagina past zich meteen aan.
 
-- **Op elke pagina** staat rechtsonder een knop *Stijl*. Daarmee wissel je palet, letters, logo, achtergrond, hoeken, ruimte en beweging, en typ je de naam van je eigen bedrijf. De hele site past zich meteen aan.
-- **Op `stijl.html`** staat alles groot, met hartjes om favorieten te bewaren, een lijst met wensen, een opmerkingenveld en een samenvatting. Die kopieer je, mail je, of deel je als link: wie de link opent, ziet de site precies zo.
-- **Hartjes per sectie:** met `data-hartjes` op de `<script>`-tag (zie `bouwstenen.html`) krijgt elke sectie met een label een knop *Mooi*.
-- De samenvatting (kopiëren of mailen) eindigt met de regels voor `site.md`: die neem je één op één over. Het logo staat er met naam in.
-- **Invagen bekijken** (op `stijl.html`, bij Vorm): de homepagina in een venster, vertraagd, met de volgorde van de blokken in roze nummers en een tijdlijn. In het paneel *Stijl* speelt **▶ Bekijk** het invagen op de pagina zelf nog eens af.
+- Een venster toont de homepagina in de gekozen stijl, met het invagen vertraagd en de volgorde van de blokken in roze nummers.
+- Hartjes bewaren favorieten. Onderaan staat een samenvatting met de regels voor `site.md`: kopiëren, mailen of delen als link (wie de link opent, ziet dezelfde keuze).
 - Het e-mailadres voor *Mail mijn keuze* zet je in `stijl.md`: `<div id="stijlkiezer" data-mail="jij@voorbeeld.nl">`.
-- De keuze blijft bewaard in de browser van de bezoeker (localStorage).
-- Paletten, fonts en logo's staan bovenaan `stijlkiezer.js` en zijn makkelijk aan te vullen. Elk palet gebruikt dezelfde zes kleurnamen als `site.md`.
+- De keuze blijft bewaard in de browser (localStorage).
+- Paletten en fonts staan bovenaan `stijlkiezer.js` en zijn makkelijk aan te vullen. Elk palet gebruikt dezelfde zes kleurnamen als `site.md`.
 
-**Voor de definitieve site van een klant:** neem de gekozen kleuren en fonts over in `site.md`, en haal de twee regels voor de stijlkiezer uit de `.html`-bestanden.
+Niet nodig op je eigen site? Verwijder `stijl.html`, `stijl.md` en de twee `stijlkiezer`-bestanden.
 
 ## Nieuwe pagina
 
