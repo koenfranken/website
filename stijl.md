@@ -14,7 +14,7 @@ Probeer kleuren, letters, patronen en vormen uit. Alles wat je kiest, zie je met
 [Begin bij de kleuren](#kleur){.knop}
 [Bekijk de voorbeeldsite](./){.knop}
 
-[sectie thema=zacht patroon=images/plus.svg sterkte=2 uitlijning=midden]
+[sectie thema=zacht patroon=images/stippen.svg sterkte=2 uitlijning=midden]
 ### Zo werkt het
 1. Klik op **Kies** om het meteen op de hele site te zien.
 2. Bewaar met het **hartje** alles wat je mooi vindt, ook als je nog twijfelt.

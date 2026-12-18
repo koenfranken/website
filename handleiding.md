@@ -18,7 +18,7 @@ Alles wat je op de [homepagina](./) ziet, staat in gewone tekstbestanden. Op dez
 [sectie thema=primair patroon=images/cirkels.svg uitlijning=midden]
 ### In het kort
 - Tekst in gewone **markdown**-bestanden
-- Zes thema's en veertien patronen
+- Zes thema's en patronen naar keuze
 - Rijen met één of twee secties
 - Kaarten, tijdlijnen, citaten en knoppen
 - Eigen HTML en scripts waar dat nodig is
@@ -179,73 +179,39 @@ Smal en breed.
 Twee getallen met een dubbele punt: *verhouding=1:3*, *3:2*, *5:4*. Zonder verhouding zijn beide secties even breed. Een rij met één sectie gebruikt de hele breedte, zoals de rij hieronder.
 
 [rij]
-[sectie thema=primair patroon=images/topografie.svg]
+[sectie thema=primair patroon=images/water.svg patroonkleur=licht]
 [label Patronen]
-## Veertien patronen
-Een patroon neemt vanzelf de kleur van de achtergrond aan, net iets lichter of donkerder. Met *schaal=* maak je het groter of kleiner, met *sterkte=* duidelijker, en met *patroonkleur=* kies je zelf een kleur. Hieronder staan ze allemaal.
+## Patronen
+Een patroon is een klein SVG-bestand in *images/* dat zich herhaalt. Het neemt vanzelf de kleur van de achtergrond aan, net iets lichter of donkerder. Met *schaal=* maak je het groter of kleiner, met *sterkte=* duidelijker, en met *patroonkleur=* kies je zelf een kleur. Hieronder zes voorbeelden; in *images/* staan er meer, en je kunt er ook zelf een maken.
 
 [rij]
 [sectie patroon=images/stippen.svg sterkte=2]
 [label Stippen]
 *patroon=images/stippen.svg sterkte=2*
 
-[sectie thema=zacht patroon=images/raster.svg sterkte=2]
-[label Raster]
-*thema=zacht patroon=images/raster.svg sterkte=2*
-
-[rij]
-[sectie thema=primair patroon=images/lijnen.svg schaal=1.5]
-[label Lijnen]
-*thema=primair patroon=images/lijnen.svg schaal=1.5*
-
-[sectie thema=secundair patroon=images/plus.svg]
-[label Plusjes]
-*thema=secundair patroon=images/plus.svg*
-
-[rij]
-[sectie thema=accent patroon=images/ruit.svg sterkte=1.5]
-[label Ruiten]
-*thema=accent patroon=images/ruit.svg sterkte=1.5*
-
-[sectie thema=donker patroon=images/zigzag.svg schaal=2]
-[label Zigzag]
-*thema=donker patroon=images/zigzag.svg schaal=2*
-
-[rij]
 [sectie thema=zacht patroon=images/schubben.svg sterkte=2]
 [label Schubben]
 *thema=zacht patroon=images/schubben.svg sterkte=2*
 
+[rij]
 [sectie patroon=images/cirkels.svg patroonkleur=accent]
 [label Cirkels]
 *patroon=images/cirkels.svg patroonkleur=accent*
 
-[rij]
 [sectie thema=primair patroon=images/water.svg patroonkleur=licht schaal=1.5]
 [label Water]
 *thema=primair patroon=images/water.svg patroonkleur=licht schaal=1.5*
-
-[sectie thema=accent patroon=images/zon.svg patroonkleur=licht]
-[label Zonnetjes]
-*thema=accent patroon=images/zon.svg patroonkleur=licht*
-
-[rij]
-[sectie thema=secundair patroon=images/blad.svg patroonkleur=accent]
-[label Blaadjes]
-*thema=secundair patroon=images/blad.svg patroonkleur=accent*
-
-[sectie patroon=images/kiezels.svg sterkte=4 schaal=1.5]
-[label Kiezels]
-*patroon=images/kiezels.svg sterkte=4 schaal=1.5*
 
 [rij]
 [sectie thema=donker patroon=images/terrazzo.svg patroonkleur=secundair]
 [label Terrazzo]
 *thema=donker patroon=images/terrazzo.svg patroonkleur=secundair*
 
-[sectie thema=zacht patroon=images/topografie.svg sterkte=2]
-[label Hoogtelijnen]
-*thema=zacht patroon=images/topografie.svg sterkte=2*
+[sectie thema=zacht patroon=images/molecuulnet-blad.svg schaal=1.5]
+[label Molecuulnet]
+*thema=zacht patroon=images/molecuulnet-blad.svg schaal=1.5*
+
+Gemaakt voor [praktijkjouwlagom.nl](https://praktijkjouwlagom.nl/).
 
 [rij]
 [sectie thema=secundair patroon=images/schubben.svg schaal=2]
@@ -257,12 +223,12 @@ Staat hetzelfde patroon in beide secties van een rij, dan loopt het zonder naad 
 Ook als de secties verschillend breed zijn of de tekst anders is uitgelijnd.
 
 [rij]
-[sectie thema=primair patroon=images/plus.svg beweging=drijven tempo=20]
+[sectie thema=primair patroon=images/stippen.svg beweging=drijven tempo=20]
 [label Beweging: drijven]
 ### Het patroon schuift langzaam op
 *beweging=drijven tempo=20*: één tegel opschuiven in twintig seconden. Alleen op een computer met muis, en niet voor wie minder beweging heeft ingesteld.
 
-[sectie thema=donker patroon=images/zon.svg patroonkleur=accent beweging=pulseren tempo=4]
+[sectie thema=donker patroon=images/cirkels.svg patroonkleur=accent beweging=pulseren tempo=4]
 [label Beweging: pulseren]
 ### Het patroon ademt
 *beweging=pulseren tempo=4*: in vier seconden verschijnen en weer vervagen. Gebruik beweging spaarzaam: één bewegende sectie per pagina is genoeg.
@@ -444,7 +410,7 @@ Staat er iets in een *.md*-bestand dat niet klopt, zoals een kleur die niet best
 [/html]
 
 [rij]
-[sectie thema=primair patroon=images/ruit.svg]
+[sectie thema=primair patroon=images/schubben.svg]
 [label Ook ingebouwd]
 ## En verder
 [kaart]

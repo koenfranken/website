@@ -14,7 +14,7 @@ De stijlkiezer volgt hoeken, ruimte en invagen tot de bezoeker er zelf een kiest
 naam: Nubbit Slim
 logo: images/logo.svg
 titel: Nubbit Slim · een professionele website, zonder gedoe
-beschrijving: Nubbit Slim is een gratis websitesjabloon: tekst in gewone bestanden, geen bouwstap, geen cookies, gratis te hosten. Of laat Nubbit hem in twee uur voor je maken.
+beschrijving: Nubbit maakt je website snel en voor een lage prijs: weinig werk en dus voordelig, geen cookies, gratis te hosten. Handig met computers? Het sjabloon is gratis.
 font-koppen: Fraunces
 font-tekst: Manrope
 thema: licht
@@ -83,10 +83,10 @@ accent: primair
 knoptekst: licht
 
 [menu]
-- [Wat je ziet](./#onderdelen)
 - [Werkwijze](./#werkwijze)
+- [Wat je ziet](./#onderdelen)
 - [Hosting](./#hosting)
-- [Handleiding](handleiding.html)
+- [Zelf maken](./#zelf-maken)
 - [Kies je stijl](stijl.html)
 - [Laat maken](./#laten-maken){.knop}
 
@@ -94,7 +94,7 @@ knoptekst: licht
 [rij verhouding=2:1]
 [sectie thema=donker]
 **Nubbit Slim** · een professionele website, zonder gedoe\
-Een product van Nubbit · [koen@nubbit.nl](mailto:koen@nubbit.nl)
+Een product van Nubbit · [Neem contact op](mailto:koen@nubbit.nl?subject=Interesse%20in%20een%20site)
 
 [sectie thema=donker]
 [Handleiding](handleiding.html)\
