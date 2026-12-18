@@ -264,6 +264,8 @@ const SITE_REGELS = ['naam', 'logo', 'titel', 'beschrijving', 'font-koppen', 'fo
 // "licht rond" bij --rond → "--rond-licht-rond"
 const woordVariabele = (variabele, woord) => `${variabele}-${woord.replaceAll(' ', '-')}`;
 
+let siteInvagen = 'aan';
+
 function zetVorm(site) {
     const onbekend = Object.keys(site).find(naam => !SITE_REGELS.includes(naam));
     if (onbekend) throw new Error(`"${onbekend}:" bestaat niet in [site]; kies uit ${SITE_REGELS.join(', ')}`);
@@ -286,8 +288,9 @@ function zetVorm(site) {
 
     if (site.invagen) {
         if (!['aan', 'uit'].includes(site.invagen)) throw new Error(`"invagen: ${site.invagen}" klopt niet; schrijf aan of uit`);
-        root.dataset.invagen = site.invagen;
+        siteInvagen = site.invagen;
     }
+    root.dataset.invagen = siteInvagen;
     if (site['font-wachttijd']) {
         const seconden = Number(site['font-wachttijd']);
         if (!(seconden >= 0)) throw new Error(`"font-wachttijd: ${site['font-wachttijd']}" klopt niet; schrijf een aantal seconden, bijv. 1`);
@@ -354,6 +357,25 @@ function laadFont(naam, cssVariabele, gewichten) {
         link.onerror = () => { toonFout(`Font "${naam}" kon niet geladen worden van Google Fonts`); klaar(); };
     });
 }
+
+// Een stijl die de bezoeker op stijl.html kiest (code/stijlkiezer.js), geldt op de hele site.
+// De stijlkiezer bewaart hem in de browser (localStorage, geen cookie); elke pagina past hem
+// hier toe, ook als hij in een ander tabblad verandert. Zonder bewaarde keuze gebeurt er niets.
+// keuze: { css: ':root { … }', fonts: 'https://fonts.googleapis.com/…', invagen: 'aan' | 'uit' | '' }
+const STIJLKEUZE = 'stijlkeuze';
+const stijlkeuzeElement = document.createElement('style');
+function zetStijlkeuze(keuze) {
+    if (keuze === undefined) {
+        try { keuze = JSON.parse(localStorage.getItem(STIJLKEUZE)); } catch { keuze = null; }
+    }
+    document.head.append(stijlkeuzeElement);   // als laatste, zodat hij wint
+    stijlkeuzeElement.textContent = keuze?.css ?? '';
+    if (keuze?.fonts && ![...document.querySelectorAll('link')].some(link => link.href === keuze.fonts)) {
+        document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: keuze.fonts }));
+    }
+    document.documentElement.dataset.invagen = keuze?.invagen || siteInvagen;
+}
+addEventListener('storage', e => e.key === STIJLKEUZE && zetStijlkeuze());
 
 function maakMenubalk(site, menu, siteBasis) {
     const balk = document.createElement('header');
@@ -644,6 +666,7 @@ async function laadTekst(adres) {
             laadFont(instellingen['font-koppen'], '--font-koppen', ''),
             laadFont(instellingen['font-tekst'], '--font-tekst', ':wght@400;600'),
         ]);
+        zetStijlkeuze();
 
         const main = document.createElement('main');
         main.append(...pagina.rijen.map(rij => maakRij(rij, stijl)));

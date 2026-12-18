@@ -5,9 +5,10 @@
  *
  *   - De gekozen paletkleuren en fonts worden CSS-variabelen met !important, zodat ze
  *     winnen van wat site.md instelt. Thema's verwijzen naar die kleuren, dus alles kleurt mee.
- *   - Hoeken, ruimte en invagen volgen site.md ([site]) tot de bezoeker er zelf een kiest.
+ *   - Alles volgt site.md tot de bezoeker zelf iets kiest.
+ *   - De keuze geldt op de hele site: zetStijlkeuze in script.js past hem op elke pagina toe.
  *   - Een venster toont de homepagina in de gekozen stijl, met het invagen vertraagd.
- *   - De keuze blijft bewaard in de browser, en is te delen als link (?stijl=…).
+ *   - De keuze blijft bewaard in de browser (geen cookie), en is te delen als link (?stijl=…).
  *
  * Het overzicht komt in <div id="stijlkiezer"></div> (zie stijl.md).
  */
@@ -83,8 +84,7 @@ const WENSEN = [
 
 const SLEUTEL = 'stijlkiezer';
 const STANDAARD = {
-    palet: 'zeezout', font: 'fraunces',
-    basis: 'licht', hoeken: '', ruimte: '', invagen: '',   // '' = zoals in site.md
+    palet: '', font: '', basis: 'licht', hoeken: '', ruimte: '', invagen: '',   // '' = zoals in site.md
     hart: { palet: [], font: [], patroon: [] },
     wensen: [], notitie: '',
 };
@@ -108,14 +108,12 @@ function mengIn(doel, bron) {
         if (k === 'hart') for (const s in STANDAARD.hart) doel.hart[s] = Array.isArray(bron.hart?.[s]) ? bron.hart[s] : [];
         else doel[k] = bron[k];
     }
-    if (!PALETTEN.some(p => p.id === doel.palet)) doel.palet = STANDAARD.palet;
+    if (!PALETTEN.some(p => p.id === doel.palet)) doel.palet = STANDAARD.palet;   // bijv. een palet dat niet meer bestaat
     if (!FONTS.some(f => f.id === doel.font)) doel.font = STANDAARD.font;
-    for (const k in SEGMENTEN) if (doel[k] !== STANDAARD[k] && !(doel[k] in SEGMENTEN[k].opties)) doel[k] = STANDAARD[k];   // bijv. een hoek die niet meer bestaat
+    for (const k in SEGMENTEN) if (doel[k] !== STANDAARD[k] && !(doel[k] in SEGMENTEN[k].opties)) doel[k] = STANDAARD[k];
     return doel;
 }
 const bewaar = () => { try { localStorage.setItem(SLEUTEL, JSON.stringify(st)); } catch { /* privémodus */ } };
-const palet = (id = st.palet) => PALETTEN.find(p => p.id === id);
-const font = (id = st.font) => FONTS.find(f => f.id === id);
 
 function deelLink() {
     const anders = {};
@@ -128,7 +126,6 @@ function deelLink() {
 /* ─── 3. Toepassen op de pagina ───────────────────────────────────────────── */
 
 const ontsnap = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const stijlElement = document.head.appendChild(document.createElement('style'));
 
 // Fonts van Google Fonts laden; elk font maar één keer
 const fontAdres = lijst => 'https://fonts.googleapis.com/css2?' + [...new Set(lijst.flatMap(f =>
@@ -142,10 +139,15 @@ function laadFonts(lijst) {
 }
 const fontStapel = f => `'${f.kop}', ${f.soort === 'sans-serif' ? 'system-ui, sans-serif' : 'Georgia, serif'}`;
 
-let gestart = false;           // true zodra script.js de pagina heeft opgebouwd
-let siteInvagen = 'aan';       // invagen uit site.md, gelezen bij het opstarten
 const css = naam => getComputedStyle(document.documentElement).getPropertyValue(naam).trim();
 const seconden = tijd => parseFloat(tijd) / (tijd.endsWith('ms') ? 1000 : 1);   // ".5s" of "500ms" → 0.5
+
+// Wat nu geldt: de keuze van de bezoeker, of anders het palet of de letters uit site.md
+// als die in de lijst staan. Eigen kleuren of letters in site.md: undefined.
+const palet = () => PALETTEN.find(p => st.palet ? p.id === st.palet
+    : Object.entries(p.k).every(([naam, waarde]) => css(`--kleur-${naam}`).toUpperCase() === waarde));
+const font = () => FONTS.find(f => st.font ? f.id === st.font
+    : css('--font-koppen').replace(/['"]/g, '') === f.kop && css('--font-tekst').replace(/['"]/g, '') === f.tekst);
 
 // De vorm die nu geldt: de keuze van de bezoeker, of anders wat site.md (of styles.css) instelt.
 // Een eigen maat in site.md (bijv. hoeken: 9) is geen van de knoppen: dan is er geen knop aan ('').
@@ -156,10 +158,12 @@ function vormNu(sleutel) {
     return woorden.find(w => css(woordVariabele(variabele, w)) === css(variabele)) ?? '';
 }
 
+// Zet de keuze om in CSS, past hem toe (zetStijlkeuze in script.js) en bewaart hem voor de hele site
 function pasToe() {
-    const p = palet(), f = font();
-    const regels = Object.entries(p.k).map(([naam, waarde]) => `--kleur-${naam}: ${waarde} !important;`);
-    regels.push(`--font-koppen: '${f.kop}' !important;`, `--font-tekst: '${f.tekst}' !important;`);
+    const p = PALETTEN.find(p => p.id === st.palet), f = FONTS.find(f => f.id === st.font);
+    const regels = [];
+    if (p) regels.push(...Object.entries(p.k).map(([naam, waarde]) => `--kleur-${naam}: ${waarde} !important;`));
+    if (f) regels.push(`--font-koppen: '${f.kop}' !important;`, `--font-tekst: '${f.tekst}' !important;`);
     for (const sleutel of ['hoeken', 'ruimte']) {
         const { variabele } = VORM[sleutel];
         if (st[sleutel]) regels.push(`${variabele}: var(${woordVariabele(variabele, st[sleutel])}) !important;`);
@@ -168,13 +172,12 @@ function pasToe() {
         for (const [rol, kleur] of Object.entries(BASIS[st.basis])) regels.push(`--${rol}: var(--kleur-${kleur}) !important;`);
         regels.push(`color-scheme: ${st.basis === 'donker' ? 'dark' : 'light'} !important;`);
     }
-    stijlElement.textContent = `:root { ${regels.join(' ')} }`;
-    laadFonts([f]);
-    // Pas na het opstarten: daarvoor heeft script.js invagen uit site.md nog niet gezet
-    if (gestart) {
-        document.documentElement.dataset.invagen = vormNu('invagen');
-        zetStijlInKijker();
-    }
+    const keuze = { css: regels.length ? `:root { ${regels.join(' ')} }` : '', fonts: f ? fontAdres([f]) : '', invagen: st.invagen };
+    zetStijlkeuze(keuze);
+    try {
+        if (keuze.css || keuze.invagen) localStorage.setItem(STIJLKEUZE, JSON.stringify(keuze));
+        else localStorage.removeItem(STIJLKEUZE);
+    } catch { /* privémodus: dan geldt de keuze alleen op deze pagina */ }
     bewaar();
 }
 
@@ -255,18 +258,6 @@ function maakKijker() {
     </div>`;
 }
 
-// De gekozen stijl ook in het venster: dezelfde regels, en het font
-function zetStijlInKijker() {
-    const doc = document.querySelector('.sk-kijker iframe')?.contentDocument;
-    if (!doc?.head) return;
-    let stijl = doc.getElementById('sk-keuze');
-    if (!stijl) stijl = doc.head.appendChild(Object.assign(doc.createElement('style'), { id: 'sk-keuze' }));
-    stijl.textContent = stijlElement.textContent;
-    const adres = fontAdres([font()]);
-    if (![...doc.querySelectorAll('link')].some(l => l.href === adres))
-        doc.head.append(Object.assign(doc.createElement('link'), { rel: 'stylesheet', href: adres }));
-}
-
 function speelKijker(kijker) {
     const veld = k => kijker.querySelector(`[data-k="${k}"]`);
     const frame = kijker.querySelector('iframe'), log = veld('log');
@@ -290,8 +281,8 @@ function speelKijker(kijker) {
     wacht();
 }
 
+// Het venster laadt de echte homepagina; die past de bewaarde stijlkeuze zelf toe (script.js)
 function volgKijker(doc, venster, veld, meld) {
-    zetStijlInKijker();
     // De tijden zoals ze op deze pagina gelden (uit site.md of styles.css); het venster toont dezelfde site
     const f = Number(veld('factor').value);
     const uit = vormNu('invagen') === 'uit';
@@ -299,8 +290,7 @@ function volgKijker(doc, venster, veld, meld) {
     const stap = seconden(css('--reveal-stagger'));
     meld(uit ? 'Invagen staat uit: alles staat er meteen' : `Per blok ${duur}s, ${stap}s tussen twee blokken (hier ${f}× trager)`);
     const regels = [];
-    if (uit) regels.push('.js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }');
-    else {
+    if (!uit) {
         regels.push(`:root { --reveal-duration: ${duur * f}s !important; --reveal-stagger: ${stap * f}s !important;
             --reveal-distance: ${veld('omhoog').checked ? css('--reveal-distance') : '0px'} !important; }`);
         if (!veld('vagen').checked) regels.push('.js .reveal { opacity: 1 !important; }');
@@ -392,8 +382,8 @@ function samenvatting(compleet) {
     const p = palet(), f = font();
     const namen = (soort, lijst, naamVan) => st.hart[soort].map(id => naamVan(lijst.find(x => (x.id ?? x[0]) === id))).filter(Boolean);
     const regels = [
-        `Palet: ${p.naam}`,
-        `Letters: ${f.naam} (${f.kop} + ${f.tekst})`,
+        `Palet: ${p?.naam ?? 'eigen kleuren uit site.md'}`,
+        `Letters: ${f ? `${f.naam} (${f.kop} + ${f.tekst})` : 'eigen letters uit site.md'}`,
         `Vorm: achtergrond ${st.basis} · hoeken ${vormNu('hoeken') || 'eigen maat'} · ruimte ${vormNu('ruimte') || 'eigen maat'} · invagen ${vormNu('invagen')}`,
     ];
     const bewaard = [
@@ -412,8 +402,9 @@ function samenvatting(compleet) {
 function siteMd() {
     const p = palet(), f = font();
     const vorm = ['hoeken', 'ruimte', 'invagen'].filter(vormNu).map(k => `${k}: ${vormNu(k)}`);   // een eigen maat staat al in site.md
-    return ['[site]', `font-koppen: ${f.kop}`, `font-tekst: ${f.tekst}`, `thema: ${st.basis}`, ...vorm, '',
-        '[kleuren]', ...Object.entries(p.k).map(([naam, waarde]) => `${naam}: ${waarde}`)];
+    const letters = f ? [`font-koppen: ${f.kop}`, `font-tekst: ${f.tekst}`] : [];   // eigen letters en kleuren staan al in site.md
+    const kleuren = p ? ['', '[kleuren]', ...Object.entries(p.k).map(([naam, waarde]) => `${naam}: ${waarde}`)] : [];
+    return ['[site]', ...letters, `thema: ${st.basis}`, ...vorm, ...kleuren];
 }
 
 function werkSamenvattingBij() {
@@ -427,8 +418,9 @@ function werkSamenvattingBij() {
 /* ─── 7. Alles bijwerken na een klik ──────────────────────────────────────── */
 
 function werkBij() {
+    const nu = { palet: palet()?.id, font: font()?.id };
     document.querySelectorAll('[data-kies]').forEach(k => {
-        const aan = st[k.dataset.kies] === k.dataset.id;
+        const aan = nu[k.dataset.kies] === k.dataset.id;
         k.setAttribute('aria-pressed', aan);
         k.textContent = aan ? 'Gekozen' : 'Kies';
         k.closest('.sk-optie').classList.toggle('sk-gekozen', aan);
@@ -464,8 +456,6 @@ document.addEventListener('click', e => {
 pasToe();   // kleuren en fonts meteen, nog voordat de pagina zichtbaar wordt
 
 function start() {
-    siteInvagen = document.documentElement.dataset.invagen || 'aan';
-    gestart = true;
     maakOverzicht(document.getElementById('stijlkiezer'));
     verander();
 }

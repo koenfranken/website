@@ -189,12 +189,12 @@ Paden (`images/…`, `stijl.html`) schrijf je vanaf de plek van het `.md`-bestan
 
 ## Stijlkiezer
 
-`stijl.html` laadt als enige pagina `code/stijlkiezer.js` en `code/stijlkiezer.css`. Daar probeer je palet, letters, patronen, achtergrond, hoeken, ruimte en invagen uit; de pagina past zich meteen aan.
+`stijl.html` laadt als enige pagina `code/stijlkiezer.js` en `code/stijlkiezer.css`. Daar probeer je palet, letters, patronen, achtergrond, hoeken, ruimte en invagen uit; de hele site past zich meteen aan.
 
 - Een venster toont de homepagina in de gekozen stijl, met het invagen vertraagd en de volgorde van de blokken in roze nummers.
 - Hartjes bewaren favorieten. Onderaan staat een samenvatting met de regels voor `site.md`: kopiëren, mailen of delen als link (wie de link opent, ziet dezelfde keuze).
 - Het e-mailadres voor *Mail mijn keuze* zet je in `stijl.md`: `<div id="stijlkiezer" data-mail="jij@voorbeeld.nl">`.
-- De keuze blijft bewaard in de browser (localStorage).
+- De keuze blijft bewaard in de browser (localStorage, geen cookie). `script.js` past hem op elke pagina toe, ook in een ander tabblad. *Begin opnieuw* wist hem: dan geldt weer `site.md`.
 - Paletten en fonts staan bovenaan `stijlkiezer.js` en zijn makkelijk aan te vullen. Elk palet gebruikt dezelfde zes kleurnamen als `site.md`.
 
 Niet nodig op je eigen site? Verwijder `stijl.html`, `stijl.md` en de twee `stijlkiezer`-bestanden.
