@@ -343,25 +343,30 @@ function isDonker(hex) {
     return 0.299 * r + 0.587 * g + 0.114 * b < 128;
 }
 
-// Laadt een font van Google Fonts. Geeft een belofte terug die klaar is als het stylesheet binnen is.
-// Een onbekende fontnaam (of geen verbinding met Google) geeft een foutmelding op de pagina.
+// Laadt een font van Bunny Fonts: dezelfde fonts als Google Fonts, maar uit de EU, zonder cookies
+// en zonder dat het IP-adres van de bezoeker wordt bewaard. Geeft een belofte terug die klaar is als
+// het stylesheet binnen is. Een onbekende fontnaam (of geen verbinding) geeft een foutmelding op de pagina.
+const FONTDIENST = 'https://fonts.bunny.net';
 function laadFont(naam, cssVariabele, gewichten) {
     document.documentElement.style.setProperty(cssVariabele, `'${naam}'`);
     const link = Object.assign(document.createElement('link'), {
         rel: 'stylesheet',
-        href: `https://fonts.googleapis.com/css2?family=${naam.replaceAll(' ', '+')}${gewichten}&display=swap`,
+        href: `${FONTDIENST}/css2?family=${naam.replaceAll(' ', '+')}${gewichten}&display=swap`,
+        crossOrigin: 'anonymous',   // zodat we hieronder in het stylesheet mogen kijken
     });
     document.head.append(link);
+    const fout = () => toonFout(`Font "${naam}" bestaat niet op fonts.bunny.net, of kon niet geladen worden`);
     return new Promise(klaar => {
-        link.onload = klaar;
-        link.onerror = () => { toonFout(`Font "${naam}" kon niet geladen worden van Google Fonts`); klaar(); };
+        // Bunny geeft bij een onbekend font een leeg stylesheet, geen foutcode
+        link.onload = () => { [...link.sheet.cssRules].some(regel => regel instanceof CSSFontFaceRule) || fout(); klaar(); };
+        link.onerror = () => { fout(); klaar(); };
     });
 }
 
 // Een stijl die de bezoeker op stijl.html kiest (code/stijlkiezer.js), geldt op de hele site.
 // De stijlkiezer bewaart hem in de browser (localStorage, geen cookie); elke pagina past hem
 // hier toe, ook als hij in een ander tabblad verandert. Zonder bewaarde keuze gebeurt er niets.
-// keuze: { css: ':root { … }', fonts: 'https://fonts.googleapis.com/…', invagen: 'aan' | 'uit' | '' }
+// keuze: { css: ':root { … }', fonts: 'https://fonts.bunny.net/…', invagen: 'aan' | 'uit' | '' }
 const STIJLKEUZE = 'stijlkeuze';
 const stijlkeuzeElement = document.createElement('style');
 function zetStijlkeuze(keuze) {

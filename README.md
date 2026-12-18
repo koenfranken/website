@@ -31,7 +31,7 @@ naam: Nubbit
 logo: images/logo.svg
 titel: Nubbit · een professionele website       ← tabblad en Google
 beschrijving: Korte omschrijving voor Google.
-font-koppen: Fraunces                           ← naam zoals op fonts.google.com
+font-koppen: Fraunces                           ← naam zoals op fonts.bunny.net (dezelfde als Google Fonts)
 font-tekst: Manrope
 thema: licht                                    ← thema van de pagina, menubalk en secties zonder thema
 hoeken: rond                                    ← optioneel, zie Vorm hieronder

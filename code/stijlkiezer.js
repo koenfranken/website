@@ -33,7 +33,7 @@ const PALETTEN = [
     { id: 'delfts', naam: 'Delfts blauw', idee: 'Kobalt en wit met zonnig geel. Fris, Hollands en helder.', k: { licht: '#F7F9FC', zacht: '#E3EBF6', donker: '#111C2E', primair: '#1F4FA0', secundair: '#2E3F63', accent: '#F5BE4F' } },
 ];
 
-// Kopfont + tekstfont, allemaal gratis van Google Fonts. Een tekstfont moet gewicht 600 hebben
+// Kopfont + tekstfont, allemaal gratis (Bunny Fonts, zie laadFont in script.js). Een tekstfont moet gewicht 600 hebben
 // (script.js vraagt 400 en 600 op), een kopfont gewicht 400.
 const FONTS = [
     { id: 'fraunces', naam: 'Zacht en eigentijds', kop: 'Fraunces', tekst: 'Manrope', soort: 'serif' },
@@ -127,8 +127,8 @@ function deelLink() {
 
 const ontsnap = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// Fonts van Google Fonts laden; elk font maar één keer
-const fontAdres = lijst => 'https://fonts.googleapis.com/css2?' + [...new Set(lijst.flatMap(f =>
+// Fonts laden; elk font maar één keer
+const fontAdres = lijst => `${FONTDIENST}/css2?` + [...new Set(lijst.flatMap(f =>
     [`family=${f.kop.replaceAll(' ', '+')}`, `family=${f.tekst.replaceAll(' ', '+')}:wght@400;600`]))].join('&') + '&display=swap';
 const geladen = new Set();
 function laadFonts(lijst) {
@@ -333,7 +333,7 @@ function maakOverzicht(plek) {
     plek.innerHTML = [
         blok('kleur', '1 · Kleur', 'Twaalf paletten', 'Elk palet heeft dezelfde zes rollen: licht, zacht, donker, primair, secundair en accent. Daardoor past elk palet op elke pagina. Klik op <b>Kies</b> om het meteen te zien, of bewaar het met het hartje.',
             `<div class="sk-raster sk-r-palet">${PALETTEN.map(paletKaart).join('')}</div>`),
-        blok('letters', '2 · Letters', 'Veertien lettercombinaties', 'Een letter met karakter voor de koppen en een rustige letter voor de lopende tekst. Allemaal gratis Google Fonts.',
+        blok('letters', '2 · Letters', 'Veertien lettercombinaties', 'Een letter met karakter voor de koppen en een rustige letter voor de lopende tekst. Allemaal gratis, en geladen zonder cookies.',
             `<div class="sk-raster sk-r-font">${FONTS.map(fontKaart).join('')}</div>`),
         blok('patronen', '3 · Patronen', 'Veertien patronen', 'Patronen geven een sectie wat textuur. Ze nemen automatisch de kleur van de achtergrond aan, iets lichter of donkerder. Bewaar met het hartje wat je mooi vindt.',
             `<div class="sk-raster sk-r-patroon">${PATRONEN.map(patroonKaart).join('')}</div>`),
