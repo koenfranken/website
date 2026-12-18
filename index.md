@@ -1,5 +1,5 @@
 Homepagina: laat zien hoe een site met Nubbit eruitziet. Elk blok vertelt over Nubbit en is
-tegelijk een voorbeeld van een onderdeel. Op bouwstenen.html staat hoe je elk onderdeel maakt.
+tegelijk een voorbeeld van een onderdeel. Op handleiding.html staat hoe je elk onderdeel maakt.
 
 [rij verhouding=3:2]
 [sectie]
@@ -9,7 +9,7 @@ Nubbit is een sjabloon voor een professionele website. Je schrijft gewone tekst,
 
 Wat je nu ziet, is zelf met Nubbit gemaakt. Scroll gerust door: elk blok op deze pagina is een onderdeel dat jij ook kunt gebruiken.
 
-[Zo maak je hem](bouwstenen.html){.knop}
+[Zo maak je hem](handleiding.html){.knop}
 [Kies je stijl](stijl.html){.knop}
 
 [sectie patroon=images/topografie.svg schaal=1.2 beweging=drijven tempo=90 uitlijning=midden]
@@ -40,7 +40,7 @@ Naast elkaar op een computer, onder elkaar op een telefoon. Jij kiest de verhoud
 - Veertien patronen
 - Tekst boven, midden of onder
 
-[Bekijk de opbouw](bouwstenen.html#rijen-en-secties){.knop}
+[Bekijk de opbouw](handleiding.html#rijen-en-secties){.knop}
 [kaart]
 ### Kaarten
 Zoals deze drie. Naast elkaar of onder elkaar, met koppen, lijsten en knoppen.
@@ -48,7 +48,7 @@ Zoals deze drie. Naast elkaar of onder elkaar, met koppen, lijsten en knoppen.
 - Prijzen
 - Kerncijfers
 
-[Bekijk de kaarten](bouwstenen.html#kaarten){.knop}
+[Bekijk de kaarten](handleiding.html#kaarten){.knop}
 [kaart]
 ### Eigen HTML
 Wat tekst niet kan, doe je met een stukje HTML.
@@ -56,7 +56,7 @@ Wat tekst niet kan, doe je met een stukje HTML.
 - Een agenda of kaart
 - Een klein script
 
-[Bekijk de HTML](bouwstenen.html#eigen-html){.knop}
+[Bekijk de HTML](handleiding.html#eigen-html){.knop}
 
 [rij verhouding=2:3]
 [sectie id=werkwijze]
@@ -66,7 +66,7 @@ Vier stappen, en geen ervan vraagt om programmeren. Daarna is elke wijziging een
 
 Deze tekst blijft staan terwijl je langs de tijdlijn scrolt.
 
-[Lees de handleiding](bouwstenen.html){.knop}
+[Lees de handleiding](handleiding.html){.knop}
 
 [sectie]
 [tijdlijn Stap 1 · 2 minuten]
@@ -149,9 +149,9 @@ De afbeelding hiernaast is een plaatsvervanger. Zet er je eigen foto voor in de 
 [sectie thema=accent]
 [label Veelgestelde vragen]
 ## Goed om te weten
-Staat je vraag er niet bij? De [handleiding](bouwstenen.html) gaat over elk onderdeel.
+Staat je vraag er niet bij? De [handleiding](handleiding.html) gaat over elk onderdeel.
 
-[Naar de handleiding](bouwstenen.html){.knop}
+[Naar de handleiding](handleiding.html){.knop}
 
 [sectie thema=accent]
 ### Moet ik kunnen programmeren?
@@ -172,7 +172,7 @@ Dan staat er bovenaan de pagina een rode balk die zegt wat er mis is en waar.
 ## Jouw site, vandaag nog online
 Begin met een kopie van Nubbit. Pas *site.md* aan met je naam, kleuren en letters, schrijf je eerste pagina, en zet hem online.
 
-[Lees de handleiding](bouwstenen.html){.knop}
+[Lees de handleiding](handleiding.html){.knop}
 [Kies je stijl](stijl.html){.knop}
 
 [sectie thema=donker patroon=images/topografie.svg sterkte=1.5 uitlijning=midden]

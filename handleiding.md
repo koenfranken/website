@@ -1,19 +1,19 @@
-Bouwstenen: elk onderdeel van het sjabloon op één pagina, met de markdown erbij.
+Handleiding: hoe je een site met Nubbit maakt, en elk onderdeel met de tekst die je ervoor typt.
 In de voorbeeldcode staat &#91; in plaats van [ aan het begin van een regel: anders leest
 script.js die regel als een echte markering (ook binnen [html]).
 
 [site]
-titel: Bouwstenen · Nubbit
-beschrijving: Alle onderdelen van het website-sjabloon op één pagina.
+titel: Handleiding · Nubbit
+beschrijving: Zo maak je een website met Nubbit: de bestanden, en elk onderdeel met de tekst die je ervoor typt.
 
 [rij verhouding=3:2]
 [sectie]
-[label Bouwstenen]
-# Alles wat dit sjabloon ==kan==
-Op deze pagina staat elk onderdeel van het sjabloon, met de tekst die je ervoor typt. Alles wordt geschreven in gewone tekstbestanden; er is geen bouwstap en geen beheersysteem nodig.
+[label Handleiding]
+# Zo maak je je site met ==Nubbit==
+Alles wat je op de [homepagina](./) ziet, staat in gewone tekstbestanden. Op deze pagina staat elk onderdeel, met de tekst die je ervoor typt. Kopieer, pas aan, sla op: klaar.
 
-[Naar de thema's](#themas){.knop}
-[Kies je stijl](stijl.html){.knop}
+[Begin hier](#begin-hier){.knop}
+[Naar de onderdelen](#rijen-en-secties){.knop}
 
 [sectie thema=primair patroon=images/cirkels.svg uitlijning=midden]
 ### In het kort
@@ -22,7 +22,30 @@ Op deze pagina staat elk onderdeel van het sjabloon, met de tekst die je ervoor 
 - Rijen met één of twee secties
 - Kaarten, tijdlijnen, citaten en knoppen
 - Eigen HTML en scripts waar dat nodig is
-- Opslaan in GitHub is publiceren
+- Opslaan is publiceren
+
+[rij verhouding=1:2]
+[sectie thema=zacht id=begin-hier]
+[label Begin hier]
+## Vier soorten bestanden
+Meer is het niet. De code in *code/* hoef je nooit aan te raken.
+
+Een nieuwe pagina? Kopieer *handleiding.html* naar bijvoorbeeld *over.html*, zet daarin *data-md="over.md"*, schrijf *over.md* en zet een link in het menu.
+
+[sectie thema=zacht]
+[kaart]
+### site.md
+Naam, logo, kleuren, letters, vorm, menu en footer. Eén keer, voor de hele site.
+[kaart]
+### index.md, …
+De inhoud van elke pagina: rijen, secties en tekst.
+
+[kaart]
+### images/
+Logo, foto's en patronen.
+[kaart]
+### index.html, …
+Eén per pagina. Zegt alleen welk *.md*-bestand erbij hoort.
 
 [rij]
 [sectie thema=zacht]
@@ -391,43 +414,30 @@ De omschrijving lezen schermlezers voor, en Google gebruikt hem ook.
 [sectie thema=donker]
 [label Eigen HTML]
 ## Alles wat markdown niet kan
-Tussen *[html]* en *[/html]* staat gewone HTML, inclusief scripts. Daarmee sluit je een agenda, formulier, kaart of video van een andere website in, of bouw je zelf iets kleins, zoals deze rekenhulp en deze uitklapvragen.
+Tussen *[html]* en *[/html]* staat gewone HTML, inclusief scripts. Daarmee sluit je een agenda, formulier, kaart of video van een andere website in, of bouw je zelf iets kleins, zoals dit formulier en deze uitklapvragen.
 
 In een *[html]*-blok kun je de kleuren van het palet gebruiken, zoals *var(--kleur-primair)*. Dan kleurt het mee als je een ander palet kiest.
 
 [sectie thema=donker]
 [html]
 <style>
-  .rekenhulp { display: grid; gap: .9rem; }
-  .rekenhulp > * { margin: 0; }
-  .rekenhulp input[type=range] { width: 100%; accent-color: var(--accent); }
-  .rekenhulp output { font: 2.2rem/1 var(--font-koppen), serif; color: var(--accent); }
   .uitklap details { border-top: 1px solid color-mix(in srgb, var(--tekst) 20%, transparent); padding: .8rem 0; }
   .uitklap summary { cursor: pointer; font-weight: 600; }
   .uitklap p { margin-top: .5rem; }
 </style>
-<div class="rekenhulp kaart">
-  <h3>Wat kost een traject?</h3>
-  <label for="sessies">Aantal sessies: <b id="aantal">6</b></label>
-  <input id="sessies" type="range" min="1" max="12" value="6">
-  <output id="prijs" for="sessies">€ 545</output>
-  <p>Intake van € 75, daarna € 78 per sessie.</p>
-</div>
+<!-- Een formulier; de opmaak (class="formulier") staat in styles.css. Zo opent het het mailprogramma
+     van de bezoeker; koppel het aan een dienst als Formspree of Netlify Forms om het echt te versturen. -->
+<form class="formulier kaart" action="mailto:jij@voorbeeld.nl" method="post" enctype="text/plain">
+  <h3>Stuur een bericht</h3>
+  <label>Naam <input name="naam" autocomplete="name" required></label>
+  <label>E-mail <input name="email" type="email" autocomplete="email" required></label>
+  <label>Bericht <textarea name="bericht"></textarea></label>
+  <button class="knop" type="submit">Verstuur</button>
+</form>
 <div class="uitklap">
   <details><summary>Werken scripts op elke pagina?</summary><p>Ja. Een script in een [html]-blok wordt uitgevoerd zodra de pagina is opgebouwd.</p></details>
   <details><summary>Kan ik een agenda insluiten?</summary><p>Ja. Plak de code van je agendaleverancier tussen de twee markeringen.</p></details>
 </div>
-<script>
-(() => {
-  const schuif = document.getElementById('sessies');
-  const reken = () => {
-    document.getElementById('aantal').textContent = schuif.value;
-    document.getElementById('prijs').textContent = '€ ' + (75 + 78 * schuif.value).toLocaleString('nl-NL');
-  };
-  schuif.addEventListener('input', reken);
-  reken();
-})();
-</script>
 [/html]
 
 [rij]
@@ -462,4 +472,4 @@ Blokken vagen één voor één in als ze in beeld komen.
 Een pagina printt zoals hij op het scherm staat, met kleuren.
 [kaart]
 ### Snel
-Geen bouwstap, geen database. Gratis te hosten op GitHub Pages.
+Geen bouwstap, geen database. Gratis te hosten op GitHub Pages, Cloudflare Pages of Netlify.

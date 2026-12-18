@@ -204,7 +204,7 @@ button.knop { font-family: inherit; line-height: inherit; }   /* een <button> er
 .tijdlijn > li > * + * { margin-top: .4rem; }
 .periode { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 
-/* Formulier in een [html]-blok: <form class="formulier"> (zie index.md) */
+/* Formulier in een [html]-blok: <form class="formulier"> (zie handleiding.md) */
 .formulier { display: grid; gap: 1rem; }
 .formulier > * { margin: 0; }
 .formulier label { display: grid; gap: .35rem; font-size: .9rem; font-weight: 600; }

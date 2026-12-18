@@ -6,8 +6,8 @@ Nubbit is een websitesjabloon. Deze repository is meteen de site van Nubbit zelf
 
 | Pagina | Laat zien |
 |---|---|
-| `index.html` | Een complete site: held met groot logo en bewegend patroon, kaarten, tijdlijn, citaten, tarieven, foto, veelgestelde vragen, contact met formulier en een "nu open"-script |
-| `bouwstenen.html` | Elk onderdeel van het sjabloon, met de markdown erbij |
+| `index.html` | Hoe een site met Nubbit eruitziet: held met logo en bewegend patroon, kaarten, tijdlijn, citaten, foto en veelgestelde vragen |
+| `handleiding.html` | Hoe je de site maakt: de bestanden, en elk onderdeel met de markdown erbij |
 | `stijl.html` | De stijlkiezer: 12 paletten, 14 lettercombinaties, 14 patronen, vorm, wensen en een samenvatting |
 
 ## Bestanden
@@ -15,7 +15,7 @@ Nubbit is een websitesjabloon. Deze repository is meteen de site van Nubbit zelf
 | Bestand | Inhoud |
 |---|---|
 | `site.md` | Instellingen voor de hele site: naam, logo, kleuren, fonts, menu, footer |
-| `index.md`, `bouwstenen.md`, `stijl.md` | De inhoud van een pagina |
+| `index.md`, `handleiding.md`, `stijl.md` | De inhoud van een pagina |
 | `*.html` | Vaste HTML; zegt alleen welke `.md`-bestanden de pagina gebruikt |
 | `images/` | Logo, foto's en patronen |
 | `code/` | `script.js` (leest de `.md`-bestanden) en `styles.css`; `stijlkiezer.js` en `stijlkiezer.css` alleen voor `stijl.html` |
@@ -79,7 +79,7 @@ Verplicht zijn `titel`, `thema`, `font-koppen` en `font-tekst`.
 ```
 [menu]
 - [Aanbod](./#aanbod)
-- [Bouwstenen](bouwstenen.html)
+- [Handleiding](handleiding.html)
 - [Contact](./#contact){.knop}      ← als knop in de accentkleur
 
 [footer]
@@ -201,7 +201,7 @@ Niet nodig op je eigen site? Verwijder `stijl.html`, `stijl.md` en de twee `stij
 
 ## Nieuwe pagina
 
-1. Kopieer `bouwstenen.html` naar `nieuw.html` en zet daarin `data-md="nieuw.md"`.
+1. Kopieer `handleiding.html` naar `nieuw.html` en zet daarin `data-md="nieuw.md"`.
 2. Maak `nieuw.md` met rijen en secties.
 3. Zet een link in `[menu]` in `site.md`.
 

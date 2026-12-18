@@ -86,7 +86,7 @@ knoptekst: licht
 - [Wat je ziet](./#onderdelen)
 - [Werkwijze](./#werkwijze)
 - [Hosting](./#hosting)
-- [Handleiding](bouwstenen.html)
+- [Handleiding](handleiding.html)
 - [Kies je stijl](stijl.html)
 - [Aan de slag](./#aan-de-slag){.knop}
 
@@ -97,5 +97,5 @@ knoptekst: licht
 Deze site is zelf met Nubbit gemaakt.
 
 [sectie thema=donker]
-[Handleiding](bouwstenen.html)\
+[Handleiding](handleiding.html)\
 [Kies je stijl](stijl.html)
