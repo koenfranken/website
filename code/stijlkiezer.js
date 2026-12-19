@@ -1,6 +1,8 @@
 /*
  * Stijlkiezer voor stijl.html: kleuren, letters en vorm uitproberen,
- * en de keuze als regels voor site.md meenemen.
+ * en de keuze als regels voor site.md meenemen. Naast de vaste paletten en lettercombinaties
+ * kan de bezoeker een eigen palet laten genereren (kleuren vastzetten, de rest past erbij)
+ * en zelf een letter voor de koppen en een voor de tekst kiezen.
  * Werkt bovenop script.js; de .md-bestanden blijven zoals ze zijn.
  *
  *   - De gekozen paletkleuren en fonts worden CSS-variabelen met !important, zodat ze
@@ -52,6 +54,61 @@ const FONTS = [
     { id: 'caveat', naam: 'Handgeschreven', kop: 'Caveat', tekst: 'Nunito', soort: 'cursive' },
 ];
 
+// Grotere lijst voor 'zelf kiezen': [naam, soort, geschikt als tekstletter].
+// Alle letters staan op Bunny Fonts in gewicht 400 (gecontroleerd); een tekstletter ook in 600.
+// Niet elke letter leest prettig als lopende tekst; die staan alleen bij de koppen.
+const FONTLIJST = [
+    ['Abril Fatface', 'serif', false], ['Alegreya', 'serif', true], ['Arvo', 'serif', false],
+    ['Bodoni Moda', 'serif', false], ['Cinzel', 'serif', false], ['Cormorant Garamond', 'serif', false],
+    ['Crimson Pro', 'serif', true], ['DM Serif Display', 'serif', false], ['EB Garamond', 'serif', true],
+    ['Fraunces', 'serif', true], ['Gloock', 'serif', false], ['Instrument Serif', 'serif', false],
+    ['Italiana', 'serif', false], ['Libre Baskerville', 'serif', true], ['Literata', 'serif', true],
+    ['Lora', 'serif', true], ['Marcellus', 'serif', false], ['Merriweather', 'serif', true],
+    ['Newsreader', 'serif', true], ['Noto Serif', 'serif', true], ['Playfair Display', 'serif', false],
+    ['Prata', 'serif', false], ['Roboto Slab', 'serif', true], ['Source Serif 4', 'serif', true],
+    ['Spectral', 'serif', true], ['Yeseva One', 'serif', false], ['Young Serif', 'serif', false],
+    ['Zilla Slab', 'serif', true],
+    ['Archivo', 'sans-serif', true], ['Archivo Black', 'sans-serif', false], ['Barlow', 'sans-serif', true],
+    ['Bebas Neue', 'sans-serif', false], ['Bricolage Grotesque', 'sans-serif', true], ['Cabin', 'sans-serif', true],
+    ['Comfortaa', 'sans-serif', false], ['DM Sans', 'sans-serif', true], ['Figtree', 'sans-serif', true],
+    ['Fira Sans', 'sans-serif', true], ['Hanken Grotesk', 'sans-serif', true], ['IBM Plex Sans', 'sans-serif', true],
+    ['Instrument Sans', 'sans-serif', true], ['Inter', 'sans-serif', true], ['Josefin Sans', 'sans-serif', true],
+    ['Jost', 'sans-serif', true], ['Karla', 'sans-serif', true], ['Lato', 'sans-serif', false],
+    ['Lexend', 'sans-serif', true], ['Lexend Deca', 'sans-serif', true], ['Libre Franklin', 'sans-serif', true],
+    ['Manrope', 'sans-serif', true], ['Montserrat', 'sans-serif', true], ['Mulish', 'sans-serif', true],
+    ['Noto Sans', 'sans-serif', true], ['Nunito', 'sans-serif', true], ['Nunito Sans', 'sans-serif', true],
+    ['Onest', 'sans-serif', true], ['Open Sans', 'sans-serif', true], ['Outfit', 'sans-serif', true],
+    ['Plus Jakarta Sans', 'sans-serif', true], ['Poppins', 'sans-serif', true], ['Public Sans', 'sans-serif', true],
+    ['Quicksand', 'sans-serif', true], ['Raleway', 'sans-serif', true], ['Red Hat Text', 'sans-serif', true],
+    ['Righteous', 'sans-serif', false], ['Roboto', 'sans-serif', true], ['Rubik', 'sans-serif', true],
+    ['Sora', 'sans-serif', true], ['Source Sans 3', 'sans-serif', true], ['Space Grotesk', 'sans-serif', true],
+    ['Syne', 'sans-serif', false], ['Unbounded', 'sans-serif', false], ['Work Sans', 'sans-serif', true],
+    ['Caveat', 'cursive', false], ['Dancing Script', 'cursive', false], ['Pacifico', 'cursive', false],
+    ['Permanent Marker', 'cursive', false],
+];
+const SOORTEN = { serif: 'Met schreef', 'sans-serif': 'Zonder schreef', cursive: 'Handgeschreven' };
+const fontInfo = naam => FONTLIJST.find(([n]) => n === naam);
+
+// De zes rollen van een palet, en welke paren leesbaar moeten zijn (WCAG-contrast).
+// De paren volgen uit de thema's in site.md; de grenzen zijn die van de vaste paletten:
+// tekst minstens 4,5, accent op primair of secundair (koppen, lijntjes) minstens 3.
+const ROLLEN = ['licht', 'zacht', 'donker', 'primair', 'secundair', 'accent'];
+const EISEN = [
+    ['donker', 'licht', 4.5, 'tekst op licht'], ['primair', 'licht', 4.5, 'knoppen en links op licht'],
+    ['donker', 'zacht', 4.5, 'tekst op zacht'], ['primair', 'zacht', 4.5, 'links op zacht'],
+    ['accent', 'donker', 4.5, 'accent op donker'], ['licht', 'secundair', 4.5, 'tekst op secundair'],
+    ['accent', 'primair', 3, 'accent op primair'], ['accent', 'secundair', 3, 'accent op secundair'],
+];
+
+// Kleurharmonieën: hoeveel graden secundair en accent op de kleurencirkel van primair af staan.
+// Elk getal is een bereik [van, tot]; de richting (links- of rechtsom) kiest de generator.
+const HARMONIEEN = {
+    naast: { naam: 'Naastgelegen (rustig)', secundair: [25, 45], accent: [-70, -40] },
+    tegen: { naam: 'Tegenkleur (contrastrijk)', secundair: [-25, 25], accent: [165, 195] },
+    gesplitst: { naam: 'Gesplitst (levendig)', secundair: [140, 160], accent: [200, 220] },
+    drietal: { naam: 'Drietal (speels)', secundair: [110, 130], accent: [230, 250] },
+};
+
 // De rijen knoppen voor de vorm. Hoeken en ruimte hebben dezelfde woorden als in site.md (VORM in script.js).
 const knoppen = woorden => Object.fromEntries(woorden.map(w => [w, w.charAt(0).toUpperCase() + w.slice(1)]));
 const SEGMENTEN = {
@@ -71,6 +128,8 @@ const BASIS = {
 const SLEUTEL = 'stijlkiezer';
 const STANDAARD = {
     palet: '', font: '', basis: 'licht', hoeken: '', ruimte: '', invagen: '',   // '' = zoals in site.md
+    eigen: null,        // eigen palet: { k: {rol: '#hex'}, slot: {rol: true}, harmonie }; palet: 'eigen' gebruikt het
+    eigenFont: null,    // eigen letters: { kop, tekst }; font: 'eigen' gebruikt ze
     notitie: '',
 };
 const kopie = o => JSON.parse(JSON.stringify(o));
@@ -92,8 +151,13 @@ function mengIn(doel, bron) {
         if (!(k in bron)) continue;
         doel[k] = bron[k];
     }
-    if (!PALETTEN.some(p => p.id === doel.palet)) doel.palet = STANDAARD.palet;   // bijv. een palet dat niet meer bestaat
-    if (!FONTS.some(f => f.id === doel.font)) doel.font = STANDAARD.font;
+    const hex = w => typeof w === 'string' && /^#[0-9A-F]{6}$/i.test(w);
+    if (!(doel.eigen?.k && ROLLEN.every(r => hex(doel.eigen.k[r])))) doel.eigen = null;
+    else doel.eigen = { k: { ...doel.eigen.k }, slot: { ...(doel.eigen.slot || {}) }, harmonie: HARMONIEEN[doel.eigen.harmonie] ? doel.eigen.harmonie : 'auto' };
+    if (!(fontInfo(doel.eigenFont?.kop) && fontInfo(doel.eigenFont?.tekst)?.[2])) doel.eigenFont = null;
+    // bijv. een palet dat niet meer bestaat
+    if (!(PALETTEN.some(p => p.id === doel.palet) || (doel.palet === 'eigen' && doel.eigen))) doel.palet = STANDAARD.palet;
+    if (!(FONTS.some(f => f.id === doel.font) || (doel.font === 'eigen' && doel.eigenFont))) doel.font = STANDAARD.font;
     for (const k in SEGMENTEN) if (doel[k] !== STANDAARD[k] && !(doel[k] in SEGMENTEN[k].opties)) doel[k] = STANDAARD[k];
     return doel;
 }
@@ -128,10 +192,15 @@ const seconden = tijd => parseFloat(tijd) / (tijd.endsWith('ms') ? 1000 : 1);   
 
 // Wat nu geldt: de keuze van de bezoeker, of anders het palet of de letters uit site.md
 // als die in de lijst staan. Eigen kleuren of letters in site.md: undefined.
-const palet = () => PALETTEN.find(p => st.palet ? p.id === st.palet
+const eigenPalet = () => ({ id: 'eigen', naam: 'Eigen palet', k: st.eigen.k });
+const eigenFont = () => ({ id: `eigen:${st.eigenFont.kop}|${st.eigenFont.tekst}`, naam: 'Eigen combinatie',
+    kop: st.eigenFont.kop, tekst: st.eigenFont.tekst, soort: fontInfo(st.eigenFont.kop)[1] });
+const palet = () => st.palet === 'eigen' ? eigenPalet() : PALETTEN.find(p => st.palet ? p.id === st.palet
     : Object.entries(p.k).every(([naam, waarde]) => css(`--kleur-${naam}`).toUpperCase() === waarde));
-const font = () => FONTS.find(f => st.font ? f.id === st.font
+const font = () => st.font === 'eigen' ? eigenFont() : FONTS.find(f => st.font ? f.id === st.font
     : css('--font-koppen').replace(/['"]/g, '') === f.kop && css('--font-tekst').replace(/['"]/g, '') === f.tekst);
+// De letters die nu gelden, ook als ze niet in een vaste combinatie staan (eigen letters in site.md)
+const lettersNu = () => font() ?? { kop: css('--font-koppen').replace(/['"]/g, ''), tekst: css('--font-tekst').replace(/['"]/g, '') };
 
 // De vorm die nu geldt: de keuze van de bezoeker, of anders wat site.md (of styles.css) instelt.
 // Een eigen maat in site.md (bijv. hoeken: 9) is geen van de knoppen: dan is er geen knop aan ('').
@@ -144,7 +213,8 @@ function vormNu(sleutel) {
 
 // Zet de keuze om in CSS, past hem toe (zetStijlkeuze in script.js) en bewaart hem voor de hele site
 function pasToe() {
-    const p = PALETTEN.find(p => p.id === st.palet), f = FONTS.find(f => f.id === st.font);
+    const p = st.palet === 'eigen' ? eigenPalet() : PALETTEN.find(p => p.id === st.palet);
+    const f = st.font === 'eigen' ? eigenFont() : FONTS.find(f => f.id === st.font);
     const regels = [];
     if (p) regels.push(...Object.entries(p.k).map(([naam, waarde]) => `--kleur-${naam}: ${waarde} !important;`));
     if (f) regels.push(`--font-koppen: '${f.kop}' !important;`, `--font-tekst: '${f.tekst}' !important;`);
@@ -166,33 +236,152 @@ function pasToe() {
 }
 
 
+/* ─── 3b. Eigen palet: kleuren rekenen en genereren ───────────────────────── */
+
+// Er wordt gerekend in OKLCH: helderheid (L), verzadiging (C) en tint (H), zo dat gelijke
+// stappen er voor het oog ook gelijk uitzien. In hex of RGB oogt geel bij hetzelfde getal veel
+// lichter dan blauw; in OKLCH niet. Zo krijgt elke rol een helderheid die echt klopt.
+const naarLineair = c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+const naarGamma = c => c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
+const hexNaarRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+
+function hexNaarOklch(hex) {
+    const [r, g, b] = hexNaarRgb(hex).map(naarLineair);
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    const L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
+    const A = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+    const B = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+    return { L, C: Math.hypot(A, B), H: (Math.atan2(B, A) * 180 / Math.PI + 360) % 360 };
+}
+
+function oklchNaarRgb({ L, C, H }) {
+    const a = C * Math.cos(H * Math.PI / 180), b = C * Math.sin(H * Math.PI / 180);
+    const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+    const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+    const s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3;
+    return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+           -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+           -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s].map(naarGamma);
+}
+
+// Past een kleur niet op een scherm (buiten sRGB), dan gaat er verzadiging af; tint en helderheid blijven.
+function oklchNaarHex(kleur) {
+    const past = c => oklchNaarRgb({ ...kleur, C: c }).every(v => v >= -0.0005 && v <= 1.0005);
+    let C = kleur.C;
+    if (!past(C)) {
+        let laag = 0, hoog = C;
+        for (let i = 0; i < 20; i++) { const mid = (laag + hoog) / 2; if (past(mid)) laag = mid; else hoog = mid; }
+        C = laag;
+    }
+    return '#' + oklchNaarRgb({ ...kleur, C }).map(v => Math.round(Math.min(1, Math.max(0, v)) * 255)
+        .toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+const luminantie = hex => { const [r, g, b] = hexNaarRgb(hex).map(naarLineair); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const contrast = (a, b) => { const [x, y] = [luminantie(a), luminantie(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const leesbaarOp = hex => contrast(hex, '#111111') >= contrast(hex, '#FFFFFF') ? '#111111' : '#FFFFFF';
+
+// Elke rol heeft een eigen opdracht: een bereik voor helderheid (L) en verzadiging (C).
+// Gemeten aan de twaalf vaste paletten, zodat een gegenereerd palet daarbij past.
+const ROLBEREIK = {
+    licht: { L: [0.965, 0.985], C: [0.003, 0.014] },
+    zacht: { L: [0.91, 0.95], C: [0.012, 0.035] },
+    donker: { L: [0.19, 0.26], C: [0.012, 0.035] },
+    primair: { L: [0.37, 0.49], C: [0.07, 0.14] },
+    secundair: { L: [0.37, 0.50], C: [0.04, 0.10] },
+    accent: { L: [0.76, 0.86], C: [0.08, 0.15] },
+};
+const tussen = ([van, tot]) => van + Math.random() * (tot - van);
+const kies = lijst => lijst[Math.floor(Math.random() * lijst.length)];
+const draai = h => (h % 360 + 360) % 360;
+const isKleurig = hex => hexNaarOklch(hex).C >= 0.025;   // bijna grijs heeft geen bruikbare tint
+
+// Nieuwe kleuren voor de rollen die niet vastgezet zijn. Niet willekeurig: de tint volgt uit
+// een harmonie ten opzichte van de vaste kleuren, helderheid en verzadiging uit de rol.
+// Het toeval zit alleen in de keuze tussen goede opties (welke harmonie, welke richting,
+// waar binnen het bereik), zodat elke klik een ander voorstel geeft dat toch klopt.
+function genereerPalet({ k, slot, harmonie }) {
+    const vast = r => slot[r];
+    const h = HARMONIEEN[harmonie] ?? HARMONIEEN[kies(Object.keys(HARMONIEEN))];
+    const richting = kies([1, -1]);
+    const afstand = { secundair: richting * tussen(h.secundair), accent: richting * tussen(h.accent) };
+
+    // De hoofdtint: van primair als die vaststaat, anders terugrekenen vanaf een andere vaste kleur
+    let H;
+    if (vast('primair') && isKleurig(k.primair)) H = hexNaarOklch(k.primair).H;
+    else if (vast('secundair') && isKleurig(k.secundair)) H = hexNaarOklch(k.secundair).H - afstand.secundair;
+    else if (vast('accent') && isKleurig(k.accent)) H = hexNaarOklch(k.accent).H - afstand.accent;
+    else {
+        const getint = ['licht', 'zacht', 'donker'].find(r => vast(r) && hexNaarOklch(k[r]).C >= 0.012);
+        H = getint ? hexNaarOklch(k[getint]).H : Math.random() * 360;
+    }
+    // Een grijze vaste primair: dan een grijs palet met alleen een gekleurd accent (zoals Monochroom)
+    const grijs = vast('primair') && !isKleurig(k.primair);
+    const tint = {
+        primair: H, secundair: draai(H + afstand.secundair), accent: draai(H + afstand.accent),
+        donker: H, zacht: kies([H, H, draai(H + afstand.secundair)]),
+        licht: kies([H, H, 85]),   // 85: warm gebroken wit, zoals in veel van de vaste paletten
+    };
+    const nieuw = { ...k };
+    for (const rol of ROLLEN) {
+        if (vast(rol)) continue;
+        const C = grijs && rol !== 'accent' ? 0 : tussen(ROLBEREIK[rol].C);
+        nieuw[rol] = oklchNaarHex({ L: tussen(ROLBEREIK[rol].L), C, H: grijs && rol === 'accent' ? Math.random() * 360 : tint[rol] });
+    }
+    return maakLeesbaar(nieuw, slot);
+}
+
+// Leesbaarheid is een harde eis. Haalt een paar het contrast niet, dan schuift alleen de
+// helderheid van de kleuren die niet vaststaan: de lichtste van het paar lichter, de donkerste donkerder.
+function maakLeesbaar(k, slot) {
+    const nieuw = { ...k };
+    for (let ronde = 0; ronde < 80; ronde++) {
+        const fouten = EISEN.filter(([a, b, min]) => contrast(nieuw[a], nieuw[b]) < min && !(slot[a] && slot[b]));
+        if (!fouten.length) break;
+        for (const [a, b] of fouten) {
+            const [licht, donker] = hexNaarOklch(nieuw[a]).L >= hexNaarOklch(nieuw[b]).L ? [a, b] : [b, a];
+            for (const [rol, stap] of [[licht, 0.01], [donker, -0.01]]) {
+                if (slot[rol]) continue;
+                const kleur = hexNaarOklch(nieuw[rol]);
+                nieuw[rol] = oklchNaarHex({ ...kleur, L: Math.min(0.995, Math.max(0.03, kleur.L + stap)) });
+            }
+        }
+    }
+    return nieuw;
+}
+
+const onleesbaar = k => EISEN.filter(([a, b, min]) => contrast(k[a], k[b]) < min)
+    .map(([a, b, min, wat]) => ({ wat, waarde: contrast(k[a], k[b]), min }));
+
+// Het eigen palet begint bij de kleuren die nu gelden (een vast palet, of de kleuren uit site.md)
+function zorgVoorEigen() {
+    if (st.eigen) return;
+    const k = Object.fromEntries(ROLLEN.map(r => {
+        const w = css(`--kleur-${r}`).toUpperCase();
+        return [r, /^#[0-9A-F]{6}$/.test(w) ? w : '#808080'];
+    }));
+    st.eigen = { k, slot: {}, harmonie: 'auto' };
+}
+
+
 /* ─── 4. Bouwstenen van het overzicht ─────────────────────────────────────── */
 
 const kiesKnop = (soort, id) => `<button type="button" class="sk-kies" data-kies="${soort}" data-id="${id}">Kies</button>`;
-const paletVars = p => Object.entries(p.k).map(([n, w]) => `--kleur-${n}:${w}`).join(';');
-const tekstOp = (p, naam) => ['licht', 'zacht', 'accent'].includes(naam) ? p.k.donker : p.k.licht;
 
-function voet(code, naam, idee, soort, id) {
-    return `<div class="sk-voet"><div class="sk-meta"><div class="sk-code">${code}</div><div class="sk-naam">${ontsnap(naam)}</div><div class="sk-idee">${ontsnap(idee)}</div></div>
+function voet(naam, idee, soort, id) {
+    return `<div class="sk-voet"><div class="sk-meta"><div class="sk-naam">${ontsnap(naam)}</div><div class="sk-idee">${ontsnap(idee)}</div></div>
         ${kiesKnop(soort, id)}</div>`;
 }
 
-// Een mini-website in de kleuren van één palet (de variabelen gelden alleen binnen dit blok)
-function miniSite(p) {
-    return `<div class="sk-mini" style="${paletVars(p)}" aria-hidden="true">
-        <div class="sk-mini-balk"><i></i><span></span><span></span><span></span><b></b></div>
-        <div class="sk-mini-held"><div><strong>Jouw website</strong><p>Een korte zin over wat je doet.</p><em>Contact</em></div><div class="sk-mini-bol"></div></div>
-        <div class="sk-mini-band"><span></span><span></span><span></span></div>
-        <div class="sk-mini-voet"></div>
-    </div>`;
-}
-
-function paletKaart(p, i) {
+// Een paletkaart: alleen de zes kleurvlakken (code groot, rol klein), zoals het eigen palet
+function paletKaart(p) {
     const vlakken = Object.entries(p.k).map(([naam, waarde]) =>
-        `<div style="background:${waarde};color:${tekstOp(p, naam)}"><span>${naam}</span><span>${waarde}</span></div>`).join('');
+        `<div style="background:${waarde};color:${leesbaarOp(waarde)}"><span class="sk-vlak-hex">${waarde.slice(1)}</span><span class="sk-vlak-naam">${naam}</span></div>`).join('');
     return `<article class="sk-optie" data-soort="palet" data-id="${p.id}">
-        <div class="sk-vlakken">${vlakken}</div>${miniSite(p)}
-        ${voet(`Palet ${i + 1}`, p.naam, p.idee, 'palet', p.id)}</article>`;
+        <div class="sk-vlakken">${vlakken}</div>
+        ${voet(p.naam, p.idee, 'palet', p.id)}</article>`;
 }
 
 function fontKaart(f, i) {
@@ -203,7 +392,174 @@ function fontKaart(f, i) {
             <p style="font-family:'${f.tekst}',system-ui,sans-serif">Een korte alinea om te zien hoe lopende tekst leest. Rustig, duidelijk en prettig op elk scherm, ook op een telefoon.</p>
             <div class="sk-abc" style="font-family:'${f.tekst}',system-ui,sans-serif">Kop: ${f.kop} · Tekst: ${f.tekst}</div>
         </div>
-        ${voet(`Letters ${i + 1}`, f.naam, `${f.kop} met ${f.tekst}`, 'font', f.id)}</article>`;
+        ${voet(f.naam, `${f.kop} met ${f.tekst}`, 'font', f.id)}</article>`;
+}
+
+// Eigen palet, zoals Coolors: zes kleurvlakken met de code groot en de rol klein.
+// Slotje en kleurkiezer verschijnen bij aanwijzen; een vastgezet slotje blijft staan.
+const slotSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="sk-beugel-open" d="M8 11V7a4 4 0 0 1 7.6-1.8"/><path class="sk-beugel-dicht" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const kiesSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="7.8" r="1.2"/></svg>';
+function eigenPaletKaart() {
+    const vakken = ROLLEN.map(rol => `<div class="sk-vak" data-vak="${rol}">
+        <span class="sk-vak-knoppen">
+            <button type="button" class="sk-vakknop sk-slot" data-slot="${rol}" aria-pressed="false" title="Zet vast of maak los" aria-label="Zet vast: ${rol}">${slotSvg}</button>
+            <label class="sk-vakknop" title="Kies een kleur">${kiesSvg}<input type="color" data-kleur="${rol}" aria-label="Kies een kleur voor ${rol}"></label>
+        </span>
+        <span class="sk-vak-tekst">
+            <input class="sk-hex" data-hex="${rol}" maxlength="7" spellcheck="false" autocomplete="off" title="Klik om een kleurcode te typen" aria-label="Kleurcode voor ${rol}">
+            <span class="sk-vak-naam">${rol}</span>
+        </span>
+    </div>`).join('');
+    const harmonieen = [['auto', 'Wisselend'], ...Object.entries(HARMONIEEN).map(([id, h]) => [id, h.naam])]
+        .map(([id, naam]) => `<option value="${id}">${naam}</option>`).join('');
+    return `<div class="sk-eigen" id="eigen-palet">
+        <div class="sk-eigen-kop">
+            <h3>Of maak je eigen palet</h3>
+            <p>Zet vast wat je mooi vindt met het slotje. <b>Genereer</b> zoekt er passende kleuren bij, en tekst blijft overal goed leesbaar.</p>
+        </div>
+        <div class="sk-vakken">${vakken}</div>
+        <div class="sk-eigen-balk">
+            <button type="button" class="knop" data-genereer>Genereer</button>
+            <span class="sk-hint">of druk op spatie</span>
+            <label class="sk-harmonie">Harmonie <select data-harmonie>${harmonieen}</select></label>
+        </div>
+        <ul class="sk-waarschuwingen" data-waarschuwingen aria-live="polite"></ul>
+    </div>`;
+}
+
+// Eigen letters: een letter voor de koppen (uit de hele lijst) en een voor de tekst.
+// Twee tabbladen met elk een lijst waarin elke naam in zijn eigen letter staat; ernaast een groot voorbeeld.
+let toonEigenLetters = () => {};   // maakLetterkiezer vult dit in
+const letterStapel = naam => `'${naam}', ${({ 'sans-serif': 'system-ui, sans-serif', cursive: 'cursive' })[fontInfo(naam)?.[1]] ?? 'Georgia, serif'}`;
+function eigenFontKaart() {
+    const lijst = rol => FONTLIJST.filter(([, , tekst]) => rol === 'kop' || tekst).map(([naam, soort]) =>
+        `<li role="option" id="sk-lk-${rol}-${naam.replaceAll(' ', '-')}" data-naam="${naam}" data-soort="${soort}" aria-selected="false" tabindex="-1">
+            <span class="sk-lk-naam">${naam}</span><span class="sk-lk-soort">${SOORTEN[soort]}</span></li>`).join('');
+    const tab = (rol, titel) => `<button type="button" role="tab" id="sk-lk-tab-${rol}" class="sk-lk-tab" data-lk-tab="${rol}" aria-controls="sk-lk-paneel-${rol}" aria-selected="${rol === 'kop'}" tabindex="${rol === 'kop' ? 0 : -1}">
+            <span class="sk-lk-rol">${titel}</span><span class="sk-lk-nu" data-lk-nu="${rol}"></span></button>`;
+    const paneel = (rol, label) => `<div role="tabpanel" id="sk-lk-paneel-${rol}" aria-labelledby="sk-lk-tab-${rol}" ${rol === 'kop' ? '' : 'hidden'}>
+            <ul class="sk-lk-lijst" role="listbox" data-eigenfont="${rol}" aria-label="${label}">${lijst(rol)}</ul></div>`;
+    const filters = [['', 'Alles'], ...Object.entries(SOORTEN)].map(([soort, naam]) =>
+        `<button type="button" class="sk-lk-filter" data-lk-filter="${soort}" aria-pressed="${!soort}">${naam}</button>`).join('');
+    return `<div class="sk-eigen" id="eigen-letters">
+        <div class="sk-eigen-kop">
+            <h3>Of kies zelf twee letters</h3>
+            <p>Een letter voor de koppen en een voor de tekst. Bij tekst staan alleen letters die ook klein goed lezen.</p>
+        </div>
+        <div class="sk-letterkiezer">
+            <div class="sk-lk-kiezer">
+                <div class="sk-lk-tabs" role="tablist" aria-label="Welke letter kies je">${tab('kop', 'Koppen')}${tab('tekst', 'Tekst')}</div>
+                <div class="sk-lk-zoek">
+                    <input type="search" data-lk-zoek placeholder="Zoek een letter" aria-label="Zoek een letter" autocomplete="off" spellcheck="false">
+                    <div class="sk-lk-filters" role="group" aria-label="Soort letter">${filters}</div>
+                </div>
+                ${paneel('kop', 'Letter voor de koppen')}${paneel('tekst', 'Letter voor de tekst')}
+                <p class="sk-lk-leeg" data-lk-leeg hidden>Geen letter gevonden.</p>
+            </div>
+            <div class="sk-fontdemo sk-eigenfont-demo">
+                <div class="sk-groot" data-demo="kop">Helder en strak</div>
+                <div class="sk-sub" data-demo="kop">Een kleinere kop eronder</div>
+                <p data-demo="tekst">Een korte alinea om te zien hoe lopende tekst leest. Rustig, duidelijk en prettig op elk scherm, ook op een telefoon.</p>
+                <p class="sk-lk-cijfers" data-demo="tekst">Aa Bb Cc · 0123456789 · €&nbsp;12,50</p>
+            </div>
+        </div>
+    </div>`;
+}
+
+// De letterkiezer bedienen: tabbladen, zoeken en filteren, kiezen met muis of toetsen,
+// en elke letter pas laden als hij in beeld komt (niet alle 77 tegelijk)
+function maakLetterkiezer(kaart, kies) {
+    const lijsten = { kop: kaart.querySelector('[data-eigenfont="kop"]'), tekst: kaart.querySelector('[data-eigenfont="tekst"]') };
+    const zoek = kaart.querySelector('[data-lk-zoek]');
+    let rol = 'kop', filter = '';
+    const zichtbaar = l => [...l.children].filter(o => !o.hidden);
+
+    // Lui laden: wat in beeld schuift, verzamelen en in één keer ophalen (alleen gewicht 400)
+    const wacht = new Set(), opgehaald = new Set();
+    const waarnemer = new IntersectionObserver(items => {
+        for (const { isIntersecting, target } of items) {
+            if (!isIntersecting) continue;
+            waarnemer.unobserve(target);
+            const naam = target.dataset.naam;
+            target.querySelector('.sk-lk-naam').style.fontFamily = letterStapel(naam);
+            if (!opgehaald.has(naam)) { opgehaald.add(naam); wacht.add(naam); }
+        }
+        if (!wacht.size) return;
+        document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet',
+            href: `${FONTDIENST}/css2?${[...wacht].map(n => `family=${n.replaceAll(' ', '+')}`).join('&')}&display=swap` }));
+        wacht.clear();
+    }, { rootMargin: '120px 0px' });
+    Object.values(lijsten).forEach(l => [...l.children].forEach(o => waarnemer.observe(o)));
+
+    const werkFilterBij = () => {
+        const term = zoek.value.trim().toLowerCase();
+        for (const l of Object.values(lijsten)) for (const o of l.children)
+            o.hidden = (filter && o.dataset.soort !== filter) || (term && !o.dataset.naam.toLowerCase().includes(term));
+        kaart.querySelectorAll('[data-lk-filter]').forEach(k => k.setAttribute('aria-pressed', k.dataset.lkFilter === filter));
+        // Handgeschreven letters zijn er niet voor de tekst
+        kaart.querySelector('[data-lk-filter="cursive"]').hidden = rol === 'tekst';
+        kaart.querySelector('[data-lk-leeg]').hidden = zichtbaar(lijsten[rol]).length > 0;
+        zetTabstop(lijsten[rol]);
+    };
+    // Eén tabstop per lijst: de gekozen letter, of anders de eerste die te zien is
+    const zetTabstop = l => {
+        const doel = l.querySelector('[aria-selected="true"]:not([hidden])') ?? zichtbaar(l)[0];
+        [...l.children].forEach(o => o.tabIndex = o === doel ? 0 : -1);
+    };
+    const toonTab = nieuw => {
+        rol = nieuw;
+        kaart.querySelectorAll('[data-lk-tab]').forEach(t => {
+            const aan = t.dataset.lkTab === rol;
+            t.setAttribute('aria-selected', aan);
+            t.tabIndex = aan ? 0 : -1;
+            document.getElementById(t.getAttribute('aria-controls')).hidden = !aan;
+        });
+        if (filter === 'cursive' && rol === 'tekst') filter = '';
+        werkFilterBij();
+        lijsten[rol].querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+    };
+
+    kaart.addEventListener('click', e => {
+        const tab = e.target.closest('[data-lk-tab]'), f = e.target.closest('[data-lk-filter]'), optie = e.target.closest('[role="option"]');
+        if (tab) toonTab(tab.dataset.lkTab);
+        else if (f) { filter = f.dataset.lkFilter; werkFilterBij(); }
+        else if (optie) { optie.focus(); kies(optie.closest('[data-eigenfont]').dataset.eigenfont, optie.dataset.naam); }
+    });
+    zoek.addEventListener('input', werkFilterBij);
+    kaart.addEventListener('keydown', e => {
+        const tab = e.target.closest('[data-lk-tab]');
+        if (tab && ['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+            e.preventDefault();
+            toonTab(rol === 'kop' ? 'tekst' : 'kop');
+            kaart.querySelector(`[data-lk-tab="${rol}"]`).focus();
+            return;
+        }
+        const optie = e.target.closest('[role="option"]');
+        if (!optie) return;
+        const opties = zichtbaar(optie.parentElement), i = opties.indexOf(optie);
+        const naar = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: opties.length - 1, PageDown: i + 8, PageUp: i - 8 }[e.key];
+        if (naar === undefined) {
+            if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); optie.click(); }
+            return;
+        }
+        e.preventDefault();
+        const doel = opties[Math.max(0, Math.min(opties.length - 1, naar))];
+        doel.focus();
+        doel.scrollIntoView({ block: 'nearest' });
+        kies(optie.parentElement.dataset.eigenfont, doel.dataset.naam);   // kiezen volgt de focus, zoals bij een keuzelijst
+    });
+
+    // Laat zien wat nu geldt (vanuit werkEigenBij)
+    return (kop, tekst) => {
+        for (const [r, naam] of [['kop', kop], ['tekst', tekst]]) {
+            const l = lijsten[r];
+            for (const o of l.children) o.setAttribute('aria-selected', o.dataset.naam === naam);
+            const nu = kaart.querySelector(`[data-lk-nu="${r}"]`);
+            nu.textContent = naam;
+            nu.style.fontFamily = letterStapel(naam);
+            zetTabstop(l);
+        }
+    };
 }
 
 function vormKeuze(sleutel) {
@@ -305,10 +661,10 @@ function maakOverzicht(plek) {
         <p class="label">${nummer}</p><h2>${titel}</h2><p class="sk-uitleg">${uitleg}</p>${inhoud}</section>`;
     plek.classList.add('sk-overzicht');
     plek.innerHTML = [
-        blok('kleur', '1 · Kleur', 'Twaalf paletten', 'Elk palet heeft dezelfde zes rollen: licht, zacht, donker, primair, secundair en accent. Daardoor past elk palet op elke pagina. Klik op <b>Kies</b> om het meteen te zien.',
-            `<div class="sk-raster sk-r-palet">${PALETTEN.map(paletKaart).join('')}</div>`),
-        blok('letters', '2 · Letters', 'Veertien lettercombinaties', 'Een letter met karakter voor de koppen en een rustige letter voor de lopende tekst. Allemaal gratis, en geladen zonder cookies.',
-            `<div class="sk-raster sk-r-font">${FONTS.map(fontKaart).join('')}</div>`),
+        blok('kleur', '1 · Kleur', 'Twaalf paletten', 'Elk palet heeft dezelfde zes rollen: licht, zacht, donker, primair, secundair en accent. Daardoor past elk palet op elke pagina. Klik op <b>Kies</b> om het meteen te zien, of maak hieronder je eigen palet.',
+            `<div class="sk-raster sk-r-palet">${PALETTEN.map(paletKaart).join('')}</div>${eigenPaletKaart()}`),
+        blok('letters', '2 · Letters', 'Veertien lettercombinaties', 'Een letter met karakter voor de koppen en een rustige letter voor de lopende tekst. Allemaal gratis, en geladen zonder cookies. Liever zelf combineren? Dat kan onder de voorbeelden.',
+            `<div class="sk-raster sk-r-font">${FONTS.map(fontKaart).join('')}</div>${eigenFontKaart()}`),
         blok('vorm', '3 · Vorm', 'Hoeken, ruimte en beweging', 'Kleine knoppen met groot effect. In het venster hieronder zie je de homepagina in alles wat je tot nu toe hebt gekozen.',
             `<div class="sk-vormen">${Object.keys(SEGMENTEN).map(vormKeuze).join('')}</div>${maakKijker()}`),
         blok('samenvatting', '4 · Samen', 'Jouw keuze', 'Dit is wat je hebt gekozen. Kopieer het, of stuur het direct per mail. Met de link ziet de ontvanger deze pagina precies zoals jij hem nu ziet.',
@@ -324,12 +680,50 @@ function maakOverzicht(plek) {
     }).observe(kijker);
     kijker.addEventListener('change', e => e.target.matches('select, input') && speelKijker(kijker));
     plek.querySelector('[data-notitie]').addEventListener('input', e => { st.notitie = e.target.value; bewaar(); werkSamenvattingBij(); });
+
+    // Eigen palet: een kleur die je zelf typt of kiest, zet die rol meteen vast
+    const zetKleur = (rol, waarde) => {
+        const hex = ('#' + waarde.replace(/^#/, '')).toUpperCase();
+        if (!/^#[0-9A-F]{6}$/.test(hex)) return false;
+        zorgVoorEigen();
+        st.eigen.k[rol] = hex;
+        st.eigen.slot[rol] = true;
+        st.palet = 'eigen';
+        verander();
+        return true;
+    };
+    plek.addEventListener('input', e => {
+        if (e.target.matches('[data-kleur]')) zetKleur(e.target.dataset.kleur, e.target.value);
+        else if (e.target.matches('[data-hex]') && /^#?[0-9A-F]{6}$/i.test(e.target.value.trim())) zetKleur(e.target.dataset.hex, e.target.value.trim());
+    });
+    plek.addEventListener('change', e => {
+        if (e.target.matches('[data-hex]')) { zetKleur(e.target.dataset.hex, e.target.value.trim()) || werkBij(); }   // ongeldig: oude waarde terug
+        else if (e.target.matches('[data-harmonie]')) { zorgVoorEigen(); st.eigen.harmonie = e.target.value; genereer(); }
+    });
+    // Eigen letters: de andere rol houdt wat nu geldt (of de eerste tekstletter, als die niet in de lijst staat)
+    toonEigenLetters = maakLetterkiezer(plek.querySelector('#eigen-letters'), (rol, naam) => {
+        const nu = lettersNu();
+        const keuze = { kop: fontInfo(nu.kop) ? nu.kop : naam, tekst: fontInfo(nu.tekst)?.[2] ? nu.tekst : FONTLIJST.find(f => f[2])[0], [rol]: naam };
+        if (st.font === 'eigen' && st.eigenFont.kop === keuze.kop && st.eigenFont.tekst === keuze.tekst) return;
+        st.eigenFont = keuze;
+        st.font = 'eigen';
+        laadFonts([eigenFont()]);
+        verander();
+    });
+    // De spatiebalk genereert, zoals op Coolors; alleen als het eigen palet in beeld is
+    const eigenKaart = plek.querySelector('#eigen-palet');
+    new IntersectionObserver(([item]) => { eigenKaart.inBeeld = item.isIntersecting; }).observe(eigenKaart);
+    document.addEventListener('keydown', e => {
+        if (e.code !== 'Space' || e.defaultPrevented || !eigenKaart.inBeeld || e.target.closest('input, textarea, select, button, a, [contenteditable]')) return;
+        e.preventDefault();
+        genereer();
+    });
     plek.addEventListener('click', e => {
         const actie = e.target.closest('[data-actie]')?.dataset.actie;
         if (!actie || actie === 'mail') return;   // mail is een gewone link; werkSamenvattingBij zet het adres
         if (actie === 'herstel') {
             const { notitie } = st;   // opmerkingen blijven staan
-            st = { ...kopie(STANDAARD), notitie };
+            st = { ...kopie(STANDAARD), notitie };   // het eigen palet begint daarna weer bij site.md
             return verander();
         }
         const melding = plek.querySelector('[data-melding]');
@@ -381,10 +775,46 @@ function werkBij() {
         k.closest('.sk-optie').classList.toggle('sk-gekozen', aan);
     });
     document.querySelectorAll('[data-vorm]').forEach(k => k.setAttribute('aria-pressed', vormNu(k.dataset.vorm) === k.dataset.id));
+    werkEigenBij();
     const notitie = document.querySelector('[data-notitie]');
     if (notitie !== document.activeElement) notitie.value = st.notitie;
     werkSamenvattingBij();
 }
+// Het eigen palet en de eigen letters tonen wat nu geldt
+function werkEigenBij() {
+    zorgVoorEigen();
+    const { k, slot, harmonie } = st.eigen;
+    for (const rol of ROLLEN) {
+        const vak = document.querySelector(`[data-vak="${rol}"]`);
+        vak.style.background = k[rol];
+        vak.style.color = leesbaarOp(k[rol]);
+        const hex = vak.querySelector('[data-hex]');
+        if (hex !== document.activeElement) hex.value = k[rol];
+        vak.querySelector('[data-kleur]').value = k[rol].toLowerCase();
+        const knop = vak.querySelector('[data-slot]');
+        knop.setAttribute('aria-pressed', !!slot[rol]);
+        knop.setAttribute('aria-label', `${slot[rol] ? 'Maak los' : 'Zet vast'}: ${rol}`);
+    }
+    document.querySelector('[data-harmonie]').value = harmonie;
+    document.querySelector('#eigen-palet').classList.toggle('sk-gekozen', st.palet === 'eigen');
+    const fouten = onleesbaar(k);
+    document.querySelector('[data-waarschuwingen]').innerHTML = fouten.map(({ wat, waarde, min }) =>
+        `<li>Let op: ${wat} leest slecht (contrast ${waarde.toFixed(1).replace('.', ',')}, minimaal ${String(min).replace('.', ',')}). Maak een van beide kleuren lichter of donkerder, of maak er een los.</li>`).join('');
+
+    const { kop, tekst } = lettersNu();
+    toonEigenLetters(kop, tekst);
+    document.querySelectorAll('[data-demo="kop"]').forEach(el => el.style.fontFamily = letterStapel(kop));
+    document.querySelectorAll('[data-demo="tekst"]').forEach(el => el.style.fontFamily = `'${tekst}', system-ui, sans-serif`);
+    document.querySelector('#eigen-letters').classList.toggle('sk-gekozen', st.font === 'eigen');
+}
+
+function genereer() {
+    zorgVoorEigen();
+    st.eigen.k = genereerPalet(st.eigen);
+    st.palet = 'eigen';
+    verander();
+}
+
 const verander = () => { pasToe(); werkBij(); };
 
 document.addEventListener('click', e => {
@@ -392,6 +822,18 @@ document.addEventListener('click', e => {
     const vorm = e.target.closest('[data-vorm]');
     const kijker = document.querySelector('.sk-kijker');
     if (e.target.closest('[data-afspelen]')) return speelKijker(kijker);
+    if (e.target.closest('[data-genereer]')) return genereer();
+    const slot = e.target.closest('[data-slot]');
+    if (slot) {
+        zorgVoorEigen();
+        st.eigen.slot[slot.dataset.slot] = !st.eigen.slot[slot.dataset.slot];
+        bewaar();
+        return werkBij();
+    }
+    if (kies?.dataset.kies === 'palet') {
+        // Een vast palet is ook het beginpunt voor het eigen palet
+        st.eigen = { k: { ...PALETTEN.find(p => p.id === kies.dataset.id).k }, slot: {}, harmonie: st.eigen?.harmonie ?? 'auto' };
+    }
     if (kies) st[kies.dataset.kies] = kies.dataset.id;
     else if (vorm) st[vorm.dataset.vorm] = vorm.dataset.id;
     else return;

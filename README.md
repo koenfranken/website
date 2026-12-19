@@ -196,6 +196,8 @@ Paden (`images/…`, `stijl.html`) schrijf je vanaf de plek van het `.md`-bestan
 
 `stijl.html` laadt als enige pagina `code/stijlkiezer.js` en `code/stijlkiezer.css`. Daar probeer je palet, letters, achtergrond, hoeken, ruimte en invagen uit; de hele site past zich meteen aan.
 
+- Eigen palet: kleuren vastzetten en de rest laten genereren. De tinten volgen een kleurharmonie (rekenwerk in OKLCH), elke rol heeft een eigen helderheid en verzadiging, en tekst haalt op elke achtergrond het WCAG-contrast (4,5; accent op primair en secundair 3). Alles gebeurt in de browser, zonder externe dienst.
+- Eigen letters: een kopletter en een tekstletter uit een lijst van 77 letters op Bunny Fonts.
 - Een venster toont de homepagina in de gekozen stijl, met het invagen vertraagd en de volgorde van de blokken in roze nummers.
 - Onderaan staat een samenvatting met de regels voor `site.md`: kopiëren, mailen of delen als link (wie de link opent, ziet dezelfde keuze).
 - Het e-mailadres voor *Mail mijn keuze* zet je in `stijl.md`: `<div id="stijlkiezer" data-mail="jij@voorbeeld.nl">`.

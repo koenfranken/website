@@ -17,8 +17,9 @@ Probeer kleuren, letters en vormen uit. Alles wat je kiest, zie je meteen op de 
 [sectie thema=zacht patroon=images/stippen.svg sterkte=2 uitlijning=midden]
 ### Zo werkt het
 1. Klik op **Kies** om het meteen op de hele site te zien.
-2. Bekijk onder **Vorm** de homepagina in jouw stijl.
-3. Kopieer onderaan je keuze: de regels voor *site.md* staan erbij.
+2. Of maak je **eigen palet** en kies zelf je letters.
+3. Bekijk onder **Vorm** de homepagina in jouw stijl.
+4. Kopieer onderaan je keuze: de regels voor *site.md* staan erbij.
 
 [rij]
 [sectie]
